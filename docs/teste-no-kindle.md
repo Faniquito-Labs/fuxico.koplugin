@@ -23,7 +23,7 @@ Anote em cada item: ✅ funcionou, ⚠️ funcionou com ressalva, ❌ não funci
 
 - [x] Segurar o dedo num nome ("Capitu") abre o dicionário com o botão **Quem é esse?** embaixo.
 - [x] Segurar numa palavra comum em minúscula ("cerca", "então") abre o dicionário **sem** o botão. Com maiúscula no começo da frase ("Então") o botão aparece, e quem barra é a gaveta (veja o último item da Gaveta).
-- [ ] Tocar em **Quem é esse?** no dicionário fecha o dicionário e abre a gaveta.
+- [x] Tocar em **Quem é esse?** no dicionário fecha o dicionário e abre a gaveta.
 - [x] Nome composto ("José Dias") selecionado com o arraste mostra o botão no menu de seleção.
 - [x] Nome com acento ("Ângela", "Élio") mostra o botão.
 - [x] Com **Só em nomes próprios** desligado, o botão aparece em qualquer palavra.
@@ -64,8 +64,8 @@ Anote em cada item: ✅ funcionou, ⚠️ funcionou com ressalva, ❌ não funci
 ### Menu e configurações
 
 - [x] **Ferramentas › Fuxico › Ajustes do "Quem é esse?"** mostra as quatro opções, e cada uma muda o comportamento.
-- [x] "Avisar quando sumiu por" abre o seletor de números, e o valor novo aparece no texto do item.
-- [x] "Abrir direto a tela completa" pula a gaveta.
+- [x] "Avisar quando sumiu por" abre a lista de opções (10, 20, 30, 50 e 100 páginas), e o valor novo aparece no texto do item.
+- [x] "Pular a gaveta e abrir a lista de menções" pula a gaveta.
 - [x] As opções continuam valendo depois de reiniciar o KOReader.
 - [x] "Sobre e privacidade" mostra a versão e o link do repositório.
 
@@ -79,6 +79,8 @@ Anote em cada item: ✅ funcionou, ⚠️ funcionou com ressalva, ❌ não funci
 - [ ] Livro sem sumário: a gaveta mostra "pág. N" no lugar do capítulo, sem erro.
 - [x] Nome que só aparece uma vez (a seleção é a primeira menção): "Esta é a primeira menção.", sem botão de ver todas.
 - [ ] Livro em PDF: o botão não aparece.
+- [ ] "com" depois de "Com" abre na hora, sem buscar de novo.
+- [ ] Palavra comum que só aparece em começo de frase no livro inteiro ("Agradeço"): "Não parece ser um nome".
 - [ ] Girar a tela com a gaveta aberta não trava (ela pode fechar).
 
 ## Depois do teste
@@ -101,6 +103,8 @@ Instalação. Primeira tentativa, ainda sem o checklist:
 - ❌ Com a versão que põe o botão no dicionário instalada e **Mostrar outros itens** ligado no Zen OS, o botão **ainda não apareceu**. O teste parou aqui.
 
 #### Onde paramos
+
+> **Resolvido em 28/11/2026.** O que segue é o registro daquele dia; veja a [atualização](#atualização-o-botão-aparece).
 
 **Funciona no Kindle:** o plugin carrega, o menu Ferramentas › Fuxico aparece com um livro aberto e a interface está em português.
 
@@ -192,6 +196,6 @@ Tradução e casos difíceis:
 - ✅ Depois de pular para uma menção, o botão "‹ Menções de X" reabre a lista, e o ✕ esconde o botão.
 - ✅ Buscar de novo o mesmo nome abre na hora.
 - ❌ → corrigido: buscar "com" depois de "Com" não aproveitava a busca guardada. A chave agora ignora maiúsculas; falta conferir no aparelho.
-- ⚠️ "Agradeço" ainda passa como nome: são 2 menções no livro inteiro, as duas em começo de frase, e a regra não tem com o que comparar. Limite conhecido.
+- ⚠️ → corrigido no PR #8, falta conferir no aparelho: "Agradeço" ainda passa como nome. São 2 menções no livro inteiro, as duas em começo de frase, e a regra não tinha com o que comparar. Agora decide a lista de palavras comuns.
 - ✅ Menu novo, respiro na paginação e troca de página sem fantasma.
 

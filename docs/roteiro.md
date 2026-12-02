@@ -10,7 +10,7 @@
 
 ## 1. "Quem é esse?" sem IA
 
-A primeira função, sem depender de nada externo. Os itens marcados funcionam no KOReader do computador; falta o teste no Kindle.
+A primeira função, sem depender de nada externo. Funciona no KOReader do computador e no Kindle; faltam só os casos do último item.
 
 - [x] Esqueleto do plugin (`_meta.lua`, `main.lua`, tradução pt-BR)
 - [x] Menu inicial em Ferramentas › Fuxico: "Quem é esse?" e "Sobre e privacidade"
@@ -23,8 +23,11 @@ A primeira função, sem depender de nada externo. Os itens marcados funcionam n
 - [x] Ir até a menção guardando a posição para o "voltar" nativo
 - [x] Ferramentas de tradução (extrair e compilar) e testes da lógica sem IA
 - [x] Testar no KOReader do computador, com o teste automático de `ferramentas/testes/koreader/` (27/11/2026, KOReader para Mac v2026.07.2)
-- [ ] Fazer o botão "Quem é esse?" aparecer no Kindle com o Zen OS instalado (parado em 27/11/2026; veja [onde paramos](teste-no-kindle.md#onde-paramos))
-- [ ] Testar no Kindle 10ª geração, seguindo o [checklist do teste no Kindle](teste-no-kindle.md): menu de seleção, tempo de busca num livro de 1.000 páginas, gaveta e fantasma do cartão preto no e-ink, tela completa, ir e voltar, menu, tradução e casos difíceis
+- [x] Fazer o botão "Quem é esse?" aparecer no Kindle com o Zen OS instalado ([integração com o Zen OS](arquitetura.md#integração-com-o-zen-os), 28/11/2026)
+- [x] Testar no Kindle 10ª geração, seguindo o [checklist do teste no Kindle](teste-no-kindle.md) (29/11 a 02/12/2026)
+- [x] Corrigir o que saiu do teste (PR #7): busca só da palavra inteira, busca guardada, botão de voltar às menções, miniatura por densidade, opções do menu, respiro e fantasma na tela completa
+- [x] Lista de palavras comuns para quando o livro não dá pistas (PR #8)
+- [ ] Conferir no Kindle o que falta: a lista de palavras comuns ("Agradeço"), "com" depois de "Com" abrindo na hora, livro de 1.000 páginas, PDF, livro sem sumário e girar a tela
 
 ## 2. Memória direto no Kindle
 
