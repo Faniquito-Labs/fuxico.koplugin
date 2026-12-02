@@ -26,7 +26,9 @@ Princípios:
 
 ## Como a memória é gerada
 
-O livro é dividido em **blocos**: capítulos inteiros agrupados até cerca de 2 mil palavras. Um capítulo muito longo vira mais de um bloco, cortado em fim de parágrafo.
+O livro é dividido em **blocos** (`fuxico/blocos.lua`): capítulos inteiros agrupados até cerca de 2 mil palavras. Um capítulo com mais de 3 mil vira mais de um bloco, cortado em fim de parágrafo, e uma sobra com menos de 500 se junta ao vizinho. Os capítulos vêm do sumário do livro; sem sumário, cada fragmento vale como um capítulo.
+
+Páginas de sumário no meio do texto contam para a posição, mas não vão para a IA, porque os títulos dos próximos capítulos podem ser spoiler. Uma página é sumário quando tem pelo menos 5 linhas e 60% delas são títulos de capítulos. Nos 28 livros de teste, foram 1.838 blocos, com média de 2.073 palavras, nenhum abaixo de 500 e um acima de 3.000 (3.152), sem buracos. O texto de antes e depois da história (créditos, agradecimentos, amostra do próximo livro) ainda entra nos blocos.
 
 Para cada bloco, em ordem, a IA recebe:
 - a memória até o bloco anterior (resumo acumulado e a lista de personagens já conhecidos, com a última ficha de cada um; acima de 30 personagens, os mais antigos vão sem ficha);
@@ -110,13 +112,14 @@ fuxico.koplugin/
     componentes/            estilo, cartão, linha do tempo e botão de voltar         (etapa 1)
     memoria.lua             lê, grava e consulta o memoria.json                      (etapa 2)
     posicao.lua             converte a posição do KOReader para (fragmento, palavra) (etapa 2)
-    gerador.lua             divide em blocos e chama a IA (modo nuvem)               (etapa 2)
+    blocos.lua              divide o livro em blocos                                 (etapa 2)
+    gerador.lua             chama a IA bloco a bloco (modo nuvem)                    (etapa 2)
     servicos/               um arquivo por serviço de IA                             (etapa 2)
   l10n/                     fuxico.pot e uma pasta por idioma (pt_BR/fuxico.po e .mo)
   ferramentas/l10n/         extrair.py (gera o .pot) e compilar.py (gera os .mo e confere a tradução)
   ferramentas/palavras_comuns/ gerar.py: monta palavras_comuns.lua a partir de uma pasta de EPUBs
   ferramentas/memoria/      posicao.py: o lado do PC da posição (fragmento, palavra)
-  ferramentas/testes/       testar.py: sintaxe de todo .lua e testes do semia.lua, do traducao.lua, do posicao.lua e da integração com o Zen OS
+  ferramentas/testes/       testar.py: sintaxe de todo .lua e testes do semia.lua, do traducao.lua, do posicao.lua, do blocos.lua e da integração com o Zen OS
 ```
 
 Os textos da interface são escritos em inglês no código, como no resto do KOReader, e traduzidos em `l10n/`. O português do Brasil é a tradução principal e tem de estar sempre completa (`compilar.py` falha se faltar algo).
