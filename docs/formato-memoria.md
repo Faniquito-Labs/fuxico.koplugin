@@ -143,9 +143,13 @@ Texto escondido (um sumário com `hidden`, em dois livros) não conta no KOReade
 ## Chave do livro
 
 1. Para cada fragmento, na ordem, pegar o texto sem tags.
-2. Normalizar: minúsculas, sem acentos, sem pontuação, espaços simples.
+2. Normalizar como a checagem de nomes (`Checagem.normalizar`): minúsculas, sem acentos nem pontuação, com a ortografia antiga aproximada da atual.
 3. Se tiver pelo menos 50 palavras, a impressão do fragmento é o SHA-1 das 50 primeiras palavras (primeiros 8 caracteres hexadecimais).
 4. A `chave` é o SHA-1 de todas as impressões em ordem, separadas por `|` (primeiros 16 caracteres hexadecimais).
+
+O livro guarda também `fragmentos`, o número deles.
+
+**Ao abrir o livro**, o plugin confere o número de fragmentos e 5 impressões espalhadas (todas demoraria no Kindle). Se algo não bater, ou se a memória não tiver impressões, ela não é usada, e aparece um aviso de que é de outra edição. Uma memória feita no PC só vai para a pasta `.sdr` se bater.
 
 O texto nunca é enviado: só as impressões, que não permitem reconstruí-lo.
 

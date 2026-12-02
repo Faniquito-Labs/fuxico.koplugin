@@ -204,17 +204,21 @@ msgstr ""
 msgid "%1–%2 of %3"
 msgstr ""
 
-#: main.lua:108 main.lua:135
+#: main.lua:58
+msgid "The memory saved for this book belongs to another edition, so Fuxico won't use it."
+msgstr ""
+
+#: main.lua:119 main.lua:146
 msgid "Who is this?"
 msgstr ""
 
-#: main.lua:185
+#: main.lua:196
 msgid ""
 "Looking for mentions of “%1”…\n"
 "\n"
 "Tap to cancel."
 msgstr ""
 
-#: main.lua:208
+#: main.lua:219
 msgid "No mentions found up to this point."
 msgstr ""

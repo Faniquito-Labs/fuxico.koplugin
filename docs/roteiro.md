@@ -35,7 +35,7 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [x] Conferir no motor do KOReader se a contagem bate com a do PC ([resultado](formato-memoria.md#posição-no-texto), 02/12/2026)
 - [x] Divisão em blocos, em `fuxico/blocos.lua` (conferida no motor do KOReader; falta medir o tempo no Kindle)
 - [x] Gravar, ler e consultar o `memoria.json` na pasta `.sdr`, em `fuxico/memoria.lua`
-- [ ] Conferir se a memória é do arquivo aberto (a `chave` e as `impressoes` do formato)
+- [x] Conferir se a memória é do arquivo aberto, com as `impressoes` (`fuxico/impressao.lua`)
 - [ ] Levar o `memoria.json` junto quando o livro muda de pasta ou de nome no KOReader
 - [x] Serviço de IA: Claude primeiro, com interface comum para os outros (`fuxico/servicos/claude.lua`)
 - [x] Pedido, checagem e geração de um bloco (`fuxico/pedido.lua`, `checagem.lua` e `gerador.lua`), com respostas simuladas
@@ -52,6 +52,7 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [x] Prompt v3.2: fios soltos ([prompt](../prompts/memoria-aos-poucos.md)), com o gerador do teste já preparado para o campo novo
 - [x] Prompt v3.3: lugares na lista, com `tipo` pessoa ou lugar, e o gerador do teste preparado para isso
 - [x] Prompt v3.4: `tipo` animal
+- [x] Prompt v3.5: descrição no lugar do nome ("mãe de Katniss")
 - [ ] Testar o prompt v3.4 (o v3.1 com fichas condensadas, quem entra na lista e personagens antigos sem ficha, mais os fios soltos do v3.2 e os lugares do v3.3) e a Gemini no modo aos poucos
 
 ## 3. Telas que usam a memória

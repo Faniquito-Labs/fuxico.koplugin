@@ -228,3 +228,7 @@ msgstr "Fechar"
 #: fuxico/telas/gaveta_quem_e.lua
 msgid "Look for mentions in the book"
 msgstr "Procurar as menções no livro"
+
+#: main.lua
+msgid "The memory saved for this book belongs to another edition, so Fuxico won't use it."
+msgstr "A memória guardada para este livro é de outra edição, então o Fuxico não vai usá-la."

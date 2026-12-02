@@ -126,6 +126,7 @@ fuxico.koplugin/
     componentes/            estilo, cartão, cartão da IA, linha do tempo e botão de voltar         (etapa 1)
     memoria.lua             lê, grava e consulta o memoria.json                      (etapa 2)
     posicao.lua             converte a posição do KOReader para (fragmento, palavra) (etapa 2)
+    impressao.lua           confere se a memória é do livro aberto                   (etapa 2)
     blocos.lua              divide o livro em blocos                                 (etapa 2)
     prompt.lua              o prompt (gerado de prompts/, não editar)                (etapa 2)
     pedido.lua              monta o pedido de um bloco e o formato da resposta       (etapa 2)

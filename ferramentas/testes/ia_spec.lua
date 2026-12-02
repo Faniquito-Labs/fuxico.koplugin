@@ -124,6 +124,15 @@ confere("spoiler na ficha", tipos(boa(1, { personagens_novos_ou_atualizados = {
 confere("apelido do futuro", tipos(boa(1, { personagens_novos_ou_atualizados = {
     { id = "bentinho", nome = "Bentinho", tipo = "pessoa", apelidos_novos = { "Escobar" }, quem_e_ate_aqui = "x" },
 } })), "spoiler_nome")
+local function comNome(nome)
+    return boa(1, { presentes = {}, personagens_novos_ou_atualizados = {
+        { id = "x", nome = nome, tipo = "pessoa", apelidos_novos = {}, quem_e_ate_aqui = "x" } } })
+end
+confere("descrição no lugar do nome", tipos(comNome("mãe de Bentinho")), "")
+confere("descrição com nome do futuro", tipos(comNome("mãe de Escobar")), "spoiler_nome")
+confere("nome inventado continua barrado", tipos(comNome("Fulana")), "spoiler_nome")
+confere("limpar mantém a descrição", #ck:limpar(1, comNome("mãe de Bentinho"), vazia).personagens_novos_ou_atualizados, 1)
+confere("limpar tira a descrição com spoiler", #ck:limpar(1, comNome("mãe de Escobar"), vazia).personagens_novos_ou_atualizados, 0)
 confere("novo sem tipo", tipos(boa(1, { personagens_novos_ou_atualizados = {
     { id = "bentinho", nome = "Bentinho", apelidos_novos = {}, quem_e_ate_aqui = "x" },
 } })), "estrutura")

@@ -3,6 +3,7 @@
 -- posições e os blocos são os mesmos do Kindle. Rodar de dentro da pasta do KOReader:
 --
 --   ./luajit gerar.lua <repositório> preparar <pasta> <livro.epub> <título> <autor> <serviço> <modelo>
+--   ./luajit gerar.lua <repositório> impressoes <pasta> <livro.epub>   (memória feita sem elas)
 --   ./luajit gerar.lua <repositório> instrucoes <pasta>
 --   ./luajit gerar.lua <repositório> pedido <pasta>
 --   ./luajit gerar.lua <repositório> resposta <pasta> <resposta.json>
@@ -19,6 +20,7 @@ package.preload["util"] = function() return { makePath = function() return true 
 package.preload["ffi/util"] = function() return { fsyncOpenedFile = function() end } end
 local Blocos = require("fuxico/blocos")
 local Checagem = require("fuxico/checagem")
+local Impressao = require("fuxico/impressao")
 local Memoria = require("fuxico/memoria")
 local Pedido = require("fuxico/pedido")
 local Prompt = require("fuxico/prompt")
@@ -47,9 +49,8 @@ local function sair(codigo)
     os.exit(codigo, false) -- sem fechar o crengine, que reclama
 end
 
-if comando == "preparar" then
+local function abrir(livro)
     local cre = require("libs/libkoreader-cre")
-    assert(not existe(pasta .. "/memoria.json"), "a pasta já tem uma memória")
     cre.initCache("/tmp/fuxico-cre", 64 * 1024 * 1024, true, 40)
     cre.initHyphDict("./data/hyph/")
     for fonte in io.popen("find ./fonts/noto -name '*.ttf'"):lines() do
@@ -58,9 +59,30 @@ if comando == "preparar" then
     local documento = cre.newDocView(600, 800, 1)
     documento:readDefaults()
     documento:setIntProperty("crengine.render.requested_dom_version", cre.getLatestDomVersion())
-    assert(documento:loadDocument(arg[4], false), "não abriu o livro")
+    assert(documento:loadDocument(livro, false), "não abriu o livro")
     documento:setStyleSheet("./data/epub.css", "")
     documento:renderDocument()
+    return documento
+end
+
+local function marcar(livro, documento)
+    for campo, valor in pairs(Impressao.doLivro(Blocos.textos(documento))) do
+        livro[campo] = valor
+    end
+    return livro
+end
+
+if comando == "impressoes" then
+    local m = assert(Memoria.ler(pasta .. "/memoria.json"))
+    marcar(m.livro, abrir(arg[4]))
+    assert(Memoria.gravar(pasta .. "/memoria.json", m))
+    print(#m.livro.impressoes .. " impressões")
+    sair(0)
+end
+
+if comando == "preparar" then
+    assert(not existe(pasta .. "/memoria.json"), "a pasta já tem uma memória")
+    local documento = abrir(arg[4])
     local blocos, paragrafos = Blocos.doLivro(documento)
     assert(blocos, "o livro não tem fragmentos")
     for _, b in ipairs(blocos) do
@@ -68,7 +90,7 @@ if comando == "preparar" then
     end
     gravar(pasta .. "/livro.json", json.encode(blocos))
     assert(Memoria.gravar(pasta .. "/memoria.json", Memoria.nova(
-        { titulo = arg[5], autor = arg[6], idioma = "pt-BR" },
+        marcar({ titulo = arg[5], autor = arg[6], idioma = "pt-BR" }, documento),
         { modo = "pc", servico = arg[7], modelo = arg[8], prompt = Prompt.versao, data = os.date("%Y-%m-%d") })))
     print(#blocos .. " blocos")
     sair(0)

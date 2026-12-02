@@ -77,6 +77,14 @@ confere("tipo lugar", Memoria.procurar(m, "Matacavalos", 1)[1].tipo, "lugar")
 
 confere("aparece mais com, sem lugares", table.concat(Memoria.apareceMaisCom(m, "bentinho", 2), "|"), "Capitu")
 confere("aparece mais com, sem spoiler", #Memoria.apareceMaisCom(m, "bentinho", 1), 0)
+local haymitch = { nome = "Haymitch Abernathy", apelidos = {
+    { apelido = "Haymitch", desde_bloco = 2 }, { apelido = "Bebum", desde_bloco = 1 } } }
+confere("nome curto", Memoria.nomeCurto(haymitch, 2), "Haymitch")
+confere("nome curto, só o já conhecido", Memoria.nomeCurto(haymitch, 1), "Haymitch Abernathy")
+local historico = Memoria.resumirHistorico{ { capitulo = "1", v = 1 }, { capitulo = "1", v = 2 }, { capitulo = "2", v = 3 } }
+confere("histórico por capítulo", #historico, 2)
+confere("histórico fica com a última", historico[1].v, 2)
+confere("sem título de capítulo não junta", #Memoria.resumirHistorico{ { capitulo = "" }, { capitulo = "" } }, 2)
 confere("ao lado do livro", Memoria.caminhoAoLado("/a.b/Dom Casmurro.epub"), "/a.b/Dom Casmurro.memoria.json")
 
 -- Até onde leu.
@@ -86,6 +94,8 @@ confere("na última página do livro", Memoria.blocoLido(m, meio, true), 2)
 confere("posição desconhecida na última página", Memoria.blocoLido(m, nil, true), 0)
 
 -- Arquivo.
+confere("lista vazia", Memoria.listasVazias('{"apelidos":{},"x":{}}'), '{"apelidos":[],"x":{}}')
+confere("lista vazia dentro de texto fica", Memoria.listasVazias([[{"t":"\\"apelidos\\":{}"}]]), [[{"t":"\\"apelidos\\":{}"}]])
 confere("grava", Memoria.gravar(ARQUIVO, m), true)
 confere("grava por cima", Memoria.gravar(ARQUIVO, m), true)
 local lida, motivo = Memoria.ler(ARQUIVO)

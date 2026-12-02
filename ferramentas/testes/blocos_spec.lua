@@ -103,6 +103,38 @@ local sem_titulo, ps2 = comExtras{
 confere("extras: pela primeira linha", Blocos.texto(ps2, sem_titulo[1]):find("editora"), nil)
 confere("extras: livro só de extras não tem blocos", #comExtras{ { "Créditos", "a b c" } }, 0)
 
+-- Impressões.
+local Impressao = require("fuxico/impressao")
+local function doc(ts)
+    return {
+        isXPointerInDocument = function(_, xp)
+            local f, k = xp:match("^/body/DocFragment%[(%d+)%]/body%.(%d+)$")
+            return f ~= nil and tonumber(f) <= #ts and tonumber(k) <= 1
+        end,
+        compareXPointers = function(_, a, b) return a == b and 0 or 1 end,
+        getTextFromXPointers = function(_, a) return ts[tonumber(a:match("%[(%d+)%]"))] end,
+    }
+end
+local paginas = {}
+for i = 1, 9 do
+    paginas[i] = string.rep("palavra ", 60) .. ""
+    paginas[i] = ("capítulo " .. string.char(96 + i)) .. " " .. paginas[i]
+end
+paginas[4] = "curto"
+local marcas = Impressao.doLivro(paginas)
+confere("impressão: fragmento curto fica fora", #marcas.impressoes, 8)
+confere("impressão: tamanho", #marcas.impressoes[1].hash, 8)
+confere("impressão: chave", #marcas.chave, 16)
+confere("impressão: mesmo livro", Impressao.confere(doc(paginas), marcas), true)
+confere("impressão: ignora maiúscula e pontuação", Impressao.doTexto(paginas[1]:upper() .. "!"), Impressao.doTexto(paginas[1]))
+local outra = { unpack(paginas) }
+outra[9] = "outra tradução " .. paginas[9]
+confere("impressão: outra edição", Impressao.confere(doc(outra), marcas), false)
+outra = { unpack(paginas) }
+outra[10] = "a mais"
+confere("impressão: fragmento a mais", Impressao.confere(doc(outra), marcas), false)
+confere("impressão: sem impressões, não", Impressao.confere(doc(paginas), {}), false)
+
 -- Documento de mentira: três fragmentos, o último com 5 filhos no corpo.
 local pedidos = {}
 local documento = {

@@ -60,7 +60,7 @@ Os cartões de trecho são tocáveis: levam ao trecho no livro, guardando a posi
    - "primeira vez no cap. III";
    - "Aparece mais com: Bentinho, José Dias": os personagens que mais dividem trechos com ele até aqui, calculados da lista `presentes` dos blocos, sem chamada extra à IA.
    
-   O botão **"Como a ficha mudou (N)"**, embaixo do cartão, abre o histórico: como ela mudou ao longo do livro, só até onde você leu.
+   O botão **"Como a ficha mudou (N)"**, embaixo do cartão, abre o histórico, com a última versão de cada capítulo: como ela mudou ao longo do livro, só até onde você leu.
 4. Aviso de sumiço, miniatura da linha do tempo e "Antes desta, a última vez", como na versão sem memória.
 5. Botão "Ver as N menções".
 
