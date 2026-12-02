@@ -31,7 +31,8 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 
 ## 2. Memória direto no Kindle
 
-- [ ] Conversão de posição do KOReader para (fragmento, palavra)
+- [x] Conversão de posição do KOReader para (fragmento, palavra), em `fuxico/posicao.lua`, com o mesmo cálculo no PC em `ferramentas/memoria/posicao.py`
+- [x] Conferir no motor do KOReader se a contagem bate com a do PC ([resultado](formato-memoria.md#posição-no-texto), 02/12/2026)
 - [ ] Divisão em blocos no Kindle
 - [ ] Gravar e ler o `memoria.json` na pasta `.sdr`
 - [ ] Serviço de IA: Claude primeiro, com interface comum para os outros
