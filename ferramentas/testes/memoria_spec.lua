@@ -102,6 +102,14 @@ confere("rolou: pessoas", #rolou.pessoas, 2)
 confere("rolou: lugares do bloco 1", #Memoria.oQueRolou(m, 1).lugares, 1)
 confere("rolou: nada lido", Memoria.oQueRolou(m, 0), nil)
 
+package.preload["ffi/util"] = package.preload["ffi/util"] or function() return { template = function(s) return s end } end
+local Textos = require("fuxico/componentes/textos")
+local topicos = Textos.topicos("D. Glória chegou. Ele riu! Ela disse que o Sr. Silva viria")
+confere("tópicos", #topicos, 3)
+confere("tópicos: abreviação não corta", topicos[1], "D. Glória chegou.")
+confere("tópicos: fim sem ponto", topicos[3], "Ela disse que o Sr. Silva viria")
+confere("tópicos: vazio", #Textos.topicos(""), 0)
+
 -- Até onde leu.
 local meio = { fragmento = 2, palavra = 50 }
 confere("no meio do último bloco", Memoria.blocoLido(m, meio, false), 1)

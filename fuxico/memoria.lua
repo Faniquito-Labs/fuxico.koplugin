@@ -283,6 +283,7 @@ function Memoria.personagemAte(p, n)
     end
     visto.ficha = visto.fichas[#visto.fichas]
     visto.mostrado = Memoria.nomeMostrado(p, n)
+    visto.curto = Memoria.nomeCurto(p, n)
     -- As outras formas conhecidas, para o "também: …".
     visto.outros = {}
     if visto.mostrado ~= p.nome then

@@ -21,7 +21,7 @@ msgstr ""
 msgid "ch. %1"
 msgstr ""
 
-#: fuxico/menu.lua:35 fuxico/telas/tela_o_que_rolou.lua:66
+#: fuxico/menu.lua:35 fuxico/telas/tela_o_que_rolou.lua:70
 msgid "What happened?"
 msgstr ""
 
@@ -208,40 +208,44 @@ msgstr ""
 msgid "%1–%2 of %3"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:151
-msgid "Start of the chapter"
-msgstr ""
-
-#: fuxico/telas/tela_o_que_rolou.lua:154
-msgid "Keep reading"
-msgstr ""
-
-#: fuxico/telas/tela_o_que_rolou.lua:165
-msgid "The memory goes up to: %1"
-msgstr ""
-
-#: fuxico/telas/tela_o_que_rolou.lua:167
+#: fuxico/telas/tela_o_que_rolou.lua:70
 msgid "The story so far"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:172
-msgid "Loose threads"
+#: fuxico/telas/tela_o_que_rolou.lua:140
+msgid "Back"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:178
+#: fuxico/telas/tela_o_que_rolou.lua:142
+msgid "Read the story so far"
+msgstr ""
+
+#: fuxico/telas/tela_o_que_rolou.lua:144
+msgid "Start of the chapter"
+msgstr ""
+
+#: fuxico/telas/tela_o_que_rolou.lua:189
 msgid "Recently · %1"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:178
+#: fuxico/telas/tela_o_que_rolou.lua:189
 msgid "Recently"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:182
+#: fuxico/telas/tela_o_que_rolou.lua:194
+msgid "Loose threads"
+msgstr ""
+
+#: fuxico/telas/tela_o_que_rolou.lua:197
 msgid "Who's in the scene?"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:185
+#: fuxico/telas/tela_o_que_rolou.lua:200
 msgid "Where"
+msgstr ""
+
+#: fuxico/telas/tela_o_que_rolou.lua:207
+msgid "The memory goes up to: %1"
 msgstr ""
 
 #: main.lua:53

@@ -36,6 +36,11 @@ function Estilo.texto()
     return face("cfont", 18)
 end
 
+-- Para telas de leitura, com mais texto.
+function Estilo.grande()
+    return face("cfont", 22)
+end
+
 function Estilo.pequeno()
     return face("cfont", 15)
 end

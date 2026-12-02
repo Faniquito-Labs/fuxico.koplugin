@@ -107,7 +107,7 @@ O tamanho do resumo acompanha há quanto tempo você não lê aquele livro. Os l
 
 ### O que já existe
 
-A tela completa com memória, pelo menu (Ferramentas › Fuxico › O que rolou?) e como ação para gestos: "A história até aqui", "Fios soltos", os dois últimos blocos lidos ("Há pouco"), as pílulas de pessoas e animais ("Quem tá na cena?") e de lugares ("Onde") e os botões. Se não couber, passa de página com ‹ e ›. Se a memória acabar antes de onde a pessoa está, o primeiro cartão diz até onde ela vai. Ainda faltam o que depende das estatísticas de leitura, o "Logo antes desta página", a gaveta curta, o aviso ao abrir e a versão sem IA.
+A tela completa com memória, pelo menu (Ferramentas › Fuxico › O que rolou?) e como ação para gestos: o último bloco lido ("Há pouco"), "Fios soltos", as pílulas de pessoas e animais ("Quem tá na cena?") e de lugares ("Onde"). Dois botões ficam sempre no pé da tela: "A história até aqui" e "Começo do capítulo"; o X volta ao livro. Os textos vêm em tópicos, uma frase em cada, em letra maior. "A história até aqui" também vem em tópicos: no primeiro teste no Kindle, tudo junto ficou com texto demais e letra pequena. Se não couber, passa de página com ‹ e ›. Se a memória acabar antes de onde a pessoa está, o primeiro cartão diz até onde ela vai. Ainda faltam o que depende das estatísticas de leitura, o "Logo antes desta página", a gaveta curta, o aviso ao abrir e a versão sem IA.
 
 ### Tela completa (com memória)
 

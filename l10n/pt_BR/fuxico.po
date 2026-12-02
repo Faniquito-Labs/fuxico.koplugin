@@ -266,10 +266,6 @@ msgid "Start of the chapter"
 msgstr "Começo do capítulo"
 
 #: main.lua fuxico/telas/tela_o_que_rolou.lua
-msgid "Keep reading"
-msgstr "Continuar lendo"
-
-#: main.lua fuxico/telas/tela_o_que_rolou.lua
 msgid "Fuxico: what happened?"
 msgstr "Fuxico: o que rolou?"
 
@@ -284,3 +280,11 @@ msgstr "Este livro ainda não tem memória, então o Fuxico não tem o que conta
 #: fuxico/telas/tela_o_que_rolou.lua
 msgid "The memory goes up to: %1"
 msgstr "A memória vai até: %1"
+
+#: fuxico/telas/tela_o_que_rolou.lua
+msgid "Read the story so far"
+msgstr "A história até aqui"
+
+#: fuxico/telas/tela_o_que_rolou.lua
+msgid "Back"
+msgstr "Voltar"

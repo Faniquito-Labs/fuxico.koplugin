@@ -21,12 +21,16 @@ local Estilo = require("fuxico/componentes/estilo")
 local Textos = require("fuxico/componentes/textos")
 
 -- Tela "O que rolou?": a história até o último bloco lido. `rolou` vem de Memoria.oQueRolou, mais
--- titulo_livro, capitulo e percentual. Se não couber numa página, passa com ‹ e ›.
+-- titulo_livro, capitulo e percentual. Tudo em tópicos. A história inteira fica atrás de um botão,
+-- para a primeira página ter só o que ajuda a retomar. Se não couber, passa com ‹ e ›.
+local TOPICOS_POR_CARTAO = 3
+
 local TelaOQueRolou = InputContainer:extend{
     rolou = nil,
     ao_personagem = nil,
     ao_comeco_do_capitulo = nil,
     pagina = 1,
+    historia = false, -- mostrando a história inteira
 }
 
 function TelaOQueRolou:init()
@@ -63,9 +67,9 @@ function TelaOQueRolou:_cabecalho()
         width = self.largura,
         fullscreen = true,
         with_bottom_line = true,
-        title = _("What happened?"),
+        title = self.historia and _("The story so far") or _("What happened?"),
         subtitle = table.concat(partes, " · "),
-        close_callback = function() self:fechar() end,
+        close_callback = function() self:onFechar() end,
         show_parent = self,
     }
 end
@@ -73,8 +77,7 @@ end
 function TelaOQueRolou:_rotulo(texto)
     return TextWidget:new{
         text = texto,
-        face = Estilo.pequeno(),
-        fgcolor = Estilo.cinza_escuro,
+        face = Estilo.texto(),
         bold = true,
         max_width = self.interno,
     }
@@ -82,11 +85,11 @@ end
 
 function TelaOQueRolou:_pilula(pessoa)
     return Button:new{
-        text = pessoa.mostrado,
+        text = pessoa.curto,
         radius = Estilo.raio_pilula,
         bordersize = Estilo.borda_forte,
         text_font_bold = false,
-        text_font_size = 18,
+        text_font_size = 20,
         padding_h = Estilo.espaco * 2,
         max_width = self.interno,
         show_parent = self,
@@ -126,57 +129,69 @@ function TelaOQueRolou:_comRotulo(texto, conteudo)
     }
 end
 
-function TelaOQueRolou:_cartao(titulo, texto, notas)
-    return CartaoIA:new{ largura = self.interno, titulo = titulo, texto = texto, notas = notas }
+function TelaOQueRolou:_cartao(titulo, topicos, notas)
+    return CartaoIA:new{ largura = self.interno, titulo = titulo, topicos = topicos, notas = notas }
 end
 
-function TelaOQueRolou:_botoes()
-    local largura = math.floor((self.interno - Estilo.espaco) / 2)
-    local function botao(texto, ao_tocar)
-        return Button:new{
-            text = texto,
+-- Botões sempre à vista, no pé da tela, em qualquer página.
+function TelaOQueRolou:_barra()
+    local botoes = {}
+    if self.historia then
+        table.insert(botoes, { _("Back"), function() self:_mudarPara(false) end })
+    else
+        table.insert(botoes, { _("Read the story so far"), function() self:_mudarPara(true) end })
+        if self.ao_comeco_do_capitulo then
+            table.insert(botoes, { _("Start of the chapter"), function()
+                self:fechar()
+                self.ao_comeco_do_capitulo()
+            end })
+        end
+    end
+    local largura = math.floor((self.interno - (#botoes - 1) * Estilo.espaco) / #botoes)
+    local grupo = HorizontalGroup:new{}
+    for i, botao in ipairs(botoes) do
+        if i > 1 then
+            table.insert(grupo, HorizontalSpan:new{ width = Estilo.espaco })
+        end
+        table.insert(grupo, Button:new{
+            text = botao[1],
             width = largura,
             radius = Estilo.raio_pilula,
             bordersize = Estilo.borda_forte,
             text_font_bold = false,
             show_parent = self,
-            callback = function()
-                self:fechar()
-                ao_tocar()
-            end,
-        }
+            callback = botao[2],
+        })
     end
-    local grupo = HorizontalGroup:new{}
-    if self.ao_comeco_do_capitulo then
-        table.insert(grupo, botao(_("Start of the chapter"), self.ao_comeco_do_capitulo))
-        table.insert(grupo, HorizontalSpan:new{ width = Estilo.espaco })
-    end
-    table.insert(grupo, botao(_("Keep reading"), function() end))
     return grupo
+end
+
+-- Troca entre a tela principal e a história inteira.
+function TelaOQueRolou:_mudarPara(historia)
+    self.historia = historia
+    self.pagina = 1
+    self.inicios = { 1 }
+    self:_remontar()
 end
 
 -- Cada seção é uma função que monta o widget, para montar só as da página.
 function TelaOQueRolou:_secoes()
-    local r = self.rolou
-    local secoes = {
-        function()
-            local notas
-            if r.memoria_ate and r.memoria_ate ~= "" then
-                notas = { T(_("The memory goes up to: %1"), Textos.capituloCurto(r.memoria_ate)) }
-            end
-            return self:_cartao(_("The story so far"), r.ate_aqui, notas)
-        end,
-    }
-    if #r.fios > 0 then
-        table.insert(secoes, function()
-            return self:_cartao(_("Loose threads"), "• " .. table.concat(r.fios, "\n• "))
-        end)
+    if self.historia then
+        return self:_secoesDaHistoria()
     end
-    for _i, trecho in ipairs(r.trechos) do
+    local r = self.rolou
+    local secoes = {}
+    -- Só o último trecho: o resto está na história inteira.
+    local trecho = r.trechos[#r.trechos]
+    if trecho then
         table.insert(secoes, function()
             local onde = Textos.capituloCurto(trecho.capitulo)
-            return self:_cartao(onde ~= "" and T(_("Recently · %1"), onde) or _("Recently"), trecho.texto)
+            return self:_cartao(onde ~= "" and T(_("Recently · %1"), onde) or _("Recently"), Textos.topicos(trecho.texto),
+                self:_ateOnde())
         end)
+    end
+    if #r.fios > 0 then
+        table.insert(secoes, function() return self:_cartao(_("Loose threads"), r.fios) end)
     end
     if #r.pessoas > 0 then
         table.insert(secoes, function() return self:_comRotulo(_("Who's in the scene?"), self:_pilulas(r.pessoas)) end)
@@ -184,19 +199,42 @@ function TelaOQueRolou:_secoes()
     if #r.lugares > 0 then
         table.insert(secoes, function() return self:_comRotulo(_("Where"), self:_pilulas(r.lugares)) end)
     end
-    table.insert(secoes, function() return self:_botoes() end)
+    return secoes
+end
+
+function TelaOQueRolou:_ateOnde()
+    local ate = self.rolou.memoria_ate
+    return ate and ate ~= "" and { T(_("The memory goes up to: %1"), Textos.capituloCurto(ate)) } or nil
+end
+
+-- A história em cartões de poucos tópicos, para caberem inteiros na página.
+function TelaOQueRolou:_secoesDaHistoria()
+    local topicos = Textos.topicos(self.rolou.ate_aqui)
+    local secoes = {}
+    for inicio = 1, #topicos, TOPICOS_POR_CARTAO do
+        local fim = math.min(inicio + TOPICOS_POR_CARTAO - 1, #topicos)
+        table.insert(secoes, function()
+            local parte = {}
+            for i = inicio, fim do
+                table.insert(parte, topicos[i])
+            end
+            return self:_cartao(nil, parte, fim == #topicos and self:_ateOnde() or nil)
+        end)
+    end
     return secoes
 end
 
 function TelaOQueRolou:_montar()
     local cabecalho = self:_cabecalho()
     local rodape_altura = Screen:scaleBySize(48)
-    local livre = self.altura - cabecalho:getSize().h - rodape_altura - Estilo.espaco
+    local barra = self:_barra()
+    local barra_altura = barra:getSize().h
+    local livre = self.altura - cabecalho:getSize().h - rodape_altura - barra_altura - 2 * Estilo.espaco
     local secoes = self:_secoes()
     local corpo = VerticalGroup:new{ align = "left", VerticalSpan:new{ width = Estilo.espaco } }
     local ocupado = 0
     local inicio = self.inicios[self.pagina]
-    local ultima = inicio
+    local ultima = inicio - 1
     for i = inicio, #secoes do
         local secao = secoes[i]()
         local altura = secao:getSize().h + Estilo.espaco
@@ -226,6 +264,8 @@ function TelaOQueRolou:_montar()
             },
         },
     }
+    barra.overlap_offset = { Estilo.margem, self.altura - rodape_altura - barra_altura }
+    table.insert(partes, barra)
     if self.pagina > 1 or self.inicios[self.pagina + 1] then
         table.insert(partes, self:_rodape(rodape_altura))
     end
@@ -290,8 +330,13 @@ function TelaOQueRolou:fechar()
     UIManager:close(self)
 end
 
+-- Na história inteira, fechar volta para a tela principal.
 function TelaOQueRolou:onFechar()
-    self:fechar()
+    if self.historia then
+        self:_mudarPara(false)
+    else
+        self:fechar()
+    end
     return true
 end
 
@@ -321,7 +366,7 @@ function TelaOQueRolou:onArrastar(arg, ges)
     elseif ges.direction == "east" then
         return self:onPaginaAnterior()
     elseif ges.direction == "south" then
-        self:fechar()
+        return self:onFechar()
     end
     return true
 end
