@@ -1,14 +1,17 @@
 local Dispatcher = require("dispatcher")
 local Event = require("ui/event")
+local N_ = require("fuxico/traducao").ngettext
 local InfoMessage = require("ui/widget/infomessage")
 local T = require("ffi/util").template
 local Trapper = require("ui/trapper")
 local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
+local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local util = require("util")
 local _ = require("fuxico/traducao")
 
+local AvisoTopo = require("fuxico/componentes/aviso_topo")
 local BotaoVoltar = require("fuxico/componentes/botao_voltar")
 local Configuracoes = require("fuxico/configuracoes")
 local Impressao = require("fuxico/impressao")
@@ -16,6 +19,7 @@ local GavetaQuemE = require("fuxico/telas/gaveta_quem_e")
 local IntegracaoZen = require("fuxico/integracao_zen")
 local Memoria = require("fuxico/memoria")
 local Menu = require("fuxico/menu")
+local Parada = require("fuxico/parada")
 local Posicao = require("fuxico/posicao")
 local Semia = require("fuxico/semia")
 local TelaMencoes = require("fuxico/telas/tela_mencoes")
@@ -43,6 +47,7 @@ function Fuxico:init()
     end
     if self.ui.view and self.ui.registerTouchZones then
         self.botao_voltar = BotaoVoltar:new{ ui = self.ui }
+        self.aviso_topo = AvisoTopo:new{ ui = self.ui }
     end
     -- O Zen OS pode carregar depois do Fuxico; onReaderReady tenta de novo.
     IntegracaoZen.aplicar()
@@ -71,7 +76,63 @@ function Fuxico:onReaderReady()
         if motivo and motivo ~= "nao_existe" then
             logger.warn("Fuxico: memória recusada:", motivo)
         end
+        self.ultima_leitura = self:_ultimaLeituraGuardada()
+        self.pagina_vista = self.ui:getCurrentPage()
+        self:_avisarParada()
     end
+end
+
+-- Quando foi a última leitura deste livro. Na primeira vez com o Fuxico, vale a data do arquivo de
+-- dados que o KOReader grava ao fechar o livro.
+function Fuxico:_ultimaLeituraGuardada()
+    local guardada = self.ui.doc_settings:readSetting("fuxico_ultima_leitura")
+    if guardada then
+        return guardada
+    end
+    local dados = require("docsettings"):findSidecarFile(self.ui.document.file)
+    return dados and lfs.attributes(dados, "modification") or nil
+end
+
+-- Só conta como leitura virar de página: abrir o livro e fechar não apaga a parada.
+function Fuxico:onPageUpdate(pagina)
+    if self.pagina_vista and pagina ~= self.pagina_vista then
+        self.pagina_vista = pagina
+        self.ultima_leitura = os.time()
+    end
+end
+
+function Fuxico:onSaveSettings()
+    if self.ultima_leitura then
+        self.ui.doc_settings:saveSetting("fuxico_ultima_leitura", self.ultima_leitura)
+    end
+end
+
+-- O livro pode ficar aberto por dias com o aparelho dormindo.
+function Fuxico:onResume()
+    UIManager:scheduleIn(1, function()
+        if self.ui.document then
+            self:_avisarParada()
+        end
+    end)
+end
+
+-- Livro parado há dias: avisa ou, se faz muito tempo, abre o "O que rolou?". Uma vez por parada.
+function Fuxico:_avisarParada()
+    if not self.aviso_topo or self:_blocoLido() == 0 or self.parada_avisada == self.ultima_leitura then
+        return
+    end
+    local dias = Parada.dias(self.ultima_leitura, os.time())
+    local fazer = Parada.oQueFazer(dias, Configuracoes:ler("aviso_parada_dias"))
+    if not fazer then
+        return
+    end
+    self.parada_avisada = self.ultima_leitura
+    if fazer == "abrir" then
+        self:oQueRolou()
+        return
+    end
+    self.aviso_topo:mostrar(T(N_("It's been 1 day. What happened?", "It's been %1 days. What happened?", dias), dias),
+        _("See"), function() self:oQueRolou() end)
 end
 
 function Fuxico:onCloseDocument()
@@ -79,6 +140,9 @@ function Fuxico:onCloseDocument()
     self.memoria = nil
     if self.botao_voltar then
         self.botao_voltar:esconder()
+    end
+    if self.aviso_topo then
+        self.aviso_topo:esconder()
     end
 end
 
@@ -302,6 +366,9 @@ end
 
 -- Abre o "O que rolou?" até o último bloco lido.
 function Fuxico:oQueRolou()
+    if self.aviso_topo then
+        self.aviso_topo:esconder()
+    end
     local n = self:_blocoLido()
     local rolou = self.memoria and Memoria.oQueRolou(self.memoria, n)
     if not rolou then

@@ -110,6 +110,18 @@ confere("tópicos: abreviação não corta", topicos[1], "D. Glória chegou.")
 confere("tópicos: fim sem ponto", topicos[3], "Ela disse que o Sr. Silva viria")
 confere("tópicos: vazio", #Textos.topicos(""), 0)
 
+local Parada = require("fuxico/parada")
+local DIA = 86400
+confere("parada: dias inteiros", Parada.dias(0, 9 * DIA + 100), 9)
+confere("parada: menos de um dia", Parada.dias(1000, 1000 + DIA - 1), 0)
+confere("parada: relógio para trás", Parada.dias(5000, 1000), 0)
+confere("parada: sem data", Parada.dias(nil, 1000), 0)
+confere("parada: curta", Parada.oQueFazer(2, 3), nil)
+confere("parada: média", Parada.oQueFazer(3, 3), "avisar")
+confere("parada: quase longa", Parada.oQueFazer(19, 3), "avisar")
+confere("parada: longa", Parada.oQueFazer(20, 3), "abrir")
+confere("parada: desligada", Parada.oQueFazer(90, 0), nil)
+
 -- Até onde leu.
 local meio = { fragmento = 2, palavra = 50 }
 confere("no meio do último bloco", Memoria.blocoLido(m, meio, false), 1)

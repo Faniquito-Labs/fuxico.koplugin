@@ -288,3 +288,27 @@ msgstr "A história até aqui"
 #: fuxico/telas/tela_o_que_rolou.lua
 msgid "Back"
 msgstr "Voltar"
+
+#: fuxico/menu.lua
+msgid "never"
+msgstr "nunca"
+
+#: fuxico/menu.lua
+msgid "1 day"
+msgid_plural "%1 days"
+msgstr[0] "1 dia"
+msgstr[1] "%1 dias"
+
+#: fuxico/menu.lua
+msgid "Remind me after a break: %1"
+msgstr "Avisar se o livro ficar parado: %1"
+
+#: main.lua
+msgid "It's been 1 day. What happened?"
+msgid_plural "It's been %1 days. What happened?"
+msgstr[0] "Faz 1 dia. Quer ver o que rolou?"
+msgstr[1] "Faz %1 dias. Quer ver o que rolou?"
+
+#: main.lua
+msgid "See"
+msgstr "Ver"
