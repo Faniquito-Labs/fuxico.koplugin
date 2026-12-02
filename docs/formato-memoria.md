@@ -134,7 +134,9 @@ O processador no PC conhece o *spine* do EPUB e conta as palavras. No Kindle, o 
 
 A regra está em `fuxico/posicao.lua` e em `ferramentas/memoria/posicao.py`. Nos 28 livros de teste (2.032 fragmentos, 3,8 milhões de palavras), as duas contam igual **sobre o mesmo texto**.
 
-*(A confirmar no KOReader: se o texto que ele extrai do fragmento é o mesmo que o PC tira do EPUB, por exemplo com texto escondido por CSS, e se a numeração dos fragmentos segue o spine em todo EPUB.)*
+**Conferido em 02/12/2026** no motor de leitura do KOReader v2026.07.1 para Linux, nos mesmos 28 livros: o número de fragmentos é igual em todos. Nas 13.193 páginas, 2.049 começam antes de qualquer palavra do fragmento; nas outras 11.144, a contagem bate em 11.141. As 3 diferenças (de 1 a 6 palavras) estão em páginas de sumário com listas, de 2 livros, e o Kindle conta para menos, o que não adianta nenhum bloco. A conversão mais lenta levou 0,025 s no computador.
+
+Ainda não conferido: o tempo no Kindle, livro com um fragmento só, e livro com texto escondido por CSS.
 
 ## Chave do livro
 
