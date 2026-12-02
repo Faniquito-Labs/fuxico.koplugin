@@ -21,63 +21,63 @@ Anote em cada item: ✅ funcionou, ⚠️ funcionou com ressalva, ❌ não funci
 
 ### Dicionário e menu de seleção
 
-- [ ] Segurar o dedo num nome ("Capitu") abre o dicionário com o botão **Quem é esse?** embaixo.
-- [ ] Segurar numa palavra comum ("cerca", "Então") abre o dicionário **sem** o botão.
+- [x] Segurar o dedo num nome ("Capitu") abre o dicionário com o botão **Quem é esse?** embaixo.
+- [x] Segurar numa palavra comum em minúscula ("cerca", "então") abre o dicionário **sem** o botão. Com maiúscula no começo da frase ("Então") o botão aparece, e quem barra é a gaveta (veja o último item da Gaveta).
 - [ ] Tocar em **Quem é esse?** no dicionário fecha o dicionário e abre a gaveta.
-- [ ] Nome composto ("José Dias") selecionado com o arraste mostra o botão no menu de seleção.
-- [ ] Nome com acento ("Ângela", "Élio") mostra o botão.
-- [ ] Com **Só em nomes próprios** desligado, o botão aparece em qualquer palavra.
+- [x] Nome composto ("José Dias") selecionado com o arraste mostra o botão no menu de seleção.
+- [x] Nome com acento ("Ângela", "Élio") mostra o botão.
+- [x] Com **Só em nomes próprios** desligado, o botão aparece em qualquer palavra.
 
 ### Busca
 
-- [ ] A mensagem "Procurando menções… (toque para cancelar)" aparece e some.
-- [ ] Tocar na mensagem cancela a busca sem travar o KOReader.
-- [ ] **Tempo no romance curto:** ___ segundos.
+- [x] A mensagem "Procurando menções… (toque para cancelar)" aparece e some.
+- [x] Tocar na mensagem cancela a busca sem travar o KOReader.
+- [x] **Tempo no romance curto:** 9 segundos (*A Arma Escarlate*).
 - [ ] **Tempo no livro de 1.000 páginas** com um personagem principal: ___ segundos. Se passar de 10 s, anotar.
-- [ ] O Kindle não fica sem responder durante a busca.
+- [x] O Kindle não fica sem responder durante a busca.
 
 ### Gaveta
 
-- [ ] Abre por cima da página, com a página visível em cima.
-- [ ] Os números batem: menções, "desde", "até a pág.".
-- [ ] A miniatura da linha do tempo tem os tracinhos antes do cursor e o tracejado depois.
-- [ ] **Cartão preto do aviso de sumiço:** o texto branco fica legível, e ao fechar a gaveta **não sobra fantasma** na página. Testar com um personagem que some por muitas páginas.
-- [ ] Tocar num cartão leva ao trecho e fecha a gaveta.
-- [ ] Tocar fora da gaveta fecha.
-- [ ] Deslizar para baixo fecha.
-- [ ] Com uma palavra que não é nome (forçando o botão com a proteção desligada e religada), aparece "Não parece ser um nome", e Dicionário, Buscar e "Mostrar mesmo assim" funcionam.
+- [x] Abre por cima da página, com a página visível em cima.
+- [x] Os números batem: menções, "desde", "até a pág.".
+- [x] A miniatura da linha do tempo tem os tracinhos antes do cursor e o tracejado depois.
+- [x] **Cartão preto do aviso de sumiço:** o texto branco fica legível, e ao fechar a gaveta **não sobra fantasma** na página. Testar com um personagem que some por muitas páginas.
+- [x] Tocar num cartão leva ao trecho e fecha a gaveta.
+- [x] Tocar fora da gaveta fecha.
+- [x] Deslizar para baixo fecha.
+- [x] Com **Só em nomes próprios** ligado, segurar numa palavra comum com maiúscula no começo da frase ("Então", "Quando", "Depois") e tocar em **Quem é esse?**: aparece "Não parece ser um nome", e Dicionário, Buscar e "Mostrar mesmo assim" funcionam. Com a opção desligada o aviso nunca aparece, de propósito.
 
 ### Tela completa
 
-- [ ] "Ver as N menções" abre a tela cheia, sem resto da gaveta por baixo.
-- [ ] Os cartões cabem na tela e o rodapé mostra o intervalo ("1–5 de 103").
-- [ ] Os botões ‹ e › e o deslizar para os lados trocam a página.
-- [ ] "Recentes" e "Por capítulo" trocam a ordem e voltam para a primeira página.
-- [ ] O X fecha a tela.
-- [ ] A troca de página não deixa fantasma (é uma atualização parcial do e-ink).
+- [x] "Ver as N menções" abre a tela cheia, sem resto da gaveta por baixo.
+- [x] Os cartões cabem na tela e o rodapé mostra o intervalo ("1–5 de 103").
+- [x] Os botões ‹ e › e o deslizar para os lados trocam a página.
+- [x] "Recentes" e "Por capítulo" trocam a ordem e voltam para a primeira página.
+- [x] O X fecha a tela.
+- [x] A troca de página não deixa fantasma (é uma atualização parcial do e-ink).
 
 ### Ir e voltar
 
-- [ ] Tocar numa menção pula para a página certa.
-- [ ] O "voltar" do KOReader (gesto ou menu) retorna à página em que você estava.
+- [x] Tocar numa menção pula para a página certa.
+- [x] O "voltar" do KOReader (gesto ou menu) retorna à página em que você estava.
 
 ### Menu e configurações
 
-- [ ] **Ferramentas › Fuxico › Ajustes do "Quem é esse?"** mostra as quatro opções, e cada uma muda o comportamento.
-- [ ] "Avisar quando sumiu por" abre o seletor de números, e o valor novo aparece no texto do item.
-- [ ] "Abrir direto a tela completa" pula a gaveta.
-- [ ] As opções continuam valendo depois de reiniciar o KOReader.
-- [ ] "Sobre e privacidade" mostra a versão e o link do repositório.
+- [x] **Ferramentas › Fuxico › Ajustes do "Quem é esse?"** mostra as quatro opções, e cada uma muda o comportamento.
+- [x] "Avisar quando sumiu por" abre o seletor de números, e o valor novo aparece no texto do item.
+- [x] "Abrir direto a tela completa" pula a gaveta.
+- [x] As opções continuam valendo depois de reiniciar o KOReader.
+- [x] "Sobre e privacidade" mostra a versão e o link do repositório.
 
 ### Tradução
 
-- [ ] Toda a interface do Fuxico aparece em português, inclusive o nome e a descrição na lista de plugins. Se aparecer em inglês, procurar "Fuxico: tradução" no `koreader/crash.log`.
-- [ ] Os plurais estão certos ("1 menção", "2 menções", "há 1 página").
+- [x] Toda a interface do Fuxico aparece em português, inclusive o nome e a descrição na lista de plugins. Se aparecer em inglês, procurar "Fuxico: tradução" no `koreader/crash.log`.
+- [x] Os plurais estão certos ("1 menção", "2 menções", "há 1 página").
 
 ### Casos difíceis
 
 - [ ] Livro sem sumário: a gaveta mostra "pág. N" no lugar do capítulo, sem erro.
-- [ ] Nome que só aparece uma vez (a seleção é a primeira menção): "Esta é a primeira menção.", sem botão de ver todas.
+- [x] Nome que só aparece uma vez (a seleção é a primeira menção): "Esta é a primeira menção.", sem botão de ver todas.
 - [ ] Livro em PDF: o botão não aparece.
 - [ ] Girar a tela com a gaveta aberta não trava (ela pode fechar).
 
@@ -139,3 +139,48 @@ Instalação. Primeira tentativa, ainda sem o checklist:
 - A correção foi a [integração com o Zen OS](arquitetura.md#integração-com-o-zen-os): o Fuxico se apresenta como plugin conhecido e o botão vai para baixo dos ícones nos dois lugares, sem depender da opção. ✅ Confirmado no aparelho.
 - ✅ Com a integração, o botão aparece embaixo dos ícones no dicionário e no menu de seleção, mesmo com **Mostrar outros itens** desligado.
 - ⚠️ A mensagem "Procurando menções…" aparecia numa faixa no pé da tela, feia. Virou um cartão no meio da tela, como os avisos do KOReader, com o nome procurado ("Procurando menções de “Katniss”…"). Tocar nele continua cancelando. ✅ Conferido no aparelho em 28/11/2026.
+
+### 29/11/2026 · KOReader v2026.07.2 · Fuxico 0.1.0
+
+Dicionário e menu de seleção:
+
+- ✅ Palavra comum abre o dicionário sem o botão.
+- ✅ Nome com acento ("Idá") mostra o botão.
+- ✅ Com **Só em nomes próprios** desligado, o botão aparece numa palavra comum ("ameaça").
+
+Busca:
+
+- ✅ Tocar na mensagem cancela a busca sem travar o KOReader.
+- ⚠️ No romance curto (*A Arma Escarlate*) a busca levou 9 segundos, perto do limite de 10 s. Num livro de 1.000 páginas deve passar disso. Ainda não foi testado, porque não havia um livro grande no aparelho.
+- ✅ Durante a busca, o único toque que funciona é o que cancela; o resto da tela espera a busca acabar. É o comportamento esperado do Trapper, não um travamento.
+
+Gaveta:
+
+- ✅ Abre por cima da página, e os números batem.
+- ⚠️ Miniatura da linha do tempo: com 2.106 menções, os tracinhos viram uma linha preta quase contínua. Funciona, mas não informa nada para um personagem principal. Fica como melhoria no roteiro.
+- ✅ Cartão preto do aviso de sumiço legível, com a informação certa e sem fantasma ao fechar.
+- ✅ Tocar num cartão, tocar fora e deslizar para baixo fecham a gaveta. O pulo para a menção funciona, e o "voltar para a pág. N" no canto inferior esquerdo também.
+- ✅ "Não parece ser um nome" aparece em "Por" com **Só em nomes próprios** ligado. (Na primeira tentativa a opção estava desligada, e aí o aviso não aparece por desenho; o item do checklist foi reescrito.) Dicionário abre a palavra, e dali o "Quem é esse?" volta; Buscar funciona.
+- ❌ "Mostrar mesmo assim" em "Com" listou também "completa", "Como", "recomendou" e "acompanhado". A busca aceita o nome dentro de outra palavra. Isso vale para nomes também ("Ana" em "Mariana") e infla a contagem e a miniatura.
+- ⚠️ "Agradeço" passou como nome e abriu a gaveta normal. Como a palavra só aparece no começo de frase, nunca em minúscula no meio, a regra não tem como desconfiar.
+
+Tela completa:
+
+- ✅ Abre sem resto da gaveta; os cartões cabem e o rodapé mostra o intervalo.
+- ✅ Paginação (‹ ›, deslizar), Recentes / Por capítulo e o X funcionam.
+- ⚠️ O destaque preto do botão de página apertado fica colado nos números do rodapé. Falta um respiro entre eles.
+- ⚠️ Sobra um pouco de fantasma ao trocar de página.
+- ⚠️ Tocar numa menção (na tela ou na gaveta) fecha tudo. Se o toque foi sem querer, ou para ver outra menção depois, é preciso refazer a busca. Ideias: guardar o último resultado para reabrir na hora, e um jeito rápido de voltar à lista (por exemplo, "Quem é esse?" no mesmo nome reabre sem buscar, ou um item "Voltar às menções").
+
+Menu e configurações:
+
+- ✅ As quatro opções aparecem; "Avisar quando sumiu por" muda o número e o texto do item; as opções continuam depois de reiniciar.
+- ⚠️ "Abrir direto a tela completa" funciona, mas o nome não deixa claro o que faz. Algo como "Pular a gaveta e abrir a lista de menções" explicaria melhor.
+- ✅ "Sobre e privacidade" mostra a versão, o texto sobre privacidade e o link do repositório.
+
+Tradução e casos difíceis:
+
+- ✅ Tudo em português, inclusive na lista de plugins; plurais certos.
+- ⚠️ O seletor de "Avisar quando sumiu por" (o seletor de números padrão do KOReader) é estranho: o valor padrão e os botões de diminuir e aumentar não parecem botões. Uma lista curta de opções (10, 20, 30, 50, 100 páginas) seria mais clara.
+- ✅ Nome que só aparece uma vez: "Esta é a primeira menção.", sem botão de ver todas.
+- ⏳ Não testados: livro sem sumário e PDF (não havia no aparelho), girar a tela e o livro de 1.000 páginas.
