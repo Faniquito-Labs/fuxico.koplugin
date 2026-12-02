@@ -207,6 +207,6 @@ Com a memória dos 10 primeiros blocos de *Jogos Vorazes*, feita no PC e copiada
 - ✅ A ficha aparece na hora, o cartão preto é legível e não sobra fantasma.
 - ✅ "Como a ficha mudou" e "Procurar as menções no livro".
 - ✅ No começo do capítulo 1, "Prim" abre a versão sem ficha.
-- ⏳ "padeiro" com **Só em nomes próprios** ligado: o botão não apareceu. No computador aparece, mas só depois do bloco em que a memória o conhece (fim da primeira metade do capítulo 3). Falta saber em que página foi o teste.
+- ✅ "padeiro" com **Só em nomes próprios** ligado: o botão aparece depois do capítulo 4. Antes disso não aparece, de propósito: a memória ainda não o conhece.
 - ✅ "Agradeço" mostra "Não parece ser um nome", e "com" depois de "Com" abre na hora.
 - Tempos, medidos por SSH com o motor de leitura: ler a memória 0,09 s, conferir o livro 0,13 s, posição 0,01 s, dividir o livro em 54 blocos 0,87 s.
