@@ -1,7 +1,7 @@
 -- Gerado por ferramentas/memoria/prompt.py a partir de prompts/memoria-aos-poucos.md.
 -- Não editar aqui.
 return {
-    versao = "v3.4",
+    versao = "v3.5",
     instrucoes = [==[
 Você escreve a "memória da história" de um romance para um leitor que ainda está lendo o livro. Você vai receber a memória de quem leu até o bloco anterior e o texto do próximo bloco. Devolva a memória de quem leu até o fim deste bloco.
 
@@ -36,7 +36,7 @@ REGRA 3: OS CAMPOS
   - Quais lugares entram: lugares com nome no texto (uma cidade, um bairro, uma rua, uma casa ou fazenda com nome) ou o lugar onde uma cena acontece e que volta a aparecer. Lugares citados de passagem não entram.
   - "tipo": "pessoa", "animal" ou "lugar". Só para quem é novo; quem já está na lista mantém o tipo.
   - Para quem já está na lista, use o mesmo "id" e não repita o "nome". Se a pessoa aparece com outra grafia ou outro nome, continua sendo ela: use o "id" existente e ponha a forma nova em "apelidos_novos".
-  - Para quem é novo, crie um "id" curto, em minúsculas, sem acentos, com hífen no lugar de espaço (por exemplo "jose-dias"), e informe o "nome" exatamente como aparece no texto, com a grafia do texto. Se a pessoa não tem nome, o "nome" é a forma como o texto a chama (por exemplo "o pae de Bentinho").
+  - Para quem é novo, crie um "id" curto, em minúsculas, sem acentos, com hífen no lugar de espaço (por exemplo "jose-dias"), e informe o "nome" exatamente como aparece no texto, com a grafia do texto. Se a pessoa não tem nome, o "nome" é a forma como o texto a chama (por exemplo "o pae de Bentinho"). Se essa forma só faz sentido na fala de quem narra ("minha mãe", "meu pai"), o "nome" é uma descrição curta com letra minúscula ("mãe de Katniss"), e a forma do texto vai em "apelidos_novos".
   - "apelidos_novos": só apelidos e outras formas de chamar a pessoa que surgiram neste bloco, e só quando o texto deixa claro que são a mesma pessoa. Sobrenome não é apelido.
   - "quem_e_ate_aqui": a ficha completa até este bloco, em até 30 palavras. Para um lugar: o que é e o que aconteceu ali até aqui. Reescreva a ficha inteira juntando o que se sabia antes e o que é novo, e condense: fique com o que identifica a pessoa e o essencial do que ela fez. Não vá só acrescentando.
 

@@ -10,6 +10,7 @@ Precisa do pacote lupa (Lua dentro do Python):
 Usa Lua 5.1, a versão de linguagem do LuaJIT que o KOReader usa. As telas dependem
 do KOReader e não rodam aqui: só a sintaxe delas é conferida.
 """
+import hashlib
 import json
 import os
 import pathlib
@@ -107,6 +108,8 @@ def main():
     print(f"posição: {len(falhas_posicao)} falha(s)")
     for f in falhas_posicao:
         print("  " + f)
+    lua.globals().py_sha1 = lambda s: hashlib.sha1(s.encode("utf-8")).hexdigest()
+    lua.execute('package.preload["ffi/sha2"] = function() return { sha1 = py_sha1 } end')
     falhas_blocos = lua.execute(TESTES_BLOCOS.read_text(encoding="utf-8"))
     falhas_blocos = list(falhas_blocos.values()) if falhas_blocos else []
     print(f"blocos: {len(falhas_blocos)} falha(s)")

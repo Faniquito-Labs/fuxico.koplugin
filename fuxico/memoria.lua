@@ -98,6 +98,15 @@ function Memoria.ler(caminho)
     return m
 end
 
+-- O json do KOReader escreve uma lista vazia como {}. Aqui viram [], para outros programas lerem.
+-- Dentro de um texto as aspas vêm com barra, então o padrão não confunde.
+function Memoria.listasVazias(conteudo)
+    for _, campo in ipairs{ "apelidos", "fichas", "fios_soltos", "presentes", "blocos", "personagens", "impressoes" } do
+        conteudo = conteudo:gsub('"' .. campo .. '"%s*:%s*{%s*}', '"' .. campo .. '":[]')
+    end
+    return conteudo
+end
+
 -- Grava num arquivo ao lado e troca no fim, para uma bateria que acaba no meio não estragar a
 -- memória que já existia.
 function Memoria.gravar(caminho, m)
@@ -109,6 +118,7 @@ function Memoria.gravar(caminho, m)
     if not ok then
         return nil, "json"
     end
+    conteudo = Memoria.listasVazias(conteudo)
     local util = require("util")
     util.makePath(caminho:match("^(.*)/[^/]*$"))
     local provisorio = caminho .. ".novo"
@@ -304,6 +314,42 @@ function Memoria.procurar(m, nome, n)
     return pelo_nome
 end
 
+-- Forma curta de chamar alguém até o bloco n: o apelido mais curto feito de palavras do nome
+-- ("Haymitch" para "Haymitch Abernathy"), ou o próprio nome.
+function Memoria.nomeCurto(p, n)
+    local palavras = {}
+    for palavra in p.nome:gmatch("%S+") do
+        palavras[palavra] = true
+    end
+    local curto = p.nome
+    for _, a in ipairs(p.apelidos) do
+        if a.desde_bloco <= n and #a.apelido < #curto then
+            local todas = a.apelido ~= ""
+            for palavra in a.apelido:gmatch("%S+") do
+                todas = todas and palavras[palavra]
+            end
+            if todas then
+                curto = a.apelido
+            end
+        end
+    end
+    return curto
+end
+
+-- Histórico da ficha: a última versão de cada capítulo. `fichas` em ordem, cada uma com `capitulo`.
+function Memoria.resumirHistorico(fichas)
+    local resumo = {}
+    for _, ficha in ipairs(fichas) do
+        local ultima = resumo[#resumo]
+        if ultima and ficha.capitulo ~= "" and ultima.capitulo == ficha.capitulo then
+            resumo[#resumo] = ficha
+        else
+            table.insert(resumo, ficha)
+        end
+    end
+    return resumo
+end
+
 -- Pessoas e animais que mais dividem blocos com este, até o bloco n: só os nomes.
 function Memoria.apareceMaisCom(m, id, n, quantos)
     local contagem, ordem = {}, {}
@@ -317,7 +363,7 @@ function Memoria.apareceMaisCom(m, id, n, quantos)
             local p = outro ~= id and Memoria.porId(m, outro)
             if p and Memoria.tipo(p) ~= "lugar" then
                 if not contagem[outro] then
-                    table.insert(ordem, { id = outro, nome = p.nome, posicao = #ordem })
+                    table.insert(ordem, { id = outro, nome = Memoria.nomeCurto(p, n), posicao = #ordem })
                 end
                 contagem[outro] = (contagem[outro] or 0) + 1
             end
@@ -342,11 +388,21 @@ function Memoria.caminhoAoLado(livro)
 end
 
 -- A memória de um livro. Se há uma feita no PC ao lado dele, ela vai para a pasta .sdr, a menos
--- que a de lá tenha mais blocos.
-function Memoria.doLivro(livro)
+-- que a de lá tenha mais blocos. `confere(memoria)` diz se a memória é do livro aberto.
+function Memoria.doLivro(livro, confere)
     local caminho, ao_lado = Memoria.caminho(livro), Memoria.caminhoAoLado(livro)
-    local atual, motivo = Memoria.ler(caminho)
-    local nova = Memoria.ler(ao_lado)
+    local function lerDele(onde)
+        local m, motivo = Memoria.ler(onde)
+        if m and not confere(m) then
+            return nil, "outro_livro"
+        end
+        return m, motivo
+    end
+    local atual, motivo = lerDele(caminho)
+    local nova, motivo_nova = lerDele(ao_lado)
+    if motivo == "nao_existe" then
+        motivo = motivo_nova
+    end
     if nova and (not atual or #nova.blocos >= #atual.blocos) then
         if Memoria.gravar(caminho, nova) then
             os.remove(ao_lado)

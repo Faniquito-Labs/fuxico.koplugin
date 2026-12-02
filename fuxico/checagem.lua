@@ -181,6 +181,12 @@ local function lista(valor)
     return type(valor) == "table" and valor or {}
 end
 
+-- "mãe de Katniss": descrição no lugar do nome, para quem o narrador chama de "minha mãe". Não
+-- precisa estar no texto, mas não pode citar nome do futuro.
+local function ehDescricao(nome)
+    return not Semia.ehMaiuscula(Semia.primeiroCaractere(nome))
+end
+
 -- Problemas da resposta r do bloco n, dada a memória até n - 1:
 -- { campo, problema, tipo = "spoiler_nome" | "limites" | "estrutura" | "duplicata" }.
 function Checagem:problemas(n, r, memoria)
@@ -263,7 +269,9 @@ function Checagem:problemas(n, r, memoria)
                         aponta(campo, "duplicata", string.format('cria o id novo "%s" para "%s", que já está na lista como "%s"', id, nome, dono))
                     end
                     local pb = self:primeiroBloco(nome)
-                    if not pb then
+                    if forma[1] == "nome" and ehDescricao(nome) then
+                        nomes(campo, nome)
+                    elseif not pb then
                         aponta(campo, "spoiler_nome", string.format('traz o %s "%s", que não aparece no texto', forma[1], nome))
                     elseif pb > n then
                         aponta(campo, "spoiler_nome", string.format('cita "%s", que ainda não apareceu no texto', nome))
@@ -341,7 +349,8 @@ function Checagem:limpar(n, r, memoria)
     for _, p in ipairs(lista(r.personagens_novos_ou_atualizados)) do
         if type(p) == "table" and texto(p.id) ~= "" then
             local nome = texto(p.nome)
-            local nome_bom = nome ~= "" and jaApareceu(nome)
+            local nome_bom = nome ~= "" and (jaApareceu(nome)
+                or ehDescricao(nome) and #self:nomesDoFuturo(nome, n) == 0)
             if conhecidos[p.id] or nome_bom then
                 conhecidos[p.id] = true
                 local apelidos = {}

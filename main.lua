@@ -9,6 +9,7 @@ local _ = require("fuxico/traducao")
 
 local BotaoVoltar = require("fuxico/componentes/botao_voltar")
 local Configuracoes = require("fuxico/configuracoes")
+local Impressao = require("fuxico/impressao")
 local GavetaQuemE = require("fuxico/telas/gaveta_quem_e")
 local IntegracaoZen = require("fuxico/integracao_zen")
 local Memoria = require("fuxico/memoria")
@@ -47,8 +48,17 @@ function Fuxico:onReaderReady()
     IntegracaoZen.aplicar()
     self.memoria = nil
     if self:_disponivel() then
-        local memoria, motivo = Memoria.doLivro(self.ui.document.file)
+        local documento = self.ui.document
+        local memoria, motivo = Memoria.doLivro(documento.file, function(m)
+            return Impressao.confere(documento, m.livro)
+        end)
         self.memoria = memoria
+        if not memoria and motivo == "outro_livro" then
+            UIManager:show(InfoMessage:new{
+                text = _("The memory saved for this book belongs to another edition, so Fuxico won't use it."),
+                timeout = 6,
+            })
+        end
         if motivo and motivo ~= "nao_existe" then
             logger.warn("Fuxico: memória recusada:", motivo)
         end
@@ -97,6 +107,7 @@ function Fuxico:_fichas(texto)
             for _, ficha in ipairs(visto.fichas) do
                 ficha.capitulo = blocos[ficha.bloco].capitulos[2]
             end
+            visto.fichas = Memoria.resumirHistorico(visto.fichas)
             table.insert(fichas, visto)
         end
     end

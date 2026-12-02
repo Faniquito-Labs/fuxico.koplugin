@@ -59,26 +59,37 @@ local function fimDoCorpo(documento, inicio)
     return base .. baixo
 end
 
--- Textos dos fragmentos, na ordem, ou nil se o livro não tem fragmentos.
-function Blocos.textos(documento)
-    local inicios = {}
-    while documento:isXPointerInDocument(inicioDoFragmento(#inicios + 1)) do
-        table.insert(inicios, inicioDoFragmento(#inicios + 1))
+local function inicioDe(documento, n)
+    local inicio = inicioDoFragmento(n)
+    if documento:isXPointerInDocument(inicio) then
+        return inicio
     end
-    if #inicios == 0 and documento:isXPointerInDocument(raizUnica()) then
-        inicios[1] = raizUnica()
-    end
-    if #inicios == 0 then
+    return n == 1 and documento:isXPointerInDocument(raizUnica()) and raizUnica() or nil
+end
+
+function Blocos.temFragmento(documento, n)
+    return inicioDe(documento, n) ~= nil
+end
+
+-- Texto de um fragmento só, ou nil se ele não existe.
+function Blocos.textoDoFragmento(documento, n)
+    local inicio = inicioDe(documento, n)
+    if not inicio then
         return nil
     end
+    local fim = inicioDe(documento, n + 1) or fimDoCorpo(documento, inicio)
+    -- Com início e fim iguais, o KOReader devolve texto que não está entre eles.
+    local tem = (documento:compareXPointers(inicio, fim) or 0) > 0
+    return tem and documento:getTextFromXPointers(inicio, fim) or ""
+end
+
+-- Textos dos fragmentos, na ordem, ou nil se o livro não tem fragmentos.
+function Blocos.textos(documento)
     local textos = {}
-    for i, inicio in ipairs(inicios) do
-        local fim = inicios[i + 1] or fimDoCorpo(documento, inicio)
-        -- Com início e fim iguais, o KOReader devolve texto que não está entre eles.
-        local tem = (documento:compareXPointers(inicio, fim) or 0) > 0
-        textos[i] = tem and documento:getTextFromXPointers(inicio, fim) or ""
+    while Blocos.temFragmento(documento, #textos + 1) do
+        table.insert(textos, Blocos.textoDoFragmento(documento, #textos + 1))
     end
-    return textos
+    return #textos > 0 and textos or nil
 end
 
 -- Começo de cada capítulo do sumário, em ordem: { titulo, fragmento, palavra }.
