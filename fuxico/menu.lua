@@ -11,7 +11,17 @@ local REPOSITORIO = "https://github.com/Faniquito-Labs/fuxico.koplugin"
 -- Opções do aviso de sumiço, em páginas. Uma lista curta é mais clara que um seletor de números.
 local OPCOES_SUMICO = { 10, 20, 30, 50, 100 }
 
+-- Dias parado para avisar ao abrir o livro; 0 é nunca.
+local OPCOES_PARADA = { 0, 2, 3, 7, 15 }
+
 local Menu = {}
+
+local function dias(n)
+    if n == 0 then
+        return _("never")
+    end
+    return T(N_("1 day", "%1 days", n), n)
+end
 
 local function caixa(texto, chave)
     return {
@@ -34,6 +44,23 @@ function Menu.itens(plugin)
             {
                 text = _("What happened?"),
                 callback = function() plugin:oQueRolou() end,
+            },
+            {
+                text_func = function()
+                    return T(_("Remind me after a break: %1"), dias(Configuracoes:ler("aviso_parada_dias")))
+                end,
+                sub_item_table_func = function()
+                    local opcoes = {}
+                    for __, n in ipairs(OPCOES_PARADA) do
+                        table.insert(opcoes, {
+                            text = dias(n),
+                            radio = true,
+                            checked_func = function() return Configuracoes:ler("aviso_parada_dias") == n end,
+                            callback = function() Configuracoes:gravar("aviso_parada_dias", n) end,
+                        })
+                    end
+                    return opcoes
+                end,
             },
             {
                 text = _("“Who is this?” settings"),

@@ -4,6 +4,7 @@ local LuaSettings = require("luasettings")
 local PADROES = {
     so_nomes_proprios = true,
     aviso_sumico_paginas = 30,
+    aviso_parada_dias = 3,
     mostrar_miniatura = true,
     abrir_tela_completa = false,
 }

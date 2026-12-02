@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: _meta.lua:6 fuxico/menu.lua:31
+#: _meta.lua:6 fuxico/menu.lua:41
 msgid "Fuxico"
 msgstr ""
 
@@ -21,31 +21,39 @@ msgstr ""
 msgid "ch. %1"
 msgstr ""
 
-#: fuxico/menu.lua:35 fuxico/telas/tela_o_que_rolou.lua:88
+#: fuxico/menu.lua:21
+msgid "never"
+msgstr ""
+
+#: fuxico/menu.lua:45 fuxico/telas/tela_o_que_rolou.lua:90
 msgid "What happened?"
 msgstr ""
 
-#: fuxico/menu.lua:39
+#: fuxico/menu.lua:50
+msgid "Remind me after a break: %1"
+msgstr ""
+
+#: fuxico/menu.lua:66
 msgid "“Who is this?” settings"
 msgstr ""
 
-#: fuxico/menu.lua:41
+#: fuxico/menu.lua:68
 msgid "Only on proper names"
 msgstr ""
 
-#: fuxico/menu.lua:64
+#: fuxico/menu.lua:91
 msgid "Show the timeline thumbnail"
 msgstr ""
 
-#: fuxico/menu.lua:65
+#: fuxico/menu.lua:92
 msgid "Skip the drawer and open the list of mentions"
 msgstr ""
 
-#: fuxico/menu.lua:69
+#: fuxico/menu.lua:96
 msgid "About and privacy"
 msgstr ""
 
-#: fuxico/menu.lua:73
+#: fuxico/menu.lua:100
 msgid ""
 "Fuxico %1\n"
 "\n"
@@ -54,13 +62,19 @@ msgid ""
 "%2"
 msgstr ""
 
-#: fuxico/menu.lua:45
+#: fuxico/menu.lua:23
+msgid "1 day"
+msgid_plural "%1 days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: fuxico/menu.lua:72
 msgid "Warn when missing for: 1 page"
 msgid_plural "Warn when missing for: %1 pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/menu.lua:51
+#: fuxico/menu.lua:78
 msgid "1 page"
 msgid_plural "%1 pages"
 msgstr[0] ""
@@ -70,7 +84,7 @@ msgstr[1] ""
 msgid "on this page"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:80 fuxico/telas/gaveta_quem_e.lua:337
+#: fuxico/telas/gaveta_quem_e.lua:80 fuxico/telas/gaveta_quem_e.lua:338
 msgid "page %1"
 msgstr ""
 
@@ -114,55 +128,55 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:241
+#: fuxico/telas/gaveta_quem_e.lua:242
 msgid "Look for mentions in the book"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:250
+#: fuxico/telas/gaveta_quem_e.lua:251
 msgid "Doesn't look like a name"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:257
+#: fuxico/telas/gaveta_quem_e.lua:258
 msgid "This word only appears at the start of sentences in this book, and it's a common word, so it's probably not a name."
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:258
+#: fuxico/telas/gaveta_quem_e.lua:259
 msgid "In the middle of sentences, this word usually appears in lowercase, so it's probably not a name."
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:266
+#: fuxico/telas/gaveta_quem_e.lua:267
 msgid "Dictionary"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:267
+#: fuxico/telas/gaveta_quem_e.lua:268
 msgid "Search"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:270
+#: fuxico/telas/gaveta_quem_e.lua:271
 msgid "Show anyway"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:280
+#: fuxico/telas/gaveta_quem_e.lua:281
 msgid "since %1"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:283 fuxico/telas/tela_mencoes.lua:83
+#: fuxico/telas/gaveta_quem_e.lua:284 fuxico/telas/tela_mencoes.lua:83
 msgid "up to page %1"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:300
+#: fuxico/telas/gaveta_quem_e.lua:301
 msgid "Missing for %1 pages. Last time: %2."
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:324
+#: fuxico/telas/gaveta_quem_e.lua:325
 msgid "Before this one, the last time"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:329 fuxico/telas/tela_mencoes.lua:200
+#: fuxico/telas/gaveta_quem_e.lua:330 fuxico/telas/tela_mencoes.lua:203
 msgid "This is the first mention."
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:335
+#: fuxico/telas/gaveta_quem_e.lua:336
 msgid "First appearance"
 msgstr ""
 
@@ -172,109 +186,119 @@ msgid_plural "%1 pages ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/gaveta_quem_e.lua:278 fuxico/telas/tela_mencoes.lua:81
+#: fuxico/telas/gaveta_quem_e.lua:279 fuxico/telas/tela_mencoes.lua:81
 msgid "1 mention"
 msgid_plural "%1 mentions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/gaveta_quem_e.lua:342
+#: fuxico/telas/gaveta_quem_e.lua:343
 msgid "See the mention"
 msgid_plural "See all %1 mentions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/tela_mencoes.lua:103
+#: fuxico/telas/tela_mencoes.lua:105
 msgid "start"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:105
+#: fuxico/telas/tela_mencoes.lua:107
 msgid "you are here · %1%"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:110
+#: fuxico/telas/tela_mencoes.lua:112
 msgid "end"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:170
+#: fuxico/telas/tela_mencoes.lua:173
 msgid "Recent"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:172
+#: fuxico/telas/tela_mencoes.lua:175
 msgid "By chapter"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:245
+#: fuxico/telas/tela_mencoes.lua:248
 msgid "%1–%2 of %3"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:88
+#: fuxico/telas/tela_o_que_rolou.lua:90
 msgid "The story so far"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:159
+#: fuxico/telas/tela_o_que_rolou.lua:163
 msgid "Back"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:161
+#: fuxico/telas/tela_o_que_rolou.lua:165
 msgid "Read the story so far"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:163
+#: fuxico/telas/tela_o_que_rolou.lua:167
 msgid "Start of the chapter"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:209
+#: fuxico/telas/tela_o_que_rolou.lua:214
 msgid "Recently · %1"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:209
+#: fuxico/telas/tela_o_que_rolou.lua:214
 msgid "Recently"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:214
+#: fuxico/telas/tela_o_que_rolou.lua:219
 msgid "Loose threads"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:218
+#: fuxico/telas/tela_o_que_rolou.lua:223
 msgid "Who's in the scene?"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:221
+#: fuxico/telas/tela_o_que_rolou.lua:226
 msgid "Where"
 msgstr ""
 
-#: fuxico/telas/tela_o_que_rolou.lua:237
+#: fuxico/telas/tela_o_que_rolou.lua:242
 msgid "The memory goes up to: %1"
 msgstr ""
 
-#: main.lua:53
+#: main.lua:58
 msgid "Fuxico: what happened?"
 msgstr ""
 
-#: main.lua:67
+#: main.lua:72
 msgid "The memory saved for this book belongs to another edition, so Fuxico won't use it."
 msgstr ""
 
-#: main.lua:128 main.lua:155
+#: main.lua:135
+msgid "See"
+msgstr ""
+
+#: main.lua:192 main.lua:219
 msgid "Who is this?"
 msgstr ""
 
-#: main.lua:205
+#: main.lua:269
 msgid ""
 "Looking for mentions of “%1”…\n"
 "\n"
 "Tap to cancel."
 msgstr ""
 
-#: main.lua:228
+#: main.lua:292
 msgid "No mentions found up to this point."
 msgstr ""
 
-#: main.lua:309
+#: main.lua:376
 msgid "You're still in the first pages. Come back after reading a bit more."
 msgstr ""
 
-#: main.lua:310
+#: main.lua:377
 msgid "There's no memory for this book yet, so Fuxico has nothing to tell."
 msgstr ""
+
+#: main.lua:134
+msgid "It's been 1 day. What happened?"
+msgid_plural "It's been %1 days. What happened?"
+msgstr[0] ""
+msgstr[1] ""
