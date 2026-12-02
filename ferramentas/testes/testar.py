@@ -1,5 +1,5 @@
-"""Confere a sintaxe de todos os .lua e roda os testes da lógica sem IA (fuxico/semia.lua)
-e do catálogo de tradução próprio (fuxico/traducao.lua).
+"""Confere a sintaxe de todos os .lua e roda os testes da lógica sem IA (fuxico/semia.lua),
+do catálogo de tradução próprio (fuxico/traducao.lua) e da posição (fuxico/posicao.lua).
 
 Precisa do pacote lupa (Lua dentro do Python):
   python3 -m venv .venv && .venv/bin/pip install lupa
@@ -17,6 +17,7 @@ RAIZ = pathlib.Path(__file__).resolve().parents[2]
 TESTES = pathlib.Path(__file__).with_name("semia_spec.lua")
 TESTES_TRADUCAO = pathlib.Path(__file__).with_name("traducao_spec.lua")
 TESTES_ZEN = pathlib.Path(__file__).with_name("integracao_zen_spec.lua")
+TESTES_POSICAO = pathlib.Path(__file__).with_name("posicao_spec.lua")
 
 
 def conferir_sintaxe(lua):
@@ -65,7 +66,12 @@ def main():
     print(f"integração com o Zen OS: {len(falhas_zen)} falha(s)")
     for f in falhas_zen:
         print("  " + f)
-    return 1 if erros or falhas or falhas_traducao or falhas_zen else 0
+    falhas_posicao = lua.execute(TESTES_POSICAO.read_text(encoding="utf-8"))
+    falhas_posicao = list(falhas_posicao.values()) if falhas_posicao else []
+    print(f"posição: {len(falhas_posicao)} falha(s)")
+    for f in falhas_posicao:
+        print("  " + f)
+    return 1 if erros or falhas or falhas_traducao or falhas_zen or falhas_posicao else 0
 
 
 if __name__ == "__main__":

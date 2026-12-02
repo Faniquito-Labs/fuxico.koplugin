@@ -130,7 +130,11 @@ O processador no PC conhece o *spine* do EPUB e conta as palavras. No Kindle, o 
 
 **Qual bloco mostrar:** o último bloco cujo `fim` já ficou para trás. Se o leitor está no meio de um bloco, as telas usam o bloco anterior completo. *O que rolou?* pode acrescentar o resumo do bloco atual quando mais de 80% dele foi lido.
 
-*(A confirmar na implementação: se a contagem de palavras no Kindle bate com a do PC. A regra de contagem tem de ser a mesma dos dois lados: separar por espaço depois de tirar tags.)*
+**Regra de contagem:** depois de tirar as tags, as palavras são separadas por espaço: os do ASCII, o espaço que não quebra (U+00A0), U+2000 a U+200A, U+2028, U+2029, U+202F, U+205F e U+3000. O hífen opcional e o espaço de largura zero não separam, e um travessão solto conta como palavra. Etiquetas em linha (`<i>`, `<span>`…) não separam; as outras, sim. Se a posição não puder ser calculada, nenhum bloco é mostrado.
+
+A regra está em `fuxico/posicao.lua` e em `ferramentas/memoria/posicao.py`. Nos 28 livros de teste (2.032 fragmentos, 3,8 milhões de palavras), as duas contam igual **sobre o mesmo texto**.
+
+*(A confirmar no KOReader: se o texto que ele extrai do fragmento é o mesmo que o PC tira do EPUB, por exemplo com texto escondido por CSS, e se a numeração dos fragmentos segue o spine em todo EPUB.)*
 
 ## Chave do livro
 
