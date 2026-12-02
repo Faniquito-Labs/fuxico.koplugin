@@ -87,6 +87,21 @@ confere("histórico fica com a última", historico[1].v, 2)
 confere("sem título de capítulo não junta", #Memoria.resumirHistorico{ { capitulo = "" }, { capitulo = "" } }, 2)
 confere("ao lado do livro", Memoria.caminhoAoLado("/a.b/Dom Casmurro.epub"), "/a.b/Dom Casmurro.memoria.json")
 
+local rue = { nome = "garota de doze anos", apelidos = { { apelido = "Rue", desde_bloco = 3 } }, id = "r",
+    desde_bloco = 1, fichas = {} }
+confere("nome mostrado antes", Memoria.nomeMostrado(rue, 2), "garota de doze anos")
+confere("nome mostrado depois", Memoria.nomeMostrado(rue, 3), "Rue")
+confere("nome mostrado: curto segue o próprio", Memoria.nomeCurto(rue, 3), "Rue")
+confere("também: a forma antiga", Memoria.personagemAte(rue, 3).outros[1], "garota de doze anos")
+confere("pedaço do nome não troca", Memoria.nomeMostrado({ nome = "garota Avox",
+    apelidos = { { apelido = "Avox", desde_bloco = 1 } } }, 1), "garota Avox")
+local rolou = Memoria.oQueRolou(m, 2)
+confere("rolou: resumo", rolou.ate_aqui, "Chega a Capitu.")
+confere("rolou: só trechos com texto", #rolou.trechos, 1)
+confere("rolou: pessoas", #rolou.pessoas, 2)
+confere("rolou: lugares do bloco 1", #Memoria.oQueRolou(m, 1).lugares, 1)
+confere("rolou: nada lido", Memoria.oQueRolou(m, 0), nil)
+
 -- Até onde leu.
 local meio = { fragmento = 2, palavra = 50 }
 confere("no meio do último bloco", Memoria.blocoLido(m, meio, false), 1)

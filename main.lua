@@ -1,3 +1,5 @@
+local Dispatcher = require("dispatcher")
+local Event = require("ui/event")
 local InfoMessage = require("ui/widget/infomessage")
 local T = require("ffi/util").template
 local Trapper = require("ui/trapper")
@@ -17,6 +19,7 @@ local Menu = require("fuxico/menu")
 local Posicao = require("fuxico/posicao")
 local Semia = require("fuxico/semia")
 local TelaMencoes = require("fuxico/telas/tela_mencoes")
+local TelaOQueRolou = require("fuxico/telas/tela_o_que_rolou")
 
 -- Quantos nomes guardar já buscados neste livro. Buscar de novo o mesmo nome é na hora.
 local NOMES_GUARDADOS = 5
@@ -28,6 +31,7 @@ local Fuxico = WidgetContainer:extend{
 
 function Fuxico:init()
     self.buscas = {}
+    self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
     if self.ui.highlight then
         self.ui.highlight:addToHighlightDialog("13_fuxico_quem_e", function(destaque)
@@ -42,6 +46,11 @@ function Fuxico:init()
     end
     -- O Zen OS pode carregar depois do Fuxico; onReaderReady tenta de novo.
     IntegracaoZen.aplicar()
+end
+
+function Fuxico:onDispatcherRegisterActions()
+    Dispatcher:registerAction("fuxico_o_que_rolou",
+        { category = "none", event = "FuxicoOQueRolou", title = _("Fuxico: what happened?"), reader = true })
 end
 
 function Fuxico:onReaderReady()
@@ -271,11 +280,59 @@ end
 
 -- Pula para a menção e deixa o botão "‹ Menções de X" para voltar à lista de onde veio.
 function Fuxico:_irPara(mencao, resultado, reabrir)
+    self:_fecharRolou()
     self.ui.link:addCurrentLocationToStack()
     self.ui.rolling:onGotoXPointer(mencao.xp, mencao.xp)
     if self.botao_voltar then
         self.botao_voltar:mostrar(resultado.nome, reabrir)
     end
+end
+
+function Fuxico:_fecharRolou()
+    if self.tela_rolou then
+        UIManager:close(self.tela_rolou)
+        self.tela_rolou = nil
+    end
+end
+
+function Fuxico:onFuxicoOQueRolou()
+    self:oQueRolou()
+    return true
+end
+
+-- Abre o "O que rolou?" até o último bloco lido.
+function Fuxico:oQueRolou()
+    local n = self:_blocoLido()
+    local rolou = self.memoria and Memoria.oQueRolou(self.memoria, n)
+    if not rolou then
+        UIManager:show(InfoMessage:new{
+            text = self.memoria and _("You're still in the first pages. Come back after reading a bit more.")
+                or _("There's no memory for this book yet, so Fuxico has nothing to tell."),
+        })
+        return
+    end
+    local toc = self.ui.toc
+    local pagina = self.ui:getCurrentPage()
+    rolou.titulo_livro = self.ui.doc_props and self.ui.doc_props.display_title or self.memoria.livro.titulo
+    rolou.capitulo = toc and toc:getTocTitleByPage(pagina) or ""
+    rolou.percentual = math.floor(pagina * 100 / math.max(1, self.ui.document:getPageCount()))
+    -- Memória feita pela metade: avisa que a história contada para antes de onde a pessoa está.
+    if n == #self.memoria.blocos and pagina < self.ui.document:getPageCount() then
+        rolou.memoria_ate = self.memoria.blocos[n].capitulos[2]
+    end
+    local comeco = toc and not toc:isChapterStart(pagina) and toc:getPreviousChapter(pagina)
+    self:_fecharRolou()
+    self.tela_rolou = TelaOQueRolou:new{
+        rolou = rolou,
+        ao_personagem = function(nome)
+            self:quemE(nome, self.ui.document:getXPointer(), true)
+        end,
+        ao_comeco_do_capitulo = comeco and function()
+            self.ui.link:addCurrentLocationToStack()
+            self.ui:handleEvent(Event:new("GotoPage", comeco))
+        end or nil,
+    }
+    UIManager:show(self.tela_rolou)
 end
 
 return Fuxico

@@ -64,6 +64,8 @@ Os cartões de trecho são tocáveis: levam ao trecho no livro, guardando a posi
 4. Aviso de sumiço, miniatura da linha do tempo e "Antes desta, a última vez", como na versão sem memória.
 5. Botão "Ver as N menções".
 
+Quem entrou na história sem nome ("garota de doze anos") passa a aparecer pelo nome próprio ("Rue") quando o leitor já o conhece; a forma antiga fica no "também".
+
 A ficha aparece **na hora**, sem esperar a busca no livro (uns 9 s no Kindle). Os itens 4 e 5 só aparecem depois de tocar em **"Procurar as menções no livro"**, ou se o nome já foi buscado. Com memória, o botão "Quem é esse?" também aparece para quem não tem nome próprio ("padeiro"), desde que a memória o conheça até aqui. Se mais de um personagem tiver o nome, cada um ganha um cartão.
 
 A ficha é a do último bloco lido por inteiro: quem surgiu no bloco em que você está cai na versão sem memória.
@@ -102,6 +104,10 @@ O tamanho do resumo acompanha há quanto tempo você não lê aquele livro. Os l
 - **Parada curta (até 3 dias):** um lembrete rápido na **gaveta**, com "O que rolou?", há quanto tempo, capítulo e percentual; o cartão da IA "Nos últimos capítulos" com os resumos dos trechos da última sessão, num texto só; as pílulas "Quem tá na cena?"; e os botões "Ver tudo" (abre a tela completa) e "Continuar".
 - **Parada média (4 a 20 dias):** a **tela completa**, com "A história até aqui" recolhida nas primeiras linhas e "Ler tudo".
 - **Parada longa (mais de 20 dias):** a tela completa, com "A história até aqui" já aberta por inteiro.
+
+### O que já existe
+
+A tela completa com memória, pelo menu (Ferramentas › Fuxico › O que rolou?) e como ação para gestos: "A história até aqui", "Fios soltos", os dois últimos blocos lidos ("Há pouco"), as pílulas de pessoas e animais ("Quem tá na cena?") e de lugares ("Onde") e os botões. Se não couber, passa de página com ‹ e ›. Se a memória acabar antes de onde a pessoa está, o primeiro cartão diz até onde ela vai. Ainda faltam o que depende das estatísticas de leitura, o "Logo antes desta página", a gaveta curta, o aviso ao abrir e a versão sem IA.
 
 ### Tela completa (com memória)
 

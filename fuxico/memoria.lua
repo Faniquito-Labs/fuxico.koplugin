@@ -282,6 +282,17 @@ function Memoria.personagemAte(p, n)
         end
     end
     visto.ficha = visto.fichas[#visto.fichas]
+    visto.mostrado = Memoria.nomeMostrado(p, n)
+    -- As outras formas conhecidas, para o "também: …".
+    visto.outros = {}
+    if visto.mostrado ~= p.nome then
+        table.insert(visto.outros, p.nome)
+    end
+    for _, apelido in ipairs(visto.apelidos) do
+        if apelido ~= visto.mostrado then
+            table.insert(visto.outros, apelido)
+        end
+    end
     return visto
 end
 
@@ -314,23 +325,45 @@ function Memoria.procurar(m, nome, n)
     return pelo_nome
 end
 
+local function feitoDe(apelido, nome)
+    local palavras = {}
+    for palavra in nome:gmatch("%S+") do
+        palavras[palavra] = true
+    end
+    for palavra in apelido:gmatch("%S+") do
+        if not palavras[palavra] then
+            return false
+        end
+    end
+    return apelido ~= ""
+end
+
+local function comMaiuscula(nome)
+    return Semia.ehMaiuscula(Semia.primeiroCaractere(nome))
+end
+
+-- Nome para mostrar até o bloco n. Quem entrou na história sem nome ("garota de doze anos") passa
+-- a ser mostrado pelo nome próprio mais recente ("Rue") quando o leitor já o conhece.
+function Memoria.nomeMostrado(p, n)
+    local mostrado = p.nome
+    if not comMaiuscula(p.nome) then
+        for _, a in ipairs(p.apelidos) do
+            if a.desde_bloco <= n and comMaiuscula(a.apelido) and not feitoDe(a.apelido, p.nome) then
+                mostrado = a.apelido
+            end
+        end
+    end
+    return mostrado
+end
+
 -- Forma curta de chamar alguém até o bloco n: o apelido mais curto feito de palavras do nome
 -- ("Haymitch" para "Haymitch Abernathy"), ou o próprio nome.
 function Memoria.nomeCurto(p, n)
-    local palavras = {}
-    for palavra in p.nome:gmatch("%S+") do
-        palavras[palavra] = true
-    end
-    local curto = p.nome
+    local nome = Memoria.nomeMostrado(p, n)
+    local curto = nome
     for _, a in ipairs(p.apelidos) do
-        if a.desde_bloco <= n and #a.apelido < #curto then
-            local todas = a.apelido ~= ""
-            for palavra in a.apelido:gmatch("%S+") do
-                todas = todas and palavras[palavra]
-            end
-            if todas then
-                curto = a.apelido
-            end
+        if a.desde_bloco <= n and #a.apelido < #curto and feitoDe(a.apelido, nome) then
+            curto = a.apelido
         end
     end
     return curto
@@ -424,6 +457,32 @@ function Memoria.presentes(m, n)
         end
     end
     return vistos
+end
+
+-- O que o "O que rolou?" mostra para quem leu até o bloco n, ou nil se não leu nenhum.
+function Memoria.oQueRolou(m, n)
+    local bloco = m.blocos[n]
+    if not bloco then
+        return nil
+    end
+    local rolou = {
+        ate_aqui = texto(bloco.resumo_ate_aqui),
+        fios = lista(bloco.fios_soltos),
+        trechos = {},
+        pessoas = {},
+        lugares = {},
+    }
+    for i = math.max(1, n - 1), n do
+        local resumo = texto(m.blocos[i].resumo_do_bloco)
+        if resumo ~= "" then
+            local capitulos = m.blocos[i].capitulos
+            table.insert(rolou.trechos, { capitulo = capitulos and texto(capitulos[2]) or "", texto = resumo })
+        end
+    end
+    for _, visto in ipairs(Memoria.presentes(m, n)) do
+        table.insert(visto.tipo == "lugar" and rolou.lugares or rolou.pessoas, visto)
+    end
+    return rolou
 end
 
 return Memoria
