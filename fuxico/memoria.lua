@@ -5,6 +5,17 @@ local Semia = require("fuxico/semia")
 
 local Memoria = { FORMATO = 1 }
 
+local TIPOS = { pessoa = true, lugar = true, animal = true }
+
+-- O tipo de um personagem. Sem tipo, ou com um que não existe aqui, é pessoa.
+function Memoria.tipo(p)
+    return TIPOS[p.tipo] and p.tipo or "pessoa"
+end
+
+function Memoria.tipoValido(tipo)
+    return TIPOS[tipo] == true
+end
+
 -- Caminho do memoria.json de um livro, dentro da pasta .sdr dele.
 function Memoria.caminho(livro)
     return require("docsettings"):getSidecarDir(livro) .. "/memoria.json"
@@ -184,7 +195,7 @@ function Memoria.incorporar(m, bloco, resposta, checagem)
             existente = {
                 id = p.id,
                 nome = p.nome,
-                tipo = p.tipo == "lugar" and "lugar" or "pessoa",
+                tipo = Memoria.tipo(p),
                 desde_bloco = n,
                 apelidos = {},
                 fichas = {},
@@ -245,7 +256,7 @@ function Memoria.personagemAte(p, n)
     local visto = {
         id = p.id,
         nome = p.nome,
-        tipo = p.tipo == "lugar" and "lugar" or "pessoa",
+        tipo = Memoria.tipo(p),
         desde_bloco = p.desde_bloco,
         apelidos = {},
         fichas = {},
@@ -293,7 +304,7 @@ function Memoria.procurar(m, nome, n)
     return pelo_nome
 end
 
--- Pessoas e lugares do bloco n, na ordem da memória.
+-- Pessoas, animais e lugares do bloco n, na ordem da memória.
 function Memoria.presentes(m, n)
     local vistos = {}
     local bloco = m.blocos[n]

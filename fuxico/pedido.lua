@@ -1,4 +1,5 @@
 -- Monta o pedido de um bloco à IA, a partir do prompt em fuxico/prompt.lua.
+local Memoria = require("fuxico/memoria")
 local Prompt = require("fuxico/prompt")
 
 local Pedido = {
@@ -16,7 +17,7 @@ local function recente(p)
     return math.max(p.desde_bloco, ultima and ultima.bloco or 0)
 end
 
--- Uma linha por pessoa ou lugar, na ordem em que entraram.
+-- Uma linha por pessoa, animal ou lugar, na ordem em que entraram.
 function Pedido.conhecidos(memoria)
     local personagens = memoria.personagens
     if #personagens == 0 then
@@ -43,7 +44,7 @@ function Pedido.conhecidos(memoria)
             table.insert(apelidos, a.apelido)
         end
         local linha = string.format("- %s | %s | %s | apelidos: %s", p.id, p.nome,
-            p.tipo == "lugar" and "lugar" or "pessoa", #apelidos > 0 and table.concat(apelidos, ", ") or "—")
+            Memoria.tipo(p), #apelidos > 0 and table.concat(apelidos, ", ") or "—")
         if com_ficha[i] then
             local ultima = p.fichas[#p.fichas]
             table.insert(linhas, linha .. " | " .. (ultima and ultima.quem_e_ate_aqui or ""))
@@ -53,7 +54,7 @@ function Pedido.conhecidos(memoria)
     end
     if #outros > 0 then
         table.insert(linhas, "")
-        table.insert(linhas, "Outros personagens e lugares (sem ficha):")
+        table.insert(linhas, "Outros personagens, animais e lugares (sem ficha):")
         table.insert(linhas, table.concat(outros, "\n"))
     end
     return table.concat(linhas, "\n")
@@ -121,7 +122,7 @@ Pedido.ESQUEMA = {
             properties = {
                 id = texto(),
                 nome = texto(),
-                tipo = { type = "string", enum = { "pessoa", "lugar" } },
+                tipo = { type = "string", enum = { "pessoa", "animal", "lugar" } },
                 apelidos_novos = lista(texto()),
                 quem_e_ate_aqui = texto(),
             },

@@ -53,7 +53,7 @@ Os cartões de trecho são tocáveis: levam ao trecho no livro, guardando a posi
 
 ### Gaveta com memória
 
-1. **Nome**, com o **tipo** ("pessoa", "lugar") ao lado.
+1. **Nome**, com o **tipo** ("pessoa", "animal", "lugar") ao lado.
 2. **Linha de resumo**, com os **apelidos** conhecidos até aqui ("também: Capitolina · 27 menções · até a pág. 71").
 3. **Ficha** no cartão invertido, com o título "Quem é, até aqui" e o texto mais recente da IA. No rodapé:
    - "Atualizada no cap. XXXI": quando a ficha mudou pela última vez. Se for antiga em relação à posição atual, o personagem passou muito tempo sem novidade;

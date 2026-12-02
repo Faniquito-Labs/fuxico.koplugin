@@ -1,5 +1,6 @@
 -- Confere a resposta da IA: nomes que ainda não apareceram no texto e limites de tamanho. É a
 -- checagem do teste com Dom Casmurro (ferramentas/teste-dom-casmurro) trazida para o Kindle.
+local Memoria = require("fuxico/memoria")
 local Posicao = require("fuxico/posicao")
 local Semia = require("fuxico/semia")
 
@@ -220,7 +221,7 @@ function Checagem:problemas(n, r, memoria)
 
     local conhecidos, donos = {}, {}
     for _, p in ipairs(memoria.personagens) do
-        conhecidos[p.id] = p.tipo == "lugar" and "lugar" or "pessoa"
+        conhecidos[p.id] = Memoria.tipo(p)
         donos[Checagem.normalizar(p.nome)] = donos[Checagem.normalizar(p.nome)] or p.id
         for _, a in ipairs(p.apelidos) do
             local chave = Checagem.normalizar(a.apelido)
@@ -247,10 +248,10 @@ function Checagem:problemas(n, r, memoria)
                 if texto(p.nome) == "" then
                     aponta(campo, "estrutura", string.format('traz o id "%s", que não está na lista, sem "nome"', id))
                 end
-                if p.tipo ~= "pessoa" and p.tipo ~= "lugar" then
-                    aponta(campo, "estrutura", string.format('traz o id novo "%s" sem "tipo" válido ("pessoa" ou "lugar")', id))
+                if not Memoria.tipoValido(p.tipo) then
+                    aponta(campo, "estrutura", string.format('traz o id novo "%s" sem "tipo" válido ("pessoa", "animal" ou "lugar")', id))
                 end
-                tipos[id] = p.tipo == "lugar" and "lugar" or "pessoa"
+                tipos[id] = Memoria.tipo(p)
             end
             -- O "nome" de quem já existe vira apelido na memória: também é conferido.
             table.insert(formas, 1, { "nome", texto(p.nome) })
@@ -283,7 +284,7 @@ function Checagem:problemas(n, r, memoria)
         end
     end
     if pessoas > Checagem.PESSOAS_PRESENTES then
-        aponta("presentes", "limites", string.format("tem %d pessoas; o limite é %d", pessoas, Checagem.PESSOAS_PRESENTES))
+        aponta("presentes", "limites", string.format("tem %d pessoas e animais; o limite é %d", pessoas, Checagem.PESSOAS_PRESENTES))
     end
     if lugares > Checagem.LUGARES_PRESENTES then
         aponta("presentes", "limites", string.format("tem %d lugares; o limite é %d", lugares, Checagem.LUGARES_PRESENTES))
