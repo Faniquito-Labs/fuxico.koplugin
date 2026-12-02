@@ -128,6 +128,8 @@ O número da página muda com a fonte e a margem, então a memória usa a posiç
 
 O processador no PC conhece o *spine* do EPUB e conta as palavras. No Kindle, o plugin converte a posição atual do KOReader para (fragmento, palavra) extraindo o texto do início do fragmento até a posição atual.
 
+**Última página:** a posição é a do topo da página, então o fim do último bloco nunca ficaria para trás. Na última página do livro, todos os blocos contam como lidos.
+
 **Qual bloco mostrar:** o último bloco cujo `fim` já ficou para trás. Se o leitor está no meio de um bloco, as telas usam o bloco anterior completo. *O que rolou?* pode acrescentar o resumo do bloco atual quando mais de 80% dele foi lido.
 
 **Regra de contagem:** depois de tirar as tags, as palavras são separadas por espaço: os do ASCII, o espaço que não quebra (U+00A0), U+2000 a U+200A, U+2028, U+2029, U+202F, U+205F e U+3000. O hífen opcional e o espaço de largura zero não separam, e um travessão solto conta como palavra. Etiquetas em linha (`<i>`, `<span>`…) não separam; as outras, sim. Se a posição não puder ser calculada, nenhum bloco é mostrado.
@@ -146,6 +148,13 @@ Texto escondido (um sumário com `hidden`, em dois livros) não conta no KOReade
 4. A `chave` é o SHA-1 de todas as impressões em ordem, separadas por `|` (primeiros 16 caracteres hexadecimais).
 
 O texto nunca é enviado: só as impressões, que não permitem reconstruí-lo.
+
+## Gravação e leitura
+
+- O arquivo é gravado ao lado (`memoria.json.novo`) e trocado no fim, para não se perder se a bateria acabar no meio.
+- Um arquivo cortado, de formato mais novo, com bloco faltando ou fora de ordem é recusado inteiro, e o plugin segue sem memória.
+- O `nome` de um personagem fica como foi na primeira vez. Se a IA mandar outro depois, ele entra como apelido a partir daquele bloco, para não aparecer antes da hora.
+- Toda consulta recebe o bloco até onde a pessoa leu e não devolve nada de depois dele.
 
 ## Compatibilidade
 

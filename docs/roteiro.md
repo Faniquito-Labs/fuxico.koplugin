@@ -34,7 +34,9 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [x] Conversão de posição do KOReader para (fragmento, palavra), em `fuxico/posicao.lua`, com o mesmo cálculo no PC em `ferramentas/memoria/posicao.py`
 - [x] Conferir no motor do KOReader se a contagem bate com a do PC ([resultado](formato-memoria.md#posição-no-texto), 02/12/2026)
 - [x] Divisão em blocos, em `fuxico/blocos.lua` (conferida no motor do KOReader; falta medir o tempo no Kindle)
-- [ ] Gravar e ler o `memoria.json` na pasta `.sdr`
+- [x] Gravar, ler e consultar o `memoria.json` na pasta `.sdr`, em `fuxico/memoria.lua`
+- [ ] Conferir se a memória é do arquivo aberto (a `chave` e as `impressoes` do formato)
+- [ ] Levar o `memoria.json` junto quando o livro muda de pasta ou de nome no KOReader
 - [ ] Serviço de IA: Claude primeiro, com interface comum para os outros
 - [ ] Geração aos poucos, à frente da leitura, só com Wi-Fi e bateria suficiente
 - [x] Prompt v3 para o modo aos poucos, já no formato da lista única de personagens ([prompt](../prompts/memoria-aos-poucos.md))

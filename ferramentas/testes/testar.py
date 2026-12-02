@@ -1,6 +1,6 @@
 """Confere a sintaxe de todos os .lua e roda os testes da lógica sem IA (fuxico/semia.lua),
-do catálogo de tradução próprio (fuxico/traducao.lua) da posição (fuxico/posicao.lua)
-e da divisão em blocos (fuxico/blocos.lua).
+do catálogo de tradução próprio (fuxico/traducao.lua) da posição (fuxico/posicao.lua),
+da divisão em blocos (fuxico/blocos.lua) e da memória (fuxico/memoria.lua).
 
 Precisa do pacote lupa (Lua dentro do Python):
   python3 -m venv .venv && .venv/bin/pip install lupa
@@ -9,8 +9,11 @@ Precisa do pacote lupa (Lua dentro do Python):
 Usa Lua 5.1, a versão de linguagem do LuaJIT que o KOReader usa. As telas dependem
 do KOReader e não rodam aqui: só a sintaxe delas é conferida.
 """
+import json
+import os
 import pathlib
 import sys
+import tempfile
 
 from lupa import lua51
 
@@ -20,6 +23,33 @@ TESTES_TRADUCAO = pathlib.Path(__file__).with_name("traducao_spec.lua")
 TESTES_ZEN = pathlib.Path(__file__).with_name("integracao_zen_spec.lua")
 TESTES_POSICAO = pathlib.Path(__file__).with_name("posicao_spec.lua")
 TESTES_BLOCOS = pathlib.Path(__file__).with_name("blocos_spec.lua")
+TESTES_MEMORIA = pathlib.Path(__file__).with_name("memoria_spec.lua")
+
+
+def para_python(valor):
+    """Tabela do Lua para Python, para imitar o json do KOReader."""
+    if not hasattr(valor, "keys"):
+        return valor
+    chaves = list(valor.keys())
+    if all(isinstance(c, int) for c in chaves):
+        return [para_python(valor[c]) for c in sorted(chaves)]
+    return {c: para_python(valor[c]) for c in chaves}
+
+
+def testar_memoria(lua):
+    lua.globals().py_encode = lambda v: json.dumps(para_python(v), ensure_ascii=False)
+    lua.globals().py_decode = lambda s: lua.table_from(json.loads(s), recursive=True)
+    # No Windows, o os.rename não troca um arquivo que já existe; no Kindle, troca.
+    lua.globals().py_rename = lambda a, b: os.replace(a, b) or True
+    lua.execute("""
+        os.rename = py_rename
+        package.preload["json"] = function() return { encode = py_encode, decode = py_decode } end
+        package.preload["util"] = function() return { makePath = function() return true end } end
+        package.preload["ffi/util"] = function() return { fsyncOpenedFile = function() end } end
+    """)
+    with tempfile.TemporaryDirectory() as pasta:
+        arquivo = pathlib.Path(pasta, "memoria.json").as_posix()
+        return lua.execute(TESTES_MEMORIA.read_text(encoding="utf-8"), arquivo)
 
 
 def conferir_sintaxe(lua):
@@ -78,7 +108,13 @@ def main():
     print(f"blocos: {len(falhas_blocos)} falha(s)")
     for f in falhas_blocos:
         print("  " + f)
-    return 1 if erros or falhas or falhas_traducao or falhas_zen or falhas_posicao or falhas_blocos else 0
+    falhas_memoria = testar_memoria(lua)
+    falhas_memoria = list(falhas_memoria.values()) if falhas_memoria else []
+    print(f"memória: {len(falhas_memoria)} falha(s)")
+    for f in falhas_memoria:
+        print("  " + f)
+    return 1 if (erros or falhas or falhas_traducao or falhas_zen or falhas_posicao or falhas_blocos
+                 or falhas_memoria) else 0
 
 
 if __name__ == "__main__":

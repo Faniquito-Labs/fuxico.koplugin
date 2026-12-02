@@ -1,0 +1,108 @@
+-- Recebe o caminho de um arquivo para gravar. Roda no testar.py (com um json de mentira) e também
+-- no LuaJIT do KOReader (com o json de verdade).
+local ARQUIVO = ...
+local Memoria = require("fuxico/memoria")
+
+local falhas = {}
+local function confere(descricao, obtido, esperado)
+    if obtido ~= esperado then
+        table.insert(falhas, string.format("%s: esperado %s, veio %s", descricao, tostring(esperado), tostring(obtido)))
+    end
+end
+
+local function bloco(n)
+    return {
+        bloco = n,
+        inicio = { fragmento = n, palavra = 0 },
+        fim = { fragmento = n, palavra = 100 },
+        capitulos = { "Cap " .. n, "Cap " .. n },
+        de = 1, ate = 2, palavras = 100,
+    }
+end
+
+local m = Memoria.nova({ titulo = "Dom Casmurro" }, { modo = "nuvem" })
+confere("nova é válida", Memoria.problema(m), nil)
+
+local ok, erro = Memoria.incorporar(m, bloco(2), { resumo_ate_aqui = "x" })
+confere("não pula bloco", ok, nil)
+confere("diz qual faltou", erro, "bloco 2 no lugar do 1")
+confere("resposta sem resumo é recusada", Memoria.incorporar(m, bloco(1), {}), nil)
+confere("novo sem nome é recusado", Memoria.incorporar(m, bloco(1), {
+    resumo_ate_aqui = "x",
+    personagens_novos_ou_atualizados = { { id = "a", nome = "A" }, { id = "b" } },
+}), nil)
+confere("recusa não deixa rastro", #m.personagens + #m.blocos, 0)
+
+confere("bloco 1", Memoria.incorporar(m, bloco(1), {
+    resumo_ate_aqui = "Bentinho apresenta a casa.",
+    resumo_do_bloco = "A casa.",
+    fios_soltos = { "a promessa" },
+    presentes = { "bentinho", "matacavalos", "ninguem" },
+    personagens_novos_ou_atualizados = {
+        { id = "bentinho", nome = "Bentinho", tipo = "pessoa", apelidos_novos = { "Dom Casmurro", "bentinho" },
+            quem_e_ate_aqui = "O narrador." },
+        { id = "matacavalos", nome = "Matacavalos", tipo = "lugar", apelidos_novos = {}, quem_e_ate_aqui = "A rua." },
+    },
+}), true)
+confere("bloco 2", Memoria.incorporar(m, bloco(2), {
+    resumo_ate_aqui = "Chega a Capitu.",
+    presentes = { "capitu", "bentinho" },
+    personagens_novos_ou_atualizados = {
+        { id = "bentinho", nome = "Bento Santiago", apelidos_novos = { "Santiago" }, quem_e_ate_aqui = "Apaixonado." },
+        { id = "capitu", nome = "Capitu", tipo = "pessoa", apelidos_novos = { "Santiago" }, quem_e_ate_aqui = "A vizinha." },
+        { id = "matacavalos", quem_e_ate_aqui = "A rua." },
+    },
+}), true)
+confere("memória válida", Memoria.problema(m), nil)
+confere("presente desconhecido sai", #m.blocos[1].presentes, 2)
+confere("apelido igual ao nome não repete", #Memoria.personagemAte(m.personagens[1], 1).apelidos, 1)
+confere("ficha igual não repete", #Memoria.porId(m, "matacavalos").fichas, 1)
+confere("só o que é do formato", m.blocos[1].de, nil)
+
+-- Sem spoiler.
+confere("no bloco 1 ninguém sabe da Capitu", #Memoria.procurar(m, "Capitu", 1), 0)
+confere("no bloco 2, sim", Memoria.procurar(m, "capitu,", 2)[1].ficha.quem_e_ate_aqui, "A vizinha.")
+confere("ficha do bloco 1", Memoria.procurar(m, "Dom Casmurro", 1)[1].ficha.quem_e_ate_aqui, "O narrador.")
+confere("ficha do bloco 2", Memoria.procurar(m, "Dom Casmurro", 2)[1].ficha.quem_e_ate_aqui, "Apaixonado.")
+confere("nome novo vira apelido, só a partir daqui", #Memoria.procurar(m, "Bento Santiago", 1), 0)
+confere("nome novo achado depois", Memoria.procurar(m, "Bento Santiago", 2)[1].nome, "Bentinho")
+confere("apelido de dois devolve os dois", #Memoria.procurar(m, "Santiago", 2), 2)
+confere("nada lido, nada mostrado", #Memoria.procurar(m, "Bentinho", 0), 0)
+confere("nome vazio", #Memoria.procurar(m, "", 2), 0)
+confere("presentes do bloco 2", Memoria.presentes(m, 2)[1].nome, "Capitu")
+confere("presentes sem bloco", #Memoria.presentes(m, 0), 0)
+confere("tipo lugar", Memoria.procurar(m, "Matacavalos", 1)[1].tipo, "lugar")
+
+-- Até onde leu.
+local meio = { fragmento = 2, palavra = 50 }
+confere("no meio do último bloco", Memoria.blocoLido(m, meio, false), 1)
+confere("na última página do livro", Memoria.blocoLido(m, meio, true), 2)
+confere("posição desconhecida na última página", Memoria.blocoLido(m, nil, true), 0)
+
+-- Arquivo.
+confere("grava", Memoria.gravar(ARQUIVO, m), true)
+confere("grava por cima", Memoria.gravar(ARQUIVO, m), true)
+local lida, motivo = Memoria.ler(ARQUIVO)
+confere("lê sem erro", motivo, nil)
+confere("lê o mesmo", lida and Memoria.procurar(lida, "Capitu", 2)[1].ficha.quem_e_ate_aqui, "A vizinha.")
+confere("lê lista vazia", lida and #Memoria.porId(lida, "matacavalos").apelidos, 0)
+confere("lê acentos", lida and lida.blocos[1].fios_soltos[1], "a promessa")
+confere("não sobra provisório", io.open(ARQUIVO .. ".novo"), nil)
+confere("não existe", select(2, Memoria.ler(ARQUIVO .. ".nada")), "nao_existe")
+local f = io.open(ARQUIVO, "wb")
+f:write('{"formato": 1, "blocos": [')
+f:close()
+confere("arquivo cortado", (Memoria.ler(ARQUIVO)), nil)
+local ruim = Memoria.nova()
+ruim.formato = 2
+confere("formato novo é recusado", Memoria.problema(ruim), "formato")
+confere("não grava memória torta", Memoria.gravar(ARQUIVO .. ".x", ruim), nil)
+ruim = Memoria.nova()
+ruim.blocos = { bloco(2) }
+confere("bloco faltando", Memoria.problema(ruim), "bloco 1")
+ruim.blocos = { bloco(1), bloco(2) }
+ruim.blocos[2].inicio.fragmento = 1
+confere("bloco fora de ordem", Memoria.problema(ruim), "ordem do bloco 2")
+os.remove(ARQUIVO)
+
+return falhas

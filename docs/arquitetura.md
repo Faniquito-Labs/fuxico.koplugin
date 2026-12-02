@@ -123,7 +123,7 @@ fuxico.koplugin/
   ferramentas/l10n/         extrair.py (gera o .pot) e compilar.py (gera os .mo e confere a tradução)
   ferramentas/palavras_comuns/ gerar.py: monta palavras_comuns.lua a partir de uma pasta de EPUBs
   ferramentas/memoria/      posicao.py: o lado do PC da posição (fragmento, palavra)
-  ferramentas/testes/       testar.py: sintaxe de todo .lua e testes do semia.lua, do traducao.lua, do posicao.lua, do blocos.lua e da integração com o Zen OS
+  ferramentas/testes/       testar.py: sintaxe de todo .lua e testes do semia.lua, do traducao.lua, do posicao.lua, do blocos.lua, do memoria.lua e da integração com o Zen OS
 ```
 
 Os textos da interface são escritos em inglês no código, como no resto do KOReader, e traduzidos em `l10n/`. O português do Brasil é a tradução principal e tem de estar sempre completa (`compilar.py` falha se faltar algo).
