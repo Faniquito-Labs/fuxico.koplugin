@@ -106,7 +106,7 @@ fuxico.koplugin/
     integracao_zen.lua      faz o Zen OS mostrar o botão embaixo dos ícones          (etapa 1)
     menu.lua                o menu em Ferramentas › Fuxico                           (etapa 1)
     telas/                  gaveta_quem_e.lua e tela_mencoes.lua                     (etapa 1)
-    componentes/            estilo, cartão e linha do tempo                          (etapa 1)
+    componentes/            estilo, cartão, linha do tempo e botão de voltar         (etapa 1)
     memoria.lua             lê, grava e consulta o memoria.json                      (etapa 2)
     posicao.lua             converte a posição do KOReader para (fragmento, palavra) (etapa 2)
     gerador.lua             divide em blocos e chama a IA (modo nuvem)               (etapa 2)
@@ -138,11 +138,13 @@ A lógica (busca, proteção, leitura da memória) fica separada das telas, para
 Pontos do KOReader a usar. Os marcados com ✓ foram conferidos no código do KOReader v2026.07 em 27/11/2026:
 - ✓ `ui.highlight:addToHighlightDialog(id, função)` acrescenta o botão "Quem é esse?" ao menu de seleção. A função recebe o `ReaderHighlight`, de onde sai `selected_text.text`, e pode esconder o botão com `show_in_highlight_dialog_func` (é onde entra a camada 1 da proteção). Esse menu só aparece ao selecionar mais de uma palavra: segurar o dedo numa palavra só abre direto o dicionário.
 - ✓ `ui.dictionary:addToDictButtons(spec)` acrescenta um botão à janela do dicionário. O Fuxico usa `conditional = true`, para o botão entrar numa linha própria mesmo quando a pessoa já personalizou os botões do dicionário (botões não condicionais só entram sozinhos numa instalação nova). O `show_func` recebe a janela, com `word`, `is_wiki` e `highlight` (o `ReaderHighlight`, de onde sai `selected_text.pos0`).
-- ✓ `ui.document:findAllText(padrão, ignorar_maiúsculas, palavras_de_contexto, máximo, regex, flags)` busca no livro inteiro e devolve, para cada ocorrência, `start` e `end` (xpointers), `prev_text`, `matched_text` e `next_text`. A busca do próprio KOReader roda dentro de `Trapper:dismissableRunInSubprocess`, para não travar e poder ser cancelada; o Fuxico faz igual.
+- ✓ `ui.document:findAllText(padrão, ignorar_maiúsculas, palavras_de_contexto, máximo, regex, flags)` busca no livro inteiro e devolve, para cada ocorrência, `start` e `end` (xpointers), `prev_text`, `matched_text` e `next_text`, mais `matched_word_prefix` e `matched_word_suffix` quando o texto achado está dentro de uma palavra maior ("Com" em "re**com**endou"). O Fuxico descarta esses e conta só a palavra inteira. A busca do próprio KOReader roda dentro de `Trapper:dismissableRunInSubprocess`, para não travar e poder ser cancelada; o Fuxico faz igual.
+- A busca vai até o fim do livro, mesmo que só as menções até a posição atual apareçam. Por isso o Fuxico guarda os resultados dos últimos 5 nomes buscados no livro aberto: perguntar de novo pelo mesmo nome, em qualquer página, é na hora. A regra do "parece nome" usa o livro inteiro (só sai dela um sim ou não), e a lista de menções, só até aqui.
 - ✓ `ui.document:getXPointer()` dá a posição atual, e `ui.document:compareXPointers(a, b)` diz se `b` vem depois de `a` (1), antes (-1) ou é igual (0). É o que corta tudo depois da posição atual.
 - ✓ `ui.document:getPageFromXPointer(xp)` dá a página, para "até a pág. 71" e "há 2 páginas".
 - ✓ `ui.toc:getTocTitleByPage(xp)` dá o título do capítulo de uma ocorrência.
 - ✓ `ui.link:addCurrentLocationToStack()` seguido de `ui.rolling:onGotoXPointer(xp)` pula até uma menção guardando a posição para o "voltar" nativo.
+- Depois do pulo, `componentes/botao_voltar.lua` mostra "‹ Menções de X ✕" no canto da página, que reabre a gaveta ou a lista onde você estava. Não é uma janela, que bloquearia a leitura: é um módulo da página (`ui.view:registerViewModule`) mais uma zona de toque no leitor (`ui:registerTouchZones`), que só pega o toque em cima do botão.
 - ✓ `ui.menu:registerToMainMenu(plugin)` com `addToMainMenu(menu_items)` cria o menu do plugin.
 - ~~Traduções do plugin carregadas com `gettext.loadMO(caminho)`, como faz o AnnotationSync.~~ Trocado pelo catálogo próprio em `fuxico/traducao.lua`, porque outros plugins mexem no `gettext` global (veja acima).
 - Evento `onReaderReady` para checar a memória ao abrir o livro.

@@ -184,3 +184,14 @@ Tradução e casos difíceis:
 - ⚠️ O seletor de "Avisar quando sumiu por" (o seletor de números padrão do KOReader) é estranho: o valor padrão e os botões de diminuir e aumentar não parecem botões. Uma lista curta de opções (10, 20, 30, 50, 100 páginas) seria mais clara.
 - ✅ Nome que só aparece uma vez: "Esta é a primeira menção.", sem botão de ver todas.
 - ⏳ Não testados: livro sem sumário e PDF (não havia no aparelho), girar a tela e o livro de 1.000 páginas.
+
+### 02/12/2026 · Reteste das correções (PR #7)
+
+- ✅ "Com" mostra "Não parece ser um nome". Com a proteção desligada, só aparece a palavra inteira ("Com", "COM"), sem "completa" nem "recomendou".
+- ✅ A miniatura com milhares de menções virou barras de densidade e ficou legível.
+- ✅ Depois de pular para uma menção, o botão "‹ Menções de X" reabre a lista, e o ✕ esconde o botão.
+- ✅ Buscar de novo o mesmo nome abre na hora.
+- ❌ → corrigido: buscar "com" depois de "Com" não aproveitava a busca guardada. A chave agora ignora maiúsculas; falta conferir no aparelho.
+- ⚠️ "Agradeço" ainda passa como nome: são 2 menções no livro inteiro, as duas em começo de frase, e a regra não tem com o que comparar. Limite conhecido.
+- ✅ Menu novo, respiro na paginação e troca de página sem fantasma.
+

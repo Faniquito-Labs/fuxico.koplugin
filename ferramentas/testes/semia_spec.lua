@@ -31,6 +31,7 @@ for texto, esperado in pairs({
 end
 
 confere("limpar com aspas", Semia.limpar("\226\128\156Capitu,\226\128\157"), "Capitu")
+confere("chave ignora maiúsculas", Semia.chave("“Com,”"), Semia.chave("com"))
 confere("limpar com ponto", Semia.limpar("  Capitu. "), "Capitu")
 confere("limpar com travessão", Semia.limpar("\226\128\148 José Dias"), "José Dias")
 
@@ -94,6 +95,37 @@ local titulo = Semia.montar(contexto, "Capitu", {
     ocorrencia("2", "viu", "Capitu", " rir."),
 }, "2")
 confere("título em maiúsculas não conta", titulo.meio, 1)
+
+local function pedaco(xp, prefixo, texto, sufixo)
+    local r = ocorrencia(xp, "e ", texto, " depois.")
+    r.matched_word_prefix, r.matched_word_suffix = prefixo, sufixo
+    return r
+end
+local com = Semia.montar(contexto, "Com", {
+    pedaco("1", "", "Com", ""),
+    pedaco("2", "", "com", "pleta"),
+    pedaco("3", "", "Com", "o"),
+    pedaco("4", "re", "com", "endou"),
+    pedaco("5", "a", "com", "panhado"),
+}, "5")
+confere("só a palavra inteira conta", com.total, 1)
+confere("palavra inteira vira o trecho", com.mencoes[1].trecho, "Com")
+local ana = Semia.montar(contexto, "Ana", {
+    pedaco("1", "Mari", "ana", ""),
+    pedaco("2", "", "Ana", ""),
+}, "2")
+confere("nome dentro de outro nome não conta", ana.total, 1)
+confere("nome dentro de outro nome não vira a primeira", ana.primeira.xp, "2")
+
+-- "Agradeço" só em começo de frase até aqui, mas em minúscula mais adiante no livro.
+local verbo = Semia.montar(contexto, "Agradeço", {
+    ocorrencia("1", "— ", "Agradeço", " muito."),
+    ocorrencia("2", "Fim. ", "Agradeço", " a todos."),
+    ocorrencia("3", "eu lhe", "agradeço", " a visita."),
+    ocorrencia("4", "ela", "agradeço", " depois."),
+}, "2")
+confere("regra olha o livro inteiro", verbo.parece_nome, false)
+confere("menções continuam só até aqui", verbo.total, 2)
 
 confere("posicao início", Semia.posicao({ total_paginas = 101 }, 1), 0)
 confere("posicao fim", Semia.posicao({ total_paginas = 101 }, 101), 1)
