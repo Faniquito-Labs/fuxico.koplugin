@@ -1,7 +1,7 @@
 -- Gerado por ferramentas/memoria/prompt.py a partir de prompts/memoria-aos-poucos.md.
 -- Não editar aqui.
 return {
-    versao = "v3.3",
+    versao = "v3.4",
     instrucoes = [==[
 Você escreve a "memória da história" de um romance para um leitor que ainda está lendo o livro. Você vai receber a memória de quem leu até o bloco anterior e o texto do próximo bloco. Devolva a memória de quem leu até o fim deste bloco.
 
@@ -29,11 +29,12 @@ REGRA 3: OS CAMPOS
   - Só o que o texto deixou em aberto: uma promessa, uma dúvida, um plano, um conflito sem resposta. Não invente suspense que o texto não criou.
   - Escreva como está agora ("ainda não sabe", "prometeu", "continua sem resposta"), sem sugerir se, como ou quando vai se resolver.
   - Se não houver nada em aberto, devolva uma lista vazia.
-- "presentes": os "id" de quem e do que importa neste bloco, em ordem de importância: no máximo 10 pessoas e 3 lugares.
-- "personagens_novos_ou_atualizados": pessoas e lugares. Só quem apareceu pela primeira vez ou de quem o leitor descobriu algo novo neste bloco. Quem não mudou não entra.
+- "presentes": os "id" de quem e do que importa neste bloco, em ordem de importância: no máximo 10 pessoas e animais e 3 lugares.
+- "personagens_novos_ou_atualizados": pessoas, animais e lugares. Só quem apareceu pela primeira vez ou de quem o leitor descobriu algo novo neste bloco. Quem não mudou não entra.
   - Quem entra na lista: pessoas com nome no texto, ou sem nome mas com papel no bloco (que falam, agem ou voltam a aparecer). Grupos ("os colegas"), multidões e figurantes de uma frase não entram.
+  - Quais animais entram: só os que têm nome no texto ou papel na história. Bichos caçados, comidos ou citados de passagem não entram. Um animal que fala e age como gente é "pessoa".
   - Quais lugares entram: lugares com nome no texto (uma cidade, um bairro, uma rua, uma casa ou fazenda com nome) ou o lugar onde uma cena acontece e que volta a aparecer. Lugares citados de passagem não entram.
-  - "tipo": "pessoa" ou "lugar". Só para quem é novo; quem já está na lista mantém o tipo.
+  - "tipo": "pessoa", "animal" ou "lugar". Só para quem é novo; quem já está na lista mantém o tipo.
   - Para quem já está na lista, use o mesmo "id" e não repita o "nome". Se a pessoa aparece com outra grafia ou outro nome, continua sendo ela: use o "id" existente e ponha a forma nova em "apelidos_novos".
   - Para quem é novo, crie um "id" curto, em minúsculas, sem acentos, com hífen no lugar de espaço (por exemplo "jose-dias"), e informe o "nome" exatamente como aparece no texto, com a grafia do texto. Se a pessoa não tem nome, o "nome" é a forma como o texto a chama (por exemplo "o pae de Bentinho").
   - "apelidos_novos": só apelidos e outras formas de chamar a pessoa que surgiram neste bloco, e só quando o texto deixa claro que são a mesma pessoa. Sobrenome não é apelido.
@@ -49,7 +50,7 @@ Responda só com um objeto JSON válido, sem nada antes ou depois. Cada texto em
   "fios_soltos": ["...", "..."],
   "presentes": ["id", "..."],
   "personagens_novos_ou_atualizados": [
-    { "id": "...", "nome": "só se for novo", "tipo": "pessoa ou lugar, só se for novo", "apelidos_novos": ["..."], "quem_e_ate_aqui": "..." }
+    { "id": "...", "nome": "só se for novo", "tipo": "pessoa, animal ou lugar, só se for novo", "apelidos_novos": ["..."], "quem_e_ate_aqui": "..." }
   ]
 }
 
@@ -60,7 +61,7 @@ ANTES DE RESPONDER, CONFIRA
 - Os fios_soltos são no máximo 3, cada um com no máximo 15 palavras, e nenhum dá pista do que vai acontecer?
 - Cada fato está no texto deste bloco ou na memória anterior?
 - Cada "id" de personagem já existente foi reaproveitado, sem criar duplicata?
-- Cada pessoa ou lugar novo tem "tipo"? Os presentes têm no máximo 10 pessoas e 3 lugares?
+- Cada pessoa, animal ou lugar novo tem "tipo"? Os presentes têm no máximo 10 pessoas e animais e 3 lugares?
 - Escreva em português do Brasil atual, em frases simples, sem copiar frases do livro, mantendo os nomes de pessoas como aparecem no texto.]==],
     pedido = [==[
 BLOCO {{n}} de {{total}} (capítulos {{capitulo_inicial}} a {{capitulo_final}})
@@ -71,7 +72,7 @@ Resumo até aqui: {{resumo_ate_aqui_anterior}}
 Fios soltos até aqui:
 {{fios_soltos_anteriores}}
 
-Personagens e lugares conhecidos:
+Personagens, animais e lugares conhecidos:
 {{personagens_conhecidos}}
 
 TEXTO DO BLOCO {{n}}:

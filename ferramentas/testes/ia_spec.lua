@@ -127,6 +127,9 @@ confere("apelido do futuro", tipos(boa(1, { personagens_novos_ou_atualizados = {
 confere("novo sem tipo", tipos(boa(1, { personagens_novos_ou_atualizados = {
     { id = "bentinho", nome = "Bentinho", apelidos_novos = {}, quem_e_ate_aqui = "x" },
 } })), "estrutura")
+confere("animal é tipo válido", tipos(boa(1, { personagens_novos_ou_atualizados = {
+    { id = "bentinho", nome = "Bentinho", tipo = "animal", apelidos_novos = {}, quem_e_ate_aqui = "x" },
+} })), "")
 confere("resposta torta não quebra", type(tipos{ presentes = "x", personagens_novos_ou_atualizados = { "y" } }), "string")
 
 -- Gerador com um serviço de mentira.

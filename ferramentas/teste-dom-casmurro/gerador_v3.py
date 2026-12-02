@@ -41,7 +41,7 @@ MEMORIA = V3 / "memoria.json"
 LOG = V3 / "log.json"
 LIM_ATE, LIM_BLOCO, LIM_FICHA, LIM_PRESENTES, LIM_LISTA = 150, 50, 30, 13, 30
 LIM_LUGARES_PRESENTES = 3
-TIPOS = ("pessoa", "lugar")
+TIPOS = ("pessoa", "animal", "lugar")
 LIM_FIOS, LIM_FIO = 3, 15
 
 # reaproveita a lógica de nomes do checar.py (o main dele não roda no import)
@@ -121,7 +121,7 @@ def lista_conhecidos(mem):
         else:
             outros.append(f"- {p['id']} | {p['nome']} | {p.get('tipo', 'pessoa')} | apelidos: {ap}")
     if outros:
-        linhas += ["", "Outros personagens e lugares (sem ficha):"] + outros
+        linhas += ["", "Outros personagens, animais e lugares (sem ficha):"] + outros
     return "\n".join(linhas), len(outros)
 
 
@@ -218,7 +218,7 @@ def problemas(n, r, mem):
                               f'traz o id "{pid}", que não está na lista, sem "nome"'))
             if p.get("tipo") not in TIPOS:
                 probs.append((f"personagens_novos_ou_atualizados ({pid})",
-                              f'traz o id novo "{pid}" sem "tipo" válido ("pessoa" ou "lugar")'))
+                              f'traz o id novo "{pid}" sem "tipo" válido ("pessoa", "animal" ou "lugar")'))
             # id novo com nome/apelido de alguém que já está na lista = duplicata
             for _, nm in nomes:
                 dono = nomes_exist.get(checar.norm(nm))

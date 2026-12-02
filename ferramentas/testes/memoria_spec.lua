@@ -71,6 +71,8 @@ confere("nada lido, nada mostrado", #Memoria.procurar(m, "Bentinho", 0), 0)
 confere("nome vazio", #Memoria.procurar(m, "", 2), 0)
 confere("presentes do bloco 2", Memoria.presentes(m, 2)[1].nome, "Capitu")
 confere("presentes sem bloco", #Memoria.presentes(m, 0), 0)
+confere("tipo animal", Memoria.tipo({ tipo = "animal" }), "animal")
+confere("tipo desconhecido é pessoa", Memoria.tipo({ tipo = "robô" }), "pessoa")
 confere("tipo lugar", Memoria.procurar(m, "Matacavalos", 1)[1].tipo, "lugar")
 
 -- Até onde leu.
