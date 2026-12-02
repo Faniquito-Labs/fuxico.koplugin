@@ -27,17 +27,13 @@ msgstr "Ajustes do “Quem é esse?”"
 msgid "Only on proper names"
 msgstr "Só em nomes próprios"
 
-#: fuxico/menu.lua:44
-msgid "Pages without mentions before the warning"
-msgstr "Páginas sem menção para avisar"
-
 #: fuxico/menu.lua:60
 msgid "Show the timeline thumbnail"
 msgstr "Mostrar a miniatura da linha do tempo"
 
 #: fuxico/menu.lua:61
-msgid "Open the full screen directly"
-msgstr "Abrir direto a tela completa"
+msgid "Skip the drawer and open the list of mentions"
+msgstr "Pular a gaveta e abrir a lista de menções"
 
 #: fuxico/menu.lua:65
 msgid "About and privacy"
@@ -170,3 +166,13 @@ msgstr "Nenhuma menção encontrada até aqui."
 #: fuxico/telas/tela_mencoes.lua:235
 msgid "%1–%2 of %3"
 msgstr "%1–%2 de %3"
+
+#: fuxico/menu.lua
+msgid "1 page"
+msgid_plural "%1 pages"
+msgstr[0] "1 página"
+msgstr[1] "%1 páginas"
+
+#: fuxico/componentes/botao_voltar.lua
+msgid "Mentions of “%1”"
+msgstr "Menções de “%1”"

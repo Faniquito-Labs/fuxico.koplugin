@@ -116,6 +116,16 @@ local ana = Semia.montar(contexto, "Ana", {
 confere("nome dentro de outro nome não conta", ana.total, 1)
 confere("nome dentro de outro nome não vira a primeira", ana.primeira.xp, "2")
 
+-- "Agradeço" só em começo de frase até aqui, mas em minúscula mais adiante no livro.
+local verbo = Semia.montar(contexto, "Agradeço", {
+    ocorrencia("1", "— ", "Agradeço", " muito."),
+    ocorrencia("2", "Fim. ", "Agradeço", " a todos."),
+    ocorrencia("3", "eu lhe", "agradeço", " a visita."),
+    ocorrencia("4", "ela", "agradeço", " depois."),
+}, "2")
+confere("regra olha o livro inteiro", verbo.parece_nome, false)
+confere("menções continuam só até aqui", verbo.total, 2)
+
 confere("posicao início", Semia.posicao({ total_paginas = 101 }, 1), 0)
 confere("posicao fim", Semia.posicao({ total_paginas = 101 }, 101), 1)
 confere("posicao meio", Semia.posicao({ total_paginas = 101 }, 51), 0.5)

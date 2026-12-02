@@ -231,10 +231,19 @@ function Semia.montar(contexto, texto, resultados, corte)
         capitulo_de = contexto.capitulo,
     }
     for _, r in ipairs(resultados or {}) do
-        local comparacao = Semia.palavraInteira(r) and (corte and contexto.comparar(r.start, corte) or 1)
+        local inteira = Semia.palavraInteira(r)
+        local encontrado = r.matched_text or ""
+        -- A regra do "parece nome" olha o livro inteiro, não só até aqui: uma palavra como
+        -- "Agradeço" pode só ter aparecido em começo de frase até agora, mas em minúscula
+        -- mais adiante. Só sai daqui um sim ou não, sem mostrar nada do resto do livro.
+        if inteira and not Semia.inicioDeFrase(r.prev_text) and not Semia.ehTodaMaiuscula(encontrado) then
+            resultado.meio = resultado.meio + 1
+            if Semia.ehMaiuscula(Semia.primeiroCaractere(encontrado)) then
+                resultado.meio_maiusculas = resultado.meio_maiusculas + 1
+            end
+        end
+        local comparacao = inteira and (corte and contexto.comparar(r.start, corte) or 1)
         if comparacao == 1 or comparacao == 0 then
-            local encontrado = r.matched_text or ""
-            local inicio = Semia.inicioDeFrase(r.prev_text)
             local mencao = {
                 xp = r.start,
                 xp_fim = r["end"],
@@ -246,12 +255,6 @@ function Semia.montar(contexto, texto, resultados, corte)
             table.insert(resultado.mencoes, mencao)
             if comparacao == 0 then
                 resultado.atual = #resultado.mencoes
-            end
-            if not inicio and not Semia.ehTodaMaiuscula(encontrado) then
-                resultado.meio = resultado.meio + 1
-                if Semia.ehMaiuscula(Semia.primeiroCaractere(encontrado)) then
-                    resultado.meio_maiusculas = resultado.meio_maiusculas + 1
-                end
             end
         end
     end

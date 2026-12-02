@@ -29,6 +29,7 @@ local TelaMencoes = InputContainer:extend{
     resultado = nil,
     ordem = "recentes",
     pagina = 1,
+    pagina_inicial = nil, -- para reabrir na página em que a lista estava
     ao_ir = nil,
 }
 
@@ -49,6 +50,11 @@ function TelaMencoes:init()
     end
     self:_ordenar()
     self:_montar()
+    while self.pagina < (self.pagina_inicial or 1) and self.inicios[self.pagina + 1] do
+        self.pagina = self.pagina + 1
+        self[1]:free()
+        self:_montar()
+    end
 end
 
 function TelaMencoes:_ordenar()
@@ -147,8 +153,9 @@ function TelaMencoes:_cartao(mencao)
         rodape_direita = GavetaQuemE.distancia(distancia),
         max_linhas = MAX_LINHAS,
         ao_tocar = function()
+            local onde = { ordem = self.ordem, pagina = self.pagina }
             self:fechar()
-            self.ao_ir(mencao)
+            self.ao_ir(mencao, onde)
         end,
     }
 end
@@ -222,6 +229,8 @@ end
 
 function TelaMencoes:_rodape(altura)
     local largura_botao = Screen:scaleBySize(80)
+    -- Respiro entre o botão (que fica preto quando apertado) e os números.
+    local respiro = HorizontalSpan:new{ width = Estilo.espaco * 2 }
     local grupo = HorizontalGroup:new{
         Button:new{
             text = "‹",
@@ -231,10 +240,12 @@ function TelaMencoes:_rodape(altura)
             show_parent = self,
             callback = function() self:onPaginaAnterior() end,
         },
+        respiro,
         TextWidget:new{
             text = #self.lista > 0 and T(_("%1–%2 of %3"), self.primeiro_da_pagina, self.ultimo_da_pagina, #self.lista) or "",
             face = Estilo.texto(),
         },
+        respiro,
         Button:new{
             text = "›",
             width = largura_botao,
@@ -252,10 +263,11 @@ function TelaMencoes:_rodape(altura)
     return grupo
 end
 
+-- Trocar de página pisca uma vez a tela (flashui) para não deixar fantasma no e-ink.
 function TelaMencoes:_remontar()
     self[1]:free()
     self:_montar()
-    UIManager:setDirty(self, "ui")
+    UIManager:setDirty(self, "flashui")
 end
 
 function TelaMencoes:onShow()

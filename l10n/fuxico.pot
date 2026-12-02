@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: _meta.lua:6 fuxico/menu.lua:29
+#: _meta.lua:6 fuxico/menu.lua:31
 msgid "Fuxico"
 msgstr ""
 
@@ -13,16 +13,16 @@ msgstr ""
 msgid "Remembers the story for you: who is who, what happened and where you stopped, without spoilers."
 msgstr ""
 
-#: fuxico/menu.lua:33
-msgid "“Who is this?” settings"
+#: fuxico/componentes/botao_voltar.lua:53
+msgid "Mentions of “%1”"
 msgstr ""
 
 #: fuxico/menu.lua:35
-msgid "Only on proper names"
+msgid "“Who is this?” settings"
 msgstr ""
 
-#: fuxico/menu.lua:44
-msgid "Pages without mentions before the warning"
+#: fuxico/menu.lua:37
+msgid "Only on proper names"
 msgstr ""
 
 #: fuxico/menu.lua:60
@@ -30,7 +30,7 @@ msgid "Show the timeline thumbnail"
 msgstr ""
 
 #: fuxico/menu.lua:61
-msgid "Open the full screen directly"
+msgid "Skip the drawer and open the list of mentions"
 msgstr ""
 
 #: fuxico/menu.lua:65
@@ -46,9 +46,15 @@ msgid ""
 "%2"
 msgstr ""
 
-#: fuxico/menu.lua:39
+#: fuxico/menu.lua:41
 msgid "Warn when missing for: 1 page"
 msgid_plural "Warn when missing for: %1 pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: fuxico/menu.lua:47
+msgid "1 page"
+msgid_plural "%1 pages"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -84,7 +90,7 @@ msgstr ""
 msgid "since %1"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:157 fuxico/telas/tela_mencoes.lua:77
+#: fuxico/telas/gaveta_quem_e.lua:157 fuxico/telas/tela_mencoes.lua:83
 msgid "up to page %1"
 msgstr ""
 
@@ -96,7 +102,7 @@ msgstr ""
 msgid "Before this one, the last time"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:200 fuxico/telas/tela_mencoes.lua:193
+#: fuxico/telas/gaveta_quem_e.lua:200 fuxico/telas/tela_mencoes.lua:200
 msgid "This is the first mention."
 msgstr ""
 
@@ -110,7 +116,7 @@ msgid_plural "%1 pages ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/gaveta_quem_e.lua:152 fuxico/telas/tela_mencoes.lua:75
+#: fuxico/telas/gaveta_quem_e.lua:152 fuxico/telas/tela_mencoes.lua:81
 msgid "1 mention"
 msgid_plural "%1 mentions"
 msgstr[0] ""
@@ -122,41 +128,41 @@ msgid_plural "See all %1 mentions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/tela_mencoes.lua:97
+#: fuxico/telas/tela_mencoes.lua:103
 msgid "start"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:99
+#: fuxico/telas/tela_mencoes.lua:105
 msgid "you are here · %1%"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:104
+#: fuxico/telas/tela_mencoes.lua:110
 msgid "end"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:163
+#: fuxico/telas/tela_mencoes.lua:170
 msgid "Recent"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:165
+#: fuxico/telas/tela_mencoes.lua:172
 msgid "By chapter"
 msgstr ""
 
-#: fuxico/telas/tela_mencoes.lua:235
+#: fuxico/telas/tela_mencoes.lua:245
 msgid "%1–%2 of %3"
 msgstr ""
 
-#: main.lua:49 main.lua:75
+#: main.lua:64 main.lua:90
 msgid "Who is this?"
 msgstr ""
 
-#: main.lua:95
+#: main.lua:134
 msgid ""
 "Looking for mentions of “%1”…\n"
 "\n"
 "Tap to cancel."
 msgstr ""
 
-#: main.lua:115
+#: main.lua:155
 msgid "No mentions found up to this point."
 msgstr ""

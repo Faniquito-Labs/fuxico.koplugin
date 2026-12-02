@@ -1,5 +1,4 @@
 local InfoMessage = require("ui/widget/infomessage")
-local SpinWidget = require("ui/widget/spinwidget")
 local UIManager = require("ui/uimanager")
 local T = require("ffi/util").template
 local _ = require("fuxico/traducao")
@@ -8,6 +7,9 @@ local N_ = _.ngettext
 local Configuracoes = require("fuxico/configuracoes")
 
 local REPOSITORIO = "https://github.com/Faniquito-Labs/fuxico.koplugin"
+
+-- Opções do aviso de sumiço, em páginas. Uma lista curta é mais clara que um seletor de números.
+local OPCOES_SUMICO = { 10, 20, 30, 50, 100 }
 
 local Menu = {}
 
@@ -38,27 +40,25 @@ function Menu.itens(plugin)
                             local paginas = Configuracoes:ler("aviso_sumico_paginas")
                             return T(N_("Warn when missing for: 1 page", "Warn when missing for: %1 pages", paginas), paginas)
                         end,
-                        keep_menu_open = true,
-                        callback = function(touchmenu_instance)
-                            UIManager:show(SpinWidget:new{
-                                title_text = _("Pages without mentions before the warning"),
-                                value = Configuracoes:ler("aviso_sumico_paginas"),
-                                value_min = 5,
-                                value_max = 300,
-                                value_step = 5,
-                                value_hold_step = 25,
-                                default_value = Configuracoes:padrao("aviso_sumico_paginas"),
-                                callback = function(spin)
-                                    Configuracoes:gravar("aviso_sumico_paginas", spin.value)
-                                    if touchmenu_instance then
-                                        touchmenu_instance:updateItems()
-                                    end
-                                end,
-                            })
+                        sub_item_table_func = function()
+                            local opcoes = {}
+                            for __, paginas in ipairs(OPCOES_SUMICO) do
+                                table.insert(opcoes, {
+                                    text = T(N_("1 page", "%1 pages", paginas), paginas),
+                                    radio = true,
+                                    checked_func = function()
+                                        return Configuracoes:ler("aviso_sumico_paginas") == paginas
+                                    end,
+                                    callback = function()
+                                        Configuracoes:gravar("aviso_sumico_paginas", paginas)
+                                    end,
+                                })
+                            end
+                            return opcoes
                         end,
                     },
                     caixa(_("Show the timeline thumbnail"), "mostrar_miniatura"),
-                    caixa(_("Open the full screen directly"), "abrir_tela_completa"),
+                    caixa(_("Skip the drawer and open the list of mentions"), "abrir_tela_completa"),
                 },
             },
             {
