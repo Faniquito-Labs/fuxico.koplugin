@@ -75,6 +75,10 @@ confere("tipo animal", Memoria.tipo({ tipo = "animal" }), "animal")
 confere("tipo desconhecido é pessoa", Memoria.tipo({ tipo = "robô" }), "pessoa")
 confere("tipo lugar", Memoria.procurar(m, "Matacavalos", 1)[1].tipo, "lugar")
 
+confere("aparece mais com, sem lugares", table.concat(Memoria.apareceMaisCom(m, "bentinho", 2), "|"), "Capitu")
+confere("aparece mais com, sem spoiler", #Memoria.apareceMaisCom(m, "bentinho", 1), 0)
+confere("ao lado do livro", Memoria.caminhoAoLado("/a.b/Dom Casmurro.epub"), "/a.b/Dom Casmurro.memoria.json")
+
 -- Até onde leu.
 local meio = { fragmento = 2, palavra = 50 }
 confere("no meio do último bloco", Memoria.blocoLido(m, meio, false), 1)

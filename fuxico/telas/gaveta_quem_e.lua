@@ -7,8 +7,11 @@ local FrameContainer = require("ui/widget/container/framecontainer")
 local Geom = require("ui/geometry")
 local GestureRange = require("ui/gesturerange")
 local InputContainer = require("ui/widget/container/inputcontainer")
+local HorizontalGroup = require("ui/widget/horizontalgroup")
+local HorizontalSpan = require("ui/widget/horizontalspan")
 local LineWidget = require("ui/widget/linewidget")
 local TextBoxWidget = require("ui/widget/textboxwidget")
+local TextViewer = require("ui/widget/textviewer")
 local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
@@ -19,6 +22,7 @@ local _ = require("fuxico/traducao")
 local N_ = _.ngettext
 
 local Cartao = require("fuxico/componentes/cartao")
+local CartaoIA = require("fuxico/componentes/cartao_ia")
 local Configuracoes = require("fuxico/configuracoes")
 local Estilo = require("fuxico/componentes/estilo")
 local LinhaDoTempo = require("fuxico/componentes/linha_do_tempo")
@@ -29,6 +33,7 @@ local GavetaQuemE = InputContainer:extend{
     forcar = false,
     ao_ir = nil,
     ao_ver_todas = nil,
+    ao_procurar = nil,
     ao_dicionario = nil,
     ao_buscar = nil,
     ao_mostrar_mesmo_assim = nil,
@@ -57,6 +62,12 @@ local function espaco(altura)
     return VerticalSpan:new{ width = altura or Estilo.espaco }
 end
 
+-- "Capítulo 4" fica como está; um título que é só número vira "cap. 4".
+local function capituloCurto(titulo)
+    local numero = titulo:match("^%s*([%dIVXLC]+)%.?%s*$")
+    return numero and T(_("ch. %1"), numero) or titulo
+end
+
 function GavetaQuemE.distancia(paginas)
     if paginas <= 0 then
         return _("on this page")
@@ -67,7 +78,7 @@ end
 function GavetaQuemE.ondeEsta(resultado, mencao)
     local capitulo = Semia.capitulo(resultado, mencao)
     if capitulo ~= "" then
-        return capitulo
+        return capituloCurto(capitulo)
     end
     return T(_("page %1"), mencao.pagina)
 end
@@ -83,18 +94,21 @@ function GavetaQuemE:init()
         dimen = Geom:new{ w = interno, h = Screen:scaleBySize(12) },
         LineWidget:new{ dimen = Geom:new{ w = Screen:scaleBySize(36), h = Screen:scaleBySize(4) } },
     })
-    table.insert(conteudo, TextWidget:new{
-        text = self.resultado.nome,
-        face = Estilo.titulo(),
-        bold = true,
-        max_width = interno,
-    })
+    self.fichas = self.resultado.fichas or {}
+    table.insert(conteudo, self:_titulo(interno))
 
     local so_nomes = Configuracoes:ler("so_nomes_proprios")
     if so_nomes and not self.forcar and not self.resultado.parece_nome then
         self:_montarNaoPareceNome(conteudo, interno)
     else
-        self:_montarMencoes(conteudo, interno)
+        if #self.fichas > 0 then
+            self:_montarFichas(conteudo, interno)
+        end
+        if self.resultado.sem_busca then
+            self:_montarProcurar(conteudo, interno)
+        else
+            self:_montarMencoes(conteudo, interno)
+        end
     end
 
     self.gaveta = FrameContainer:new{
@@ -119,6 +133,118 @@ function GavetaQuemE:init()
     if Device:hasKeys() then
         self.key_events = { Fechar = { { Device.input.group.Back } } }
     end
+end
+
+local function nomeDoTipo(tipo)
+    if tipo == "lugar" then
+        return _("place")
+    elseif tipo == "animal" then
+        return _("animal")
+    end
+    return _("person")
+end
+
+-- O nome tocado ou, com uma ficha só, o nome dela com o tipo ao lado.
+function GavetaQuemE:_titulo(interno)
+    local ficha = #self.fichas == 1 and self.fichas[1]
+    local nome = ficha and ficha.nome or self.resultado.nome
+    if not ficha then
+        return TextWidget:new{ text = nome, face = Estilo.titulo(), bold = true, max_width = interno }
+    end
+    local tipo = TextWidget:new{ text = nomeDoTipo(ficha.tipo), face = Estilo.pequeno(), fgcolor = Estilo.cinza_escuro }
+    return HorizontalGroup:new{
+        TextWidget:new{
+            text = (nome:gsub("^%l", string.upper)),
+            face = Estilo.titulo(),
+            bold = true,
+            max_width = interno - Estilo.espaco - tipo:getSize().w,
+        },
+        HorizontalSpan:new{ width = Estilo.espaco },
+        tipo,
+    }
+end
+
+-- Um cartão por personagem com esse nome; quase sempre um só.
+function GavetaQuemE:_montarFichas(conteudo, interno)
+    for i, f in ipairs(self.fichas) do
+        local titulo = _("Who it is, so far")
+        if #self.fichas > 1 then
+            titulo = f.nome .. " · " .. nomeDoTipo(f.tipo)
+        end
+        if #f.apelidos > 0 and #self.fichas == 1 then
+            table.insert(conteudo, linhaPequena(T(_("also: %1"), table.concat(f.apelidos, ", ")), interno))
+        end
+        local notas, quando = {}, {}
+        if f.atualizada_em ~= "" then
+            table.insert(quando, T(_("updated: %1"), capituloCurto(f.atualizada_em)))
+        end
+        if f.primeira_vez_em ~= "" then
+            table.insert(quando, T(_("first seen: %1"), capituloCurto(f.primeira_vez_em)))
+        end
+        if #quando > 0 then
+            table.insert(notas, table.concat(quando, " · "))
+        end
+        if #f.mais_com > 0 then
+            table.insert(notas, T(_("appears most with: %1"), table.concat(f.mais_com, ", ")))
+        end
+        table.insert(conteudo, espaco())
+        table.insert(conteudo, CartaoIA:new{
+            largura = interno,
+            titulo = titulo,
+            texto = f.ficha.quem_e_ate_aqui,
+            notas = notas,
+        })
+        if #f.fichas > 1 and #self.fichas == 1 then
+            table.insert(conteudo, espaco(Estilo.espaco_pequeno))
+            table.insert(conteudo, self:_botao(T(_("How this changed (%1)"), #f.fichas), interno, function()
+                self:_mostrarHistorico(f)
+            end))
+        end
+        if i == 3 then
+            break
+        end
+    end
+end
+
+function GavetaQuemE:_mostrarHistorico(f)
+    local partes = {}
+    for i = #f.fichas, 1, -1 do
+        local ficha = f.fichas[i]
+        local onde = ficha.capitulo ~= "" and capituloCurto(ficha.capitulo) .. "\n" or ""
+        table.insert(partes, onde .. ficha.quem_e_ate_aqui)
+    end
+    local historico
+    historico = TextViewer:new{
+        title = f.nome,
+        text = table.concat(partes, "\n\n"),
+        justified = false,
+        add_default_buttons = false,
+        buttons_table = { { { text = _("Close"), id = "close", callback = function()
+            UIManager:close(historico)
+        end } } },
+    }
+    UIManager:show(historico)
+end
+
+function GavetaQuemE:_botao(texto, interno, ao_tocar)
+    return Button:new{
+        text = texto,
+        width = interno,
+        radius = Estilo.raio_pilula,
+        bordersize = Estilo.borda_forte,
+        text_font_bold = false,
+        show_parent = self,
+        callback = ao_tocar,
+    }
+end
+
+-- Com ficha e sem busca feita, procurar no livro é opcional: leva alguns segundos.
+function GavetaQuemE:_montarProcurar(conteudo, interno)
+    table.insert(conteudo, espaco())
+    table.insert(conteudo, self:_botao(_("Look for mentions in the book"), interno, function()
+        self:fechar()
+        self.ao_procurar()
+    end))
 end
 
 function GavetaQuemE:_montarNaoPareceNome(conteudo, interno)
@@ -154,10 +280,13 @@ function GavetaQuemE:_montarMencoes(conteudo, interno)
     local r = self.resultado
     local partes = { T(N_("1 mention", "%1 mentions", r.total), r.total) }
     if r.primeira and Semia.capitulo(r, r.primeira) ~= "" then
-        table.insert(partes, T(_("since %1"), Semia.capitulo(r, r.primeira)))
+        table.insert(partes, T(_("since %1"), capituloCurto(Semia.capitulo(r, r.primeira))))
     end
     if r.pagina_atual then
         table.insert(partes, T(_("up to page %1"), r.pagina_atual))
+    end
+    if #self.fichas > 0 then
+        table.insert(conteudo, espaco())
     end
     table.insert(conteudo, linhaPequena(table.concat(partes, " · "), interno))
 
@@ -203,7 +332,8 @@ function GavetaQuemE:_montarMencoes(conteudo, interno)
         table.insert(conteudo, linhaPequena(_("This is the first mention."), interno))
     end
 
-    if r.primeira and r.primeira ~= anterior and r.primeira ~= r.mencoes[r.atual or 0] then
+    -- Com ficha, a primeira aparição fica só na tela completa.
+    if #self.fichas == 0 and r.primeira and r.primeira ~= anterior and r.primeira ~= r.mencoes[r.atual or 0] then
         table.insert(conteudo, espaco())
         table.insert(conteudo, rotulo(_("First appearance"), interno))
         table.insert(conteudo, espaco(Estilo.espaco_pequeno))
@@ -212,18 +342,10 @@ function GavetaQuemE:_montarMencoes(conteudo, interno)
 
     if r.total > 1 then
         table.insert(conteudo, espaco())
-        table.insert(conteudo, Button:new{
-            text = T(N_("See the mention", "See all %1 mentions", r.total), r.total),
-            width = interno,
-            radius = Estilo.raio_pilula,
-            bordersize = Estilo.borda_forte,
-            text_font_bold = false,
-            show_parent = self,
-            callback = function()
-                self:fechar()
-                self.ao_ver_todas()
-            end,
-        })
+        table.insert(conteudo, self:_botao(T(N_("See the mention", "See all %1 mentions", r.total), r.total), interno, function()
+            self:fechar()
+            self.ao_ver_todas()
+        end))
     end
 end
 
@@ -233,7 +355,7 @@ function GavetaQuemE:_cartao(mencao, interno, forte, direita)
         antes = mencao.antes,
         nome = mencao.trecho,
         depois = mencao.depois,
-        rodape_esquerda = Semia.capitulo(self.resultado, mencao) ~= "" and mencao.capitulo or nil,
+        rodape_esquerda = Semia.capitulo(self.resultado, mencao) ~= "" and capituloCurto(mencao.capitulo) or nil,
         rodape_direita = direita,
         forte = forte,
         ao_tocar = function()

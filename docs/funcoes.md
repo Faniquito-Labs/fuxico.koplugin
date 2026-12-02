@@ -60,9 +60,13 @@ Os cartões de trecho são tocáveis: levam ao trecho no livro, guardando a posi
    - "primeira vez no cap. III";
    - "Aparece mais com: Bentinho, José Dias": os personagens que mais dividem trechos com ele até aqui, calculados da lista `presentes` dos blocos, sem chamada extra à IA.
    
-   O ícone de relógio no cartão abre o **histórico da ficha**: como ela mudou ao longo do livro, só até onde você leu.
+   O botão **"Como a ficha mudou (N)"**, embaixo do cartão, abre o histórico: como ela mudou ao longo do livro, só até onde você leu.
 4. Aviso de sumiço, miniatura da linha do tempo e "Antes desta, a última vez", como na versão sem memória.
 5. Botão "Ver as N menções".
+
+A ficha aparece **na hora**, sem esperar a busca no livro (uns 9 s no Kindle). Os itens 4 e 5 só aparecem depois de tocar em **"Procurar as menções no livro"**, ou se o nome já foi buscado. Com memória, o botão "Quem é esse?" também aparece para quem não tem nome próprio ("padeiro"), desde que a memória o conheça até aqui. Se mais de um personagem tiver o nome, cada um ganha um cartão.
+
+A ficha é a do último bloco lido por inteiro: quem surgiu no bloco em que você está cai na versão sem memória.
 
 A primeira aparição sai da gaveta e fica só na tela completa, porque a ficha já explica quem é.
 
