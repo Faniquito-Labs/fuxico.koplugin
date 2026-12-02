@@ -55,7 +55,7 @@ Os cartões de trecho são tocáveis: levam ao trecho no livro, guardando a posi
 
 1. **Nome**, com o **tipo** ("pessoa", "animal", "lugar") ao lado.
 2. **Linha de resumo**, com os **apelidos** conhecidos até aqui ("também: Capitolina · 27 menções · até a pág. 71").
-3. **Ficha** no cartão invertido, com o título "Quem é, até aqui" e o texto mais recente da IA. No rodapé:
+3. **Ficha** com a barra à esquerda e o título "Quem é, até aqui" e o texto mais recente da IA. No rodapé:
    - "Atualizada no cap. XXXI": quando a ficha mudou pela última vez. Se for antiga em relação à posição atual, o personagem passou muito tempo sem novidade;
    - "primeira vez no cap. III";
    - "Aparece mais com: Bentinho, José Dias": os personagens que mais dividem trechos com ele até aqui, calculados da lista `presentes` dos blocos, sem chamada extra à IA.

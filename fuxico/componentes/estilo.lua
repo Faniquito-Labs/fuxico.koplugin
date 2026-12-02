@@ -37,8 +37,12 @@ function Estilo.texto()
 end
 
 -- Para telas de leitura, com mais texto.
-function Estilo.grande()
-    return face("cfont", 22)
+function Estilo.leitura()
+    return face("NotoSerif-Regular.ttf", 21)
+end
+
+function Estilo.titulo_serifado()
+    return face("NotoSerif-Bold.ttf", 28)
 end
 
 function Estilo.pequeno()
