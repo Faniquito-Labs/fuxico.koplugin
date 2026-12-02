@@ -37,10 +37,12 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [x] Gravar, ler e consultar o `memoria.json` na pasta `.sdr`, em `fuxico/memoria.lua`
 - [ ] Conferir se a memória é do arquivo aberto (a `chave` e as `impressoes` do formato)
 - [ ] Levar o `memoria.json` junto quando o livro muda de pasta ou de nome no KOReader
-- [ ] Serviço de IA: Claude primeiro, com interface comum para os outros
+- [x] Serviço de IA: Claude primeiro, com interface comum para os outros (`fuxico/servicos/claude.lua`)
+- [x] Pedido, checagem e geração de um bloco (`fuxico/pedido.lua`, `checagem.lua` e `gerador.lua`), com respostas simuladas
+- [ ] Gerar um livro com a IA de verdade, com uma chave de API
 - [ ] Geração aos poucos, à frente da leitura, só com Wi-Fi e bateria suficiente
 - [x] Prompt v3 para o modo aos poucos, já no formato da lista única de personagens ([prompt](../prompts/memoria-aos-poucos.md))
-- [ ] Checagem de spoiler de nomes e de limites de palavras, com nova tentativa só do que falhou
+- [x] Checagem de spoiler de nomes e de limites de palavras, com nova tentativa só do que falhou
 - [ ] Menu "Memória deste livro": estado, gerar agora, gerar à frente, modo releitura, desligar neste livro, apagar
 - [ ] Menu "Inteligência artificial": modo, serviço, chave mascarada, importar chave de arquivo, testar conexão
 - [ ] Gerar só no Wi-Fi, só carregando ou com bateria mínima
