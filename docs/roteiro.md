@@ -58,10 +58,11 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 ## 3. Telas que usam a memória
 
 - [x] "Quem é esse?" com ficha, testado no Kindle: tipo, apelidos, rodapé (atualizada em, primeira vez, aparece mais com) e histórico da ficha
-- [ ] O que rolou? (com e sem memória), na medida do tempo parado, com o aviso ao abrir um livro parado
+- [x] O que rolou? com memória: tela completa, pelo menu e por gesto
+- [ ] O que rolou? sem memória, na medida do tempo parado, e com o aviso ao abrir um livro parado
 - [ ] "Da última vez você leu…" e "Na sua última sessão", a partir das estatísticas do KOReader
-- [ ] Fios soltos no O que rolou?
-- [ ] Botão "Começo do capítulo"
+- [x] Fios soltos no O que rolou?
+- [x] Botão "Começo do capítulo"
 - [ ] Quem tá na cena? (com e sem memória): "Nesta página", "Também neste trecho" e "Onde"
 - [ ] Onde eu parei? (com e sem memória): progresso no capítulo, tempo para terminar e últimas paradas a partir das estatísticas do KOReader
 - [ ] Ações para o Gerenciador de gestos do KOReader

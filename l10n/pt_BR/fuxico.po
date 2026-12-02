@@ -232,3 +232,59 @@ msgstr "Procurar as menções no livro"
 #: main.lua
 msgid "The memory saved for this book belongs to another edition, so Fuxico won't use it."
 msgstr "A memória guardada para este livro é de outra edição, então o Fuxico não vai usá-la."
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "What happened?"
+msgstr "O que rolou?"
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "The story so far"
+msgstr "A história até aqui"
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "Loose threads"
+msgstr "Fios soltos"
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "Recently · %1"
+msgstr "Há pouco · %1"
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "Recently"
+msgstr "Há pouco"
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "Who's in the scene?"
+msgstr "Quem tá na cena?"
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "Where"
+msgstr "Onde"
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "Start of the chapter"
+msgstr "Começo do capítulo"
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "Fuxico: what happened?"
+msgstr "Fuxico: o que rolou?"
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "You're still in the first pages. Come back after reading a bit more."
+msgstr "Você ainda está nas primeiras páginas. Volte depois de ler mais um pouco."
+
+#: main.lua fuxico/telas/tela_o_que_rolou.lua
+msgid "There's no memory for this book yet, so Fuxico has nothing to tell."
+msgstr "Este livro ainda não tem memória, então o Fuxico não tem o que contar."
+
+#: fuxico/telas/tela_o_que_rolou.lua
+msgid "The memory goes up to: %1"
+msgstr "A memória vai até: %1"
+
+#: fuxico/telas/tela_o_que_rolou.lua
+msgid "Read the story so far"
+msgstr "A história até aqui"
+
+#: fuxico/telas/tela_o_que_rolou.lua
+msgid "Back"
+msgstr "Voltar"

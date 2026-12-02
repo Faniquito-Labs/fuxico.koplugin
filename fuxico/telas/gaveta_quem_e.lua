@@ -27,6 +27,7 @@ local Configuracoes = require("fuxico/configuracoes")
 local Estilo = require("fuxico/componentes/estilo")
 local LinhaDoTempo = require("fuxico/componentes/linha_do_tempo")
 local Semia = require("fuxico/semia")
+local Textos = require("fuxico/componentes/textos")
 
 local GavetaQuemE = InputContainer:extend{
     resultado = nil,
@@ -62,11 +63,7 @@ local function espaco(altura)
     return VerticalSpan:new{ width = altura or Estilo.espaco }
 end
 
--- "Capítulo 4" fica como está; um título que é só número vira "cap. 4".
-local function capituloCurto(titulo)
-    local numero = titulo:match("^%s*([%dIVXLC]+)%.?%s*$")
-    return numero and T(_("ch. %1"), numero) or titulo
-end
+local capituloCurto = Textos.capituloCurto
 
 function GavetaQuemE.distancia(paginas)
     if paginas <= 0 then
@@ -147,7 +144,7 @@ end
 -- O nome tocado ou, com uma ficha só, o nome dela com o tipo ao lado.
 function GavetaQuemE:_titulo(interno)
     local ficha = #self.fichas == 1 and self.fichas[1]
-    local nome = ficha and ficha.nome or self.resultado.nome
+    local nome = ficha and ficha.mostrado or self.resultado.nome
     if not ficha then
         return TextWidget:new{ text = nome, face = Estilo.titulo(), bold = true, max_width = interno }
     end
@@ -169,10 +166,10 @@ function GavetaQuemE:_montarFichas(conteudo, interno)
     for i, f in ipairs(self.fichas) do
         local titulo = _("Who it is, so far")
         if #self.fichas > 1 then
-            titulo = f.nome .. " · " .. nomeDoTipo(f.tipo)
+            titulo = f.mostrado .. " · " .. nomeDoTipo(f.tipo)
         end
-        if #f.apelidos > 0 and #self.fichas == 1 then
-            table.insert(conteudo, linhaPequena(T(_("also: %1"), table.concat(f.apelidos, ", ")), interno))
+        if #f.outros > 0 and #self.fichas == 1 then
+            table.insert(conteudo, linhaPequena(T(_("also: %1"), table.concat(f.outros, ", ")), interno))
         end
         local notas, quando = {}, {}
         if f.atualizada_em ~= "" then
@@ -215,7 +212,7 @@ function GavetaQuemE:_mostrarHistorico(f)
     end
     local historico
     historico = TextViewer:new{
-        title = f.nome,
+        title = f.mostrado,
         text = table.concat(partes, "\n\n"),
         justified = false,
         add_default_buttons = false,
@@ -232,6 +229,7 @@ function GavetaQuemE:_botao(texto, interno, ao_tocar)
         width = interno,
         radius = Estilo.raio_pilula,
         bordersize = Estilo.borda_forte,
+        text_font_face = Estilo.fonteDeBotao(),
         text_font_bold = false,
         show_parent = self,
         callback = ao_tocar,

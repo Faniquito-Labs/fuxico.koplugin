@@ -55,7 +55,7 @@ Os cartões de trecho são tocáveis: levam ao trecho no livro, guardando a posi
 
 1. **Nome**, com o **tipo** ("pessoa", "animal", "lugar") ao lado.
 2. **Linha de resumo**, com os **apelidos** conhecidos até aqui ("também: Capitolina · 27 menções · até a pág. 71").
-3. **Ficha** no cartão invertido, com o título "Quem é, até aqui" e o texto mais recente da IA. No rodapé:
+3. **Ficha** com a barra à esquerda e o título "Quem é, até aqui" e o texto mais recente da IA. No rodapé:
    - "Atualizada no cap. XXXI": quando a ficha mudou pela última vez. Se for antiga em relação à posição atual, o personagem passou muito tempo sem novidade;
    - "primeira vez no cap. III";
    - "Aparece mais com: Bentinho, José Dias": os personagens que mais dividem trechos com ele até aqui, calculados da lista `presentes` dos blocos, sem chamada extra à IA.
@@ -63,6 +63,8 @@ Os cartões de trecho são tocáveis: levam ao trecho no livro, guardando a posi
    O botão **"Como a ficha mudou (N)"**, embaixo do cartão, abre o histórico, com a última versão de cada capítulo: como ela mudou ao longo do livro, só até onde você leu.
 4. Aviso de sumiço, miniatura da linha do tempo e "Antes desta, a última vez", como na versão sem memória.
 5. Botão "Ver as N menções".
+
+Quem entrou na história sem nome ("garota de doze anos") passa a aparecer pelo nome próprio ("Rue") quando o leitor já o conhece; a forma antiga fica no "também".
 
 A ficha aparece **na hora**, sem esperar a busca no livro (uns 9 s no Kindle). Os itens 4 e 5 só aparecem depois de tocar em **"Procurar as menções no livro"**, ou se o nome já foi buscado. Com memória, o botão "Quem é esse?" também aparece para quem não tem nome próprio ("padeiro"), desde que a memória o conheça até aqui. Se mais de um personagem tiver o nome, cada um ganha um cartão.
 
@@ -102,6 +104,10 @@ O tamanho do resumo acompanha há quanto tempo você não lê aquele livro. Os l
 - **Parada curta (até 3 dias):** um lembrete rápido na **gaveta**, com "O que rolou?", há quanto tempo, capítulo e percentual; o cartão da IA "Nos últimos capítulos" com os resumos dos trechos da última sessão, num texto só; as pílulas "Quem tá na cena?"; e os botões "Ver tudo" (abre a tela completa) e "Continuar".
 - **Parada média (4 a 20 dias):** a **tela completa**, com "A história até aqui" recolhida nas primeiras linhas e "Ler tudo".
 - **Parada longa (mais de 20 dias):** a tela completa, com "A história até aqui" já aberta por inteiro.
+
+### O que já existe
+
+A tela completa com memória, pelo menu (Ferramentas › Fuxico › O que rolou?) e como ação para gestos: o último bloco lido ("Há pouco"), "Fios soltos", as pílulas de pessoas e animais ("Quem tá na cena?") e de lugares ("Onde"). Dois botões ficam sempre no pé da tela: "A história até aqui" e "Começo do capítulo"; o X volta ao livro. Os textos vêm em tópicos, uma frase em cada, em letra maior. "A história até aqui" também vem em tópicos: no primeiro teste no Kindle, tudo junto ficou com texto demais e letra pequena. Se não couber, passa de página com ‹ e ›. Se a memória acabar antes de onde a pessoa está, o primeiro cartão diz até onde ela vai. Ainda faltam o que depende das estatísticas de leitura, o "Logo antes desta página", a gaveta curta, o aviso ao abrir e a versão sem IA.
 
 ### Tela completa (com memória)
 
