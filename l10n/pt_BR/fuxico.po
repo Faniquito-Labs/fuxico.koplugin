@@ -176,3 +176,7 @@ msgstr[1] "%1 páginas"
 #: fuxico/componentes/botao_voltar.lua
 msgid "Mentions of “%1”"
 msgstr "Menções de “%1”"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "This word only appears at the start of sentences in this book, and it's a common word, so it's probably not a name."
+msgstr "Neste livro, esta palavra só aparece no começo de frases, e ela é uma palavra comum, então provavelmente não é um nome."

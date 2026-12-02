@@ -127,6 +127,20 @@ local verbo = Semia.montar(contexto, "Agradeço", {
 confere("regra olha o livro inteiro", verbo.parece_nome, false)
 confere("menções continuam só até aqui", verbo.total, 2)
 
+-- "Agradeço" só em começo de frase no livro inteiro: decide a lista de palavras comuns.
+local so_inicio = Semia.montar(contexto, "Agradeço", {
+    ocorrencia("1", "— ", "Agradeço", " muito."),
+    ocorrencia("2", "Fim. ", "Agradeço", " a todos."),
+}, "2")
+confere("palavra comum sem pistas no livro", so_inicio.parece_nome, false)
+local nome_so_inicio = Semia.montar(contexto, "Katniss", {
+    ocorrencia("1", "Fim. ", "Katniss", " saiu."),
+}, "1")
+confere("nome sem pistas no livro continua nome", nome_so_inicio.parece_nome, true)
+confere("ehComum agradeço", Semia.ehComum("Agradeço"), true)
+confere("ehComum Rosa fica de fora", Semia.ehComum("Rosa"), false)
+confere("ehComum nome composto nunca", Semia.ehComum("José Dias"), false)
+
 confere("posicao início", Semia.posicao({ total_paginas = 101 }, 1), 0)
 confere("posicao fim", Semia.posicao({ total_paginas = 101 }, 101), 1)
 confere("posicao meio", Semia.posicao({ total_paginas = 101 }, 51), 0.5)

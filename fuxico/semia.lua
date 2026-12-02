@@ -100,6 +100,25 @@ function Semia.limpar(texto)
     return s
 end
 
+local palavras_comuns
+
+-- Palavra única que, em português, quase nunca é nome (veja ferramentas/palavras_comuns).
+-- Só é consultada quando o próprio livro não dá pistas. Nomes compostos nunca contam,
+-- porque "Dias" em "José Dias" também é palavra comum.
+function Semia.ehComum(texto)
+    local limpo = Semia.limpar(texto)
+    if limpo == "" or limpo:find("%s") then
+        return false
+    end
+    if not palavras_comuns then
+        palavras_comuns = {}
+        for palavra in require("fuxico/palavras_comuns"):gmatch("%S+") do
+            palavras_comuns[palavra] = true
+        end
+    end
+    return palavras_comuns[minusculo(limpo)] == true
+end
+
 -- Chave para guardar uma busca. A busca ignora maiúsculas, então "com" e "Com" são a mesma.
 function Semia.chave(texto)
     return minusculo(Semia.limpar(texto))
@@ -270,7 +289,10 @@ function Semia.montar(contexto, texto, resultados, corte)
         resultado.anterior = resultado.mencoes[ultima_antes]
     end
     if resultado.meio == 0 then
-        resultado.parece_nome = true
+        -- O livro não diz nada (a palavra só aparece em começo de frase): vale a lista de
+        -- palavras comuns, para casos como "Agradeço".
+        resultado.parece_nome = not Semia.ehComum(resultado.nome)
+        resultado.pela_lista = not resultado.parece_nome
     else
         resultado.parece_nome = resultado.meio_maiusculas / resultado.meio >= 0.8
     end
