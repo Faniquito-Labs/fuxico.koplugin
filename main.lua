@@ -3,6 +3,7 @@ local T = require("ffi/util").template
 local Trapper = require("ui/trapper")
 local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
+local logger = require("logger")
 local util = require("util")
 local _ = require("fuxico/traducao")
 
@@ -10,7 +11,9 @@ local BotaoVoltar = require("fuxico/componentes/botao_voltar")
 local Configuracoes = require("fuxico/configuracoes")
 local GavetaQuemE = require("fuxico/telas/gaveta_quem_e")
 local IntegracaoZen = require("fuxico/integracao_zen")
+local Memoria = require("fuxico/memoria")
 local Menu = require("fuxico/menu")
+local Posicao = require("fuxico/posicao")
 local Semia = require("fuxico/semia")
 local TelaMencoes = require("fuxico/telas/tela_mencoes")
 
@@ -42,10 +45,19 @@ end
 
 function Fuxico:onReaderReady()
     IntegracaoZen.aplicar()
+    self.memoria = nil
+    if self:_disponivel() then
+        local memoria, motivo = Memoria.doLivro(self.ui.document.file)
+        self.memoria = memoria
+        if motivo and motivo ~= "nao_existe" then
+            logger.warn("Fuxico: memória recusada:", motivo)
+        end
+    end
 end
 
 function Fuxico:onCloseDocument()
     self.buscas = {}
+    self.memoria = nil
     if self.botao_voltar then
         self.botao_voltar:esconder()
     end
@@ -57,6 +69,38 @@ end
 
 function Fuxico:_disponivel()
     return self.ui.rolling ~= nil and self.ui.document ~= nil
+end
+
+-- Último bloco da memória já lido por inteiro, pelo topo da página atual.
+function Fuxico:_blocoLido()
+    if not self.memoria then
+        return 0
+    end
+    local documento = self.ui.document
+    local na_ultima = self.ui:getCurrentPage() >= documento:getPageCount()
+    return Memoria.blocoLido(self.memoria, Posicao.atual(documento), na_ultima)
+end
+
+-- O que a memória sabe de quem tem esse nome, até onde a pessoa leu. Vazio sem memória.
+function Fuxico:_fichas(texto)
+    local fichas = {}
+    local n = self:_blocoLido()
+    if n == 0 then
+        return fichas
+    end
+    local blocos = self.memoria.blocos
+    for _, visto in ipairs(Memoria.procurar(self.memoria, texto, n)) do
+        if visto.ficha then
+            visto.atualizada_em = blocos[visto.ficha.bloco].capitulos[2]
+            visto.primeira_vez_em = blocos[visto.desde_bloco].capitulos[1]
+            visto.mais_com = Memoria.apareceMaisCom(self.memoria, visto.id, n)
+            for _, ficha in ipairs(visto.fichas) do
+                ficha.capitulo = blocos[ficha.bloco].capitulos[2]
+            end
+            table.insert(fichas, visto)
+        end
+    end
+    return fichas
 end
 
 function Fuxico:_botaoQuemE(destaque)
@@ -81,7 +125,8 @@ function Fuxico:_mostrarBotao(texto)
     if not Configuracoes:ler("so_nomes_proprios") then
         return true
     end
-    return Semia.pareceNome(texto)
+    -- Com memória, vale também quem não tem nome próprio ("o padeiro").
+    return Semia.pareceNome(texto) or #self:_fichas(texto) > 0
 end
 
 function Fuxico:_botaoDicionario()
@@ -120,14 +165,20 @@ function Fuxico:_guardarBusca(chave, resultados)
     end
 end
 
-function Fuxico:quemE(texto, corte, forcar)
+-- Com memória, a ficha aparece na hora, e a busca no livro só roda se pedirem (`procurar`).
+function Fuxico:quemE(texto, corte, forcar, procurar)
     if self.botao_voltar then
         self.botao_voltar:esconder()
     end
+    local fichas = self:_fichas(texto)
     Trapper:wrap(function()
         local documento = self.ui.document
         local chave = Semia.chave(texto)
         local resultados = self:_buscaGuardada(chave)
+        if not resultados and #fichas > 0 and not procurar then
+            self:_mostrarGaveta({ nome = Semia.limpar(texto), sem_busca = true, fichas = fichas }, texto, corte, true)
+            return
+        end
         if not resultados then
             -- Cartão no meio da tela, como os avisos do KOReader. Tocar nele cancela a busca.
             local aviso = InfoMessage:new{
@@ -151,11 +202,13 @@ function Fuxico:quemE(texto, corte, forcar)
             self:_guardarBusca(chave, resultados or {})
         end
         local resultado = Semia.montar(self:_contexto(), texto, resultados, corte)
+        resultado.fichas = fichas
+        forcar = forcar or #fichas > 0
         if resultado.total == 0 then
             UIManager:show(InfoMessage:new{ text = _("No mentions found up to this point.") })
             return
         end
-        if Configuracoes:ler("abrir_tela_completa") and (resultado.parece_nome or forcar or not Configuracoes:ler("so_nomes_proprios")) then
+        if Configuracoes:ler("abrir_tela_completa") and #fichas == 0 and (resultado.parece_nome or forcar or not Configuracoes:ler("so_nomes_proprios")) then
             self:_mostrarTela(resultado)
         else
             self:_mostrarGaveta(resultado, texto, corte, forcar)
@@ -185,6 +238,7 @@ function Fuxico:_mostrarGaveta(resultado, texto, corte, forcar)
             end)
         end,
         ao_ver_todas = function() self:_mostrarTela(resultado) end,
+        ao_procurar = function() self:quemE(texto, corte, forcar, true) end,
         ao_dicionario = function() self.ui.dictionary:onLookupWord(texto) end,
         ao_buscar = function() self.ui.search:onShowFulltextSearchInput(texto) end,
         ao_mostrar_mesmo_assim = function() self:_mostrarGaveta(resultado, texto, corte, true) end,

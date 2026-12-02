@@ -58,75 +58,123 @@ msgid_plural "%1 pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/gaveta_quem_e.lua:62
+#: fuxico/telas/gaveta_quem_e.lua:68
+msgid "ch. %1"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:73
 msgid "on this page"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:72 fuxico/telas/gaveta_quem_e.lua:210
+#: fuxico/telas/gaveta_quem_e.lua:83 fuxico/telas/gaveta_quem_e.lua:340
 msgid "page %1"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:127
-msgid "Doesn't look like a name"
+#: fuxico/telas/gaveta_quem_e.lua:140
+msgid "place"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:134
-msgid "This word only appears at the start of sentences in this book, and it's a common word, so it's probably not a name."
-msgstr ""
-
-#: fuxico/telas/gaveta_quem_e.lua:135
-msgid "In the middle of sentences, this word usually appears in lowercase, so it's probably not a name."
-msgstr ""
-
-#: fuxico/telas/gaveta_quem_e.lua:143
-msgid "Dictionary"
+#: fuxico/telas/gaveta_quem_e.lua:142
+msgid "animal"
 msgstr ""
 
 #: fuxico/telas/gaveta_quem_e.lua:144
+msgid "person"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:170
+msgid "Who it is, so far"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:175
+msgid "also: %1"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:179
+msgid "updated: %1"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:182
+msgid "first seen: %1"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:188
+msgid "appears most with: %1"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:199
+msgid "How this changed (%1)"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:222
+msgid "Close"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:244
+msgid "Look for mentions in the book"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:253
+msgid "Doesn't look like a name"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:260
+msgid "This word only appears at the start of sentences in this book, and it's a common word, so it's probably not a name."
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:261
+msgid "In the middle of sentences, this word usually appears in lowercase, so it's probably not a name."
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:269
+msgid "Dictionary"
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:270
 msgid "Search"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:147
+#: fuxico/telas/gaveta_quem_e.lua:273
 msgid "Show anyway"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:157
+#: fuxico/telas/gaveta_quem_e.lua:283
 msgid "since %1"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:160 fuxico/telas/tela_mencoes.lua:83
+#: fuxico/telas/gaveta_quem_e.lua:286 fuxico/telas/tela_mencoes.lua:83
 msgid "up to page %1"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:174
+#: fuxico/telas/gaveta_quem_e.lua:303
 msgid "Missing for %1 pages. Last time: %2."
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:198
+#: fuxico/telas/gaveta_quem_e.lua:327
 msgid "Before this one, the last time"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:203 fuxico/telas/tela_mencoes.lua:200
+#: fuxico/telas/gaveta_quem_e.lua:332 fuxico/telas/tela_mencoes.lua:200
 msgid "This is the first mention."
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:208
+#: fuxico/telas/gaveta_quem_e.lua:338
 msgid "First appearance"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:64
+#: fuxico/telas/gaveta_quem_e.lua:75
 msgid "1 page ago"
 msgid_plural "%1 pages ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/gaveta_quem_e.lua:155 fuxico/telas/tela_mencoes.lua:81
+#: fuxico/telas/gaveta_quem_e.lua:281 fuxico/telas/tela_mencoes.lua:81
 msgid "1 mention"
 msgid_plural "%1 mentions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/gaveta_quem_e.lua:216
+#: fuxico/telas/gaveta_quem_e.lua:345
 msgid "See the mention"
 msgid_plural "See all %1 mentions"
 msgstr[0] ""
@@ -156,17 +204,17 @@ msgstr ""
 msgid "%1–%2 of %3"
 msgstr ""
 
-#: main.lua:64 main.lua:90
+#: main.lua:108 main.lua:135
 msgid "Who is this?"
 msgstr ""
 
-#: main.lua:134
+#: main.lua:185
 msgid ""
 "Looking for mentions of “%1”…\n"
 "\n"
 "Tap to cancel."
 msgstr ""
 
-#: main.lua:155
+#: main.lua:208
 msgid "No mentions found up to this point."
 msgstr ""

@@ -56,7 +56,7 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 
 ## 3. Telas que usam a memória
 
-- [ ] "Quem é esse?" com ficha: tipo, apelidos, rodapé (atualizada em, primeira vez, aparece mais com) e histórico da ficha
+- [x] "Quem é esse?" com ficha, no computador (falta testar no Kindle): tipo, apelidos, rodapé (atualizada em, primeira vez, aparece mais com) e histórico da ficha
 - [ ] O que rolou? (com e sem memória), na medida do tempo parado, com o aviso ao abrir um livro parado
 - [ ] "Da última vez você leu…" e "Na sua última sessão", a partir das estatísticas do KOReader
 - [ ] Fios soltos no O que rolou?

@@ -180,3 +180,51 @@ msgstr "Menções de “%1”"
 #: fuxico/telas/gaveta_quem_e.lua
 msgid "This word only appears at the start of sentences in this book, and it's a common word, so it's probably not a name."
 msgstr "Neste livro, esta palavra só aparece no começo de frases, e ela é uma palavra comum, então provavelmente não é um nome."
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "person"
+msgstr "pessoa"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "animal"
+msgstr "animal"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "place"
+msgstr "lugar"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "ch. %1"
+msgstr "cap. %1"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "Who it is, so far"
+msgstr "Quem é, até aqui"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "also: %1"
+msgstr "também: %1"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "updated: %1"
+msgstr "atualizada: %1"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "first seen: %1"
+msgstr "primeira vez: %1"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "appears most with: %1"
+msgstr "aparece mais com: %1"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "How this changed (%1)"
+msgstr "Como a ficha mudou (%1)"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "Close"
+msgstr "Fechar"
+
+#: fuxico/telas/gaveta_quem_e.lua
+msgid "Look for mentions in the book"
+msgstr "Procurar as menções no livro"

@@ -16,7 +16,7 @@ local Blocos = {
 local EXTRAS = {}
 for titulo in ([[
     capa quartacapa rosto frontis folhaderosto páginadetítulo créditos créditosdasilustrações
-    copyright agradecimento agradecimentos oautor aautora autor autora sobreoautor sobreaautora
+    dedicatória epígrafe copyright agradecimento agradecimentos oautor aautora autor autora sobreoautor sobreaautora
     sobreosautores notadoautor notadaautora notas extras colofão mídiassociais informações
     leiatambém saibamais
 ]]):gmatch("%S+") do

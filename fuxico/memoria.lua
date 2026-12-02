@@ -304,6 +304,58 @@ function Memoria.procurar(m, nome, n)
     return pelo_nome
 end
 
+-- Pessoas e animais que mais dividem blocos com este, até o bloco n: só os nomes.
+function Memoria.apareceMaisCom(m, id, n, quantos)
+    local contagem, ordem = {}, {}
+    for i = 1, math.min(n, #m.blocos) do
+        local presentes = lista(m.blocos[i].presentes)
+        local esta = false
+        for _, outro in ipairs(presentes) do
+            esta = esta or outro == id
+        end
+        for _, outro in ipairs(esta and presentes or {}) do
+            local p = outro ~= id and Memoria.porId(m, outro)
+            if p and Memoria.tipo(p) ~= "lugar" then
+                if not contagem[outro] then
+                    table.insert(ordem, { id = outro, nome = p.nome, posicao = #ordem })
+                end
+                contagem[outro] = (contagem[outro] or 0) + 1
+            end
+        end
+    end
+    table.sort(ordem, function(a, b)
+        if contagem[a.id] == contagem[b.id] then
+            return a.posicao < b.posicao
+        end
+        return contagem[a.id] > contagem[b.id]
+    end)
+    local nomes = {}
+    for i = 1, math.min(quantos or 3, #ordem) do
+        nomes[i] = ordem[i].nome
+    end
+    return nomes
+end
+
+-- Caminho de um memoria.json feito no PC e copiado ao lado do livro.
+function Memoria.caminhoAoLado(livro)
+    return (livro:gsub("%.[^./]*$", "")) .. ".memoria.json"
+end
+
+-- A memória de um livro. Se há uma feita no PC ao lado dele, ela vai para a pasta .sdr, a menos
+-- que a de lá tenha mais blocos.
+function Memoria.doLivro(livro)
+    local caminho, ao_lado = Memoria.caminho(livro), Memoria.caminhoAoLado(livro)
+    local atual, motivo = Memoria.ler(caminho)
+    local nova = Memoria.ler(ao_lado)
+    if nova and (not atual or #nova.blocos >= #atual.blocos) then
+        if Memoria.gravar(caminho, nova) then
+            os.remove(ao_lado)
+        end
+        return nova
+    end
+    return atual, motivo
+end
+
 -- Pessoas, animais e lugares do bloco n, na ordem da memória.
 function Memoria.presentes(m, n)
     local vistos = {}
