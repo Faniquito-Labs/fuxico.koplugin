@@ -95,6 +95,27 @@ local titulo = Semia.montar(contexto, "Capitu", {
 }, "2")
 confere("título em maiúsculas não conta", titulo.meio, 1)
 
+local function pedaco(xp, prefixo, texto, sufixo)
+    local r = ocorrencia(xp, "e ", texto, " depois.")
+    r.matched_word_prefix, r.matched_word_suffix = prefixo, sufixo
+    return r
+end
+local com = Semia.montar(contexto, "Com", {
+    pedaco("1", "", "Com", ""),
+    pedaco("2", "", "com", "pleta"),
+    pedaco("3", "", "Com", "o"),
+    pedaco("4", "re", "com", "endou"),
+    pedaco("5", "a", "com", "panhado"),
+}, "5")
+confere("só a palavra inteira conta", com.total, 1)
+confere("palavra inteira vira o trecho", com.mencoes[1].trecho, "Com")
+local ana = Semia.montar(contexto, "Ana", {
+    pedaco("1", "Mari", "ana", ""),
+    pedaco("2", "", "Ana", ""),
+}, "2")
+confere("nome dentro de outro nome não conta", ana.total, 1)
+confere("nome dentro de outro nome não vira a primeira", ana.primeira.xp, "2")
+
 confere("posicao início", Semia.posicao({ total_paginas = 101 }, 1), 0)
 confere("posicao fim", Semia.posicao({ total_paginas = 101 }, 101), 1)
 confere("posicao meio", Semia.posicao({ total_paginas = 101 }, 51), 0.5)

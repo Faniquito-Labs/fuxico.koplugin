@@ -214,6 +214,12 @@ function Semia.buscarNoLivro(documento, texto)
     return documento:findAllText(Semia.limpar(texto), true, 30, 5000, false, 0x00FF + 0x1000)
 end
 
+-- O crengine acha o texto dentro de outras palavras ("Com" em "recomendou") e devolve o
+-- resto da palavra em matched_word_prefix e matched_word_suffix. Só conta a palavra inteira.
+function Semia.palavraInteira(r)
+    return (r.matched_word_prefix or "") == "" and (r.matched_word_suffix or "") == ""
+end
+
 function Semia.montar(contexto, texto, resultados, corte)
     local resultado = {
         nome = Semia.limpar(texto),
@@ -225,9 +231,9 @@ function Semia.montar(contexto, texto, resultados, corte)
         capitulo_de = contexto.capitulo,
     }
     for _, r in ipairs(resultados or {}) do
-        local comparacao = corte and contexto.comparar(r.start, corte) or 1
+        local comparacao = Semia.palavraInteira(r) and (corte and contexto.comparar(r.start, corte) or 1)
         if comparacao == 1 or comparacao == 0 then
-            local encontrado = (r.matched_word_prefix or "") .. (r.matched_text or "") .. (r.matched_word_suffix or "")
+            local encontrado = r.matched_text or ""
             local inicio = Semia.inicioDeFrase(r.prev_text)
             local mencao = {
                 xp = r.start,
