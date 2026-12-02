@@ -28,7 +28,11 @@ Princípios:
 
 O livro é dividido em **blocos** (`fuxico/blocos.lua`): capítulos inteiros agrupados até cerca de 2 mil palavras. Um capítulo com mais de 3 mil vira mais de um bloco, cortado em fim de parágrafo, e uma sobra com menos de 500 se junta ao vizinho. Os capítulos vêm do sumário do livro; sem sumário, cada fragmento vale como um capítulo.
 
-Páginas de sumário no meio do texto contam para a posição, mas não vão para a IA, porque os títulos dos próximos capítulos podem ser spoiler. Uma página é sumário quando tem pelo menos 5 linhas e 60% delas são títulos de capítulos. Nos 28 livros de teste, foram 1.838 blocos, com média de 2.073 palavras, nenhum abaixo de 500 e um acima de 3.000 (3.152), sem buracos. O texto de antes e depois da história (créditos, agradecimentos, amostra do próximo livro) ainda entra nos blocos.
+Páginas de sumário no meio do texto contam para a posição, mas não vão para a IA, porque os títulos dos próximos capítulos podem ser spoiler. Uma página é sumário quando tem pelo menos 5 linhas e 60% delas são títulos de capítulos.
+
+Os **extras** (créditos, agradecimentos, sobre o autor, amostra do próximo livro) também ficam de fora, só nas pontas. São reconhecidos pelo título no sumário ou pela primeira linha da página. Nos primeiros 10% do livro, sai só a parte reconhecida. Nos últimos 10%, sai tudo a partir do primeiro extra, porque a amostra do próximo livro também tem "Prólogo" e "Capítulo 1"; um epílogo depois dos agradecimentos ficaria sem memória. O último bloco termina onde a história termina, e assim conta como lido quando a pessoa chega aos extras.
+
+Nos 28 livros de teste, o último bloco terminou no fim da história em todos, e nenhuma parte da história saiu pelas pontas. Páginas sem título reconhecido antes da história (dedicatória, epígrafe, algumas folhas de rosto) continuam entrando.
 
 Para cada bloco, em ordem, a IA recebe:
 - a memória até o bloco anterior (resumo acumulado e a lista de personagens já conhecidos, com a última ficha de cada um; acima de 30 personagens, os mais antigos vão sem ficha);

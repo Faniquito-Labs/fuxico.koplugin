@@ -2,10 +2,32 @@
 -- longos cortados em fim de parágrafo. A memória é gerada bloco a bloco.
 local Posicao = require("fuxico/posicao")
 
+local ok_utf8proc, Utf8Proc = pcall(require, "ffi/utf8proc")
+local minusculo = ok_utf8proc and function(s) return Utf8Proc.lowercase(s) end or string.lower
+
 local Blocos = {
     ALVO = 2000,
     MAXIMO = 3000, -- acima disso, o capítulo vira mais de um bloco
     MINIMO = 500,  -- sobras menores que isso se juntam ao vizinho
+    PONTA = 0.1,   -- parte do livro, em cada ponta, em que se procuram os extras
+}
+
+-- Partes que não são a história, sem espaços (há livros que escrevem "C R É D I T O S").
+local EXTRAS = {}
+for titulo in ([[
+    capa quartacapa rosto frontis folhaderosto páginadetítulo créditos créditosdasilustrações
+    copyright agradecimento agradecimentos oautor aautora autor autora sobreoautor sobreaautora
+    sobreosautores notadoautor notadaautora notas extras colofão mídiassociais informações
+    leiatambém saibamais
+]]):gmatch("%S+") do
+    EXTRAS[titulo] = true
+end
+-- Começos de título ou da primeira linha de uma página.
+local COMECOS_DE_EXTRA = {
+    "copyright©", "cip-brasil", "dadosinternacionaisdecataloga", "conheçaoutr", "conheçaoslivros",
+    "conheçaosclássicos", "conheçaumdos", "conheçaalgunsdestaques", "leiaumtrecho", "leiatambém",
+    "saibamais,", "informaçõessobre", "parasabermaissobreostítulos", "sobreaeditora",
+    "sobreaarqueiro",
 }
 
 local function inicioDoFragmento(n)
@@ -114,8 +136,65 @@ local function ehSumario(linhas, titulos)
     return #linhas >= 5 and achadas / #linhas >= 0.6
 end
 
--- Parágrafos do livro: { texto, fragmento, inicio, fim, palavras, sumario }, com inicio e fim em
--- palavras desde o começo do fragmento.
+local function ehExtra(titulo)
+    local s = minusculo(titulo):gsub("\194\160", ""):gsub("%s+", "")
+    if EXTRAS[s] then
+        return true
+    end
+    for _, comeco in ipairs(COMECOS_DE_EXTRA) do
+        if s:sub(1, #comeco) == comeco then
+            return true
+        end
+    end
+    return false
+end
+
+-- Tira os extras das pontas. No começo, só a parte com título de extra, até o fim do fragmento
+-- dela ou o próximo capítulo. No fim, tudo depois do primeiro extra, porque a amostra do próximo
+-- livro também tem "Prólogo" e "Capítulo 1". No meio do livro, nada.
+local function tirarExtras(paragrafos, capitulos)
+    local total = 0
+    for _, p in ipairs(paragrafos) do
+        total = total + p.palavras
+    end
+    local partes = {}
+    local antes = 0
+    local proximo = 1
+    local ultimo
+    for i, p in ipairs(paragrafos) do
+        local abre = p.fragmento ~= ultimo
+        local extra = abre and ehExtra(p.texto)
+        while capitulos[proximo] and Posicao.comparar(capitulos[proximo],
+                { fragmento = p.fragmento, palavra = p.inicio }) <= 0 do
+            -- Um capítulo de um fragmento sem texto não fala deste parágrafo.
+            if capitulos[proximo].fragmento == p.fragmento then
+                abre = true
+                extra = extra or ehExtra(capitulos[proximo].titulo)
+            end
+            proximo = proximo + 1
+        end
+        if abre then
+            table.insert(partes, { de = i, antes = antes, extra = extra })
+        end
+        ultimo = p.fragmento
+        antes = antes + p.palavras
+    end
+    local no_fim = false
+    for n, parte in ipairs(partes) do
+        no_fim = no_fim or (parte.extra and parte.antes >= total * (1 - Blocos.PONTA))
+        if no_fim or (parte.extra and parte.antes <= total * Blocos.PONTA) then
+            local ate = partes[n + 1] and partes[n + 1].de - 1 or #paragrafos
+            for i = parte.de, ate do
+                paragrafos[i].fora = true
+                paragrafos[i].palavras = 0
+            end
+        end
+    end
+end
+
+-- Parágrafos do livro: { texto, fragmento, inicio, fim, palavras, fora }, com inicio e fim em
+-- palavras desde o começo do fragmento. Os que estão fora (sumário e extras) contam para a
+-- posição, mas não vão para a IA.
 function Blocos.paragrafos(textos, capitulos)
     local titulos = {}
     for _, capitulo in ipairs(capitulos) do
@@ -141,11 +220,12 @@ function Blocos.paragrafos(textos, capitulos)
                 inicio = conta,
                 fim = conta + n,
                 palavras = sumario and 0 or n,
-                sumario = sumario,
+                fora = sumario,
             })
             conta = conta + n
         end
     end
+    tirarExtras(paragrafos, capitulos)
     return paragrafos
 end
 
@@ -206,15 +286,15 @@ local function cortar(trecho, paragrafos)
 end
 
 local function juntar(bloco, parte)
-    if not bloco then
-        return { de = parte.de, ate = parte.ate, palavras = parte.palavras,
-            primeiro = parte.titulo, ultimo = parte.titulo }
-    end
+    bloco = bloco or { de = parte.de, palavras = 0, primeiro = "", ultimo = "" }
     bloco.ate = parte.ate
     bloco.palavras = bloco.palavras + parte.palavras
-    bloco.ultimo = parte.titulo
-    if bloco.primeiro == "" then
-        bloco.primeiro = parte.titulo
+    -- Capa, sumário e extras não dão nome ao bloco.
+    if parte.palavras > 0 and parte.titulo ~= "" then
+        if bloco.primeiro == "" then
+            bloco.primeiro = parte.titulo
+        end
+        bloco.ultimo = parte.titulo
     end
     return bloco
 end
@@ -246,10 +326,19 @@ function Blocos.dividir(paragrafos, capitulos)
         local anterior = soltos[#soltos]
         anterior.ate = atual.ate
         anterior.palavras = anterior.palavras + atual.palavras
-        anterior.ultimo = atual.ultimo
+        if atual.ultimo ~= "" then
+            anterior.ultimo = atual.ultimo
+        end
         atual = nil
     end
-    fechar()
+    if atual and atual.palavras > 0 then
+        fechar()
+    end
+    -- O último bloco acaba onde a história acaba, para contar como lido ao chegar nos extras.
+    local final = soltos[#soltos]
+    while final and paragrafos[final.ate].fora do
+        final.ate = final.ate - 1
+    end
 
     local blocos = {}
     for n, b in ipairs(soltos) do
@@ -267,11 +356,11 @@ function Blocos.dividir(paragrafos, capitulos)
     return blocos
 end
 
--- Texto de um bloco para mandar à IA, um parágrafo por linha e sem páginas de sumário.
+-- Texto de um bloco para mandar à IA, um parágrafo por linha sem sumário nem extras.
 function Blocos.texto(paragrafos, bloco)
     local linhas = {}
     for i = bloco.de, bloco.ate do
-        if not paragrafos[i].sumario then
+        if not paragrafos[i].fora then
             table.insert(linhas, paragrafos[i].texto)
         end
     end
