@@ -32,7 +32,11 @@ Fica no **menu nativo do KOReader** (Ferramentas › Fuxico), não em tela próp
 
 ## O fio
 
-No "O que rolou?", a história é um fio: uma linha vertical com um nó em cada tópico. O último nó é um anel, "você está aqui". Os **fios soltos** usam a mesma peça com linha tracejada, nós vazados e a ponta pendurada. Os textos são em letra serifada, um tópico por frase.
+No "O que rolou?", a história é um fio: uma linha vertical com um nó em cada tópico. O último nó é um anel, "você está aqui". Os **fios soltos** usam a mesma peça com linha tracejada, nós vazados e a ponta pendurada. Um tópico por frase.
+
+## Letra
+
+As telas usam a fonte de leitura padrão do KOReader, a que a pessoa escolheu para os livros. O Fuxico não traz fonte nenhuma; se não achar, usa a Noto Serif.
 
 ## Preto no e-ink
 

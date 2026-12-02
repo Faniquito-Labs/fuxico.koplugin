@@ -84,7 +84,8 @@ function TelaOQueRolou:_cabecalho()
         width = self.largura,
         fullscreen = true,
         align = "left",
-        title_face = Estilo.titulo_serifado(),
+        title_face = Estilo.titulo_grande(),
+        subtitle_face = Estilo.texto(),
         title_h_padding = Estilo.margem,
         title = self.historia and _("The story so far") or _("What happened?"),
         subtitle = table.concat(partes, " · "),
@@ -110,9 +111,11 @@ function TelaOQueRolou:_pilula(pessoa)
         text = pessoa.curto,
         radius = Estilo.raio_pilula,
         bordersize = Estilo.borda_fina,
+        text_font_face = Estilo.fonteDeBotao(),
         text_font_bold = false,
         text_font_size = 20,
         padding_h = Estilo.espaco * 2,
+        padding_v = Estilo.espaco_pequeno,
         max_width = self.interno,
         show_parent = self,
         callback = function() self.ao_personagem(pessoa.nome) end,
@@ -149,7 +152,7 @@ function TelaOQueRolou:_secao(titulo, ia, conteudo)
         Secao:new{ largura = self.interno, texto = titulo, ia = ia },
         VerticalSpan:new{ width = Estilo.espaco },
         conteudo,
-        VerticalSpan:new{ width = Estilo.espaco },
+        VerticalSpan:new{ width = Estilo.espaco * 2 },
     }
 end
 
@@ -178,6 +181,7 @@ function TelaOQueRolou:_barra()
             width = largura,
             radius = Estilo.raio_pilula,
             bordersize = Estilo.borda_forte,
+            text_font_face = Estilo.fonteDeBotao(),
             text_font_bold = false,
             show_parent = self,
             callback = botao[2],

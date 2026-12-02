@@ -229,6 +229,7 @@ function GavetaQuemE:_botao(texto, interno, ao_tocar)
         width = interno,
         radius = Estilo.raio_pilula,
         bordersize = Estilo.borda_forte,
+        text_font_face = Estilo.fonteDeBotao(),
         text_font_bold = false,
         show_parent = self,
         callback = ao_tocar,
