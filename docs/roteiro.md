@@ -39,7 +39,8 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [ ] Levar o `memoria.json` junto quando o livro muda de pasta ou de nome no KOReader
 - [x] Serviço de IA: Claude primeiro, com interface comum para os outros (`fuxico/servicos/claude.lua`)
 - [x] Pedido, checagem e geração de um bloco (`fuxico/pedido.lua`, `checagem.lua` e `gerador.lua`), com respostas simuladas
-- [ ] Gerar um livro com a IA de verdade, com uma chave de API
+- [x] Gerar a memória no PC, sem chave de API, com `ferramentas/memoria/gerar.lua` (primeiro teste: 10 blocos de *Jogos Vorazes*)
+- [ ] Gerar um livro com a API do Claude, com uma chave (adiado)
 - [ ] Geração aos poucos, à frente da leitura, só com Wi-Fi e bateria suficiente
 - [x] Prompt v3 para o modo aos poucos, já no formato da lista única de personagens ([prompt](../prompts/memoria-aos-poucos.md))
 - [x] Checagem de spoiler de nomes e de limites de palavras, com nova tentativa só do que falhou

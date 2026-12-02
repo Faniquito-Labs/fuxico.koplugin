@@ -68,7 +68,11 @@ O plugin deve aceitar mais de um serviço por trás da mesma interface (`gerar_b
 
 **Quando a correção também falha:** saem as frases, os fios e os personagens que citam nomes do futuro, e o bloco fica marcado em `checagem`. Se o primeiro bloco ficar sem resumo, ele não é gravado.
 
-## Modo PC (privado)
+## Modo PC
+
+**Por enquanto, a memória é criada no PC, sem chave de API** (decisão de 02/12/2026), e depois vai para o Kindle. `ferramentas/memoria/gerar.lua` roda com o LuaJIT e o motor de leitura do KOReader para Linux (no WSL), usando os mesmos `blocos.lua`, `pedido.lua`, `checagem.lua` e `memoria.lua` do plugin. Ele mostra o pedido de cada bloco, confere a resposta e grava o `memoria.json`. Quem responde é de fora: primeiro o Claude, numa conversa. O plano com IA local continua abaixo.
+
+### IA local (privado)
 
 - Um programa no PC (Python) observa a biblioteca do Calibre ou é chamado por um plugin do Calibre.
 - Quando um EPUB entra, divide em blocos, gera a memória com o Ollama e grava o `memoria.json`.
@@ -131,7 +135,7 @@ fuxico.koplugin/
   l10n/                     fuxico.pot e uma pasta por idioma (pt_BR/fuxico.po e .mo)
   ferramentas/l10n/         extrair.py (gera o .pot) e compilar.py (gera os .mo e confere a tradução)
   ferramentas/palavras_comuns/ gerar.py: monta palavras_comuns.lua a partir de uma pasta de EPUBs
-  ferramentas/memoria/      posicao.py: o lado do PC da posição; prompt.py: gera o prompt.lua
+  ferramentas/memoria/      posicao.py: o lado do PC da posição; prompt.py: gera o prompt.lua; gerar.lua: gera a memória no PC
   ferramentas/testes/       testar.py: sintaxe de todo .lua e testes do semia.lua, do traducao.lua, do posicao.lua, do blocos.lua, do memoria.lua, da conversa com a IA (simulada) e da integração com o Zen OS
 ```
 
