@@ -1,6 +1,7 @@
 """Confere a sintaxe de todos os .lua e roda os testes da lógica sem IA (fuxico/semia.lua),
 do catálogo de tradução próprio (fuxico/traducao.lua) da posição (fuxico/posicao.lua),
-da divisão em blocos (fuxico/blocos.lua) e da memória (fuxico/memoria.lua).
+da divisão em blocos (fuxico/blocos.lua), da memória (fuxico/memoria.lua) e da conversa com a IA (fuxico/gerador.lua),
+esta com respostas simuladas e sem rede.
 
 Precisa do pacote lupa (Lua dentro do Python):
   python3 -m venv .venv && .venv/bin/pip install lupa
@@ -12,6 +13,7 @@ do KOReader e não rodam aqui: só a sintaxe delas é conferida.
 import json
 import os
 import pathlib
+import subprocess
 import sys
 import tempfile
 
@@ -24,6 +26,8 @@ TESTES_ZEN = pathlib.Path(__file__).with_name("integracao_zen_spec.lua")
 TESTES_POSICAO = pathlib.Path(__file__).with_name("posicao_spec.lua")
 TESTES_BLOCOS = pathlib.Path(__file__).with_name("blocos_spec.lua")
 TESTES_MEMORIA = pathlib.Path(__file__).with_name("memoria_spec.lua")
+TESTES_IA = pathlib.Path(__file__).with_name("ia_spec.lua")
+GERAR_PROMPT = RAIZ / "ferramentas" / "memoria" / "prompt.py"
 
 
 def para_python(valor):
@@ -113,8 +117,15 @@ def main():
     print(f"memória: {len(falhas_memoria)} falha(s)")
     for f in falhas_memoria:
         print("  " + f)
+    falhas_ia = lua.execute(TESTES_IA.read_text(encoding="utf-8"))
+    falhas_ia = list(falhas_ia.values()) if falhas_ia else []
+    if subprocess.run([sys.executable, "-I", str(GERAR_PROMPT), "--conferir"], capture_output=True).returncode:
+        falhas_ia.append("fuxico/prompt.lua não está em dia: rode ferramentas/memoria/prompt.py")
+    print(f"IA: {len(falhas_ia)} falha(s)")
+    for f in falhas_ia:
+        print("  " + f)
     return 1 if (erros or falhas or falhas_traducao or falhas_zen or falhas_posicao or falhas_blocos
-                 or falhas_memoria) else 0
+                 or falhas_memoria or falhas_ia) else 0
 
 
 if __name__ == "__main__":

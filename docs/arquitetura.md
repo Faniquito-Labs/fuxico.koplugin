@@ -62,6 +62,12 @@ E devolve a memória até este bloco: `resumo_ate_aqui`, `resumo_do_bloco`, quem
 
 O plugin deve aceitar mais de um serviço por trás da mesma interface (`gerar_bloco(memoria_anterior, texto) -> memoria`).
 
+**Conexão:** o serviço é o único que fala com a internet, sempre em segundo plano. O KOReader, por padrão, não confere o certificado do site; o Fuxico confere o certificado e o nome, porque vai uma chave que vale dinheiro. Um relógio muito errado no Kindle faz a conferência falhar. O texto do bloco vai para o serviço escolhido.
+
+**Recusas:** um livro de crime ou terror pode esbarrar num filtro da IA. O pedido já sai com `fallbacks`, e outro modelo do Claude assume; se todos recusarem, o erro é `recusa`.
+
+**Quando a correção também falha:** saem as frases, os fios e os personagens que citam nomes do futuro, e o bloco fica marcado em `checagem`. Se o primeiro bloco ficar sem resumo, ele não é gravado.
+
 ## Modo PC (privado)
 
 - Um programa no PC (Python) observa a biblioteca do Calibre ou é chamado por um plugin do Calibre.
@@ -117,13 +123,16 @@ fuxico.koplugin/
     memoria.lua             lê, grava e consulta o memoria.json                      (etapa 2)
     posicao.lua             converte a posição do KOReader para (fragmento, palavra) (etapa 2)
     blocos.lua              divide o livro em blocos                                 (etapa 2)
-    gerador.lua             chama a IA bloco a bloco (modo nuvem)                    (etapa 2)
+    prompt.lua              o prompt (gerado de prompts/, não editar)                (etapa 2)
+    pedido.lua              monta o pedido de um bloco e o formato da resposta       (etapa 2)
+    checagem.lua            confere nomes do futuro e limites                        (etapa 2)
+    gerador.lua             pede, confere, corrige e incorpora um bloco              (etapa 2)
     servicos/               um arquivo por serviço de IA                             (etapa 2)
   l10n/                     fuxico.pot e uma pasta por idioma (pt_BR/fuxico.po e .mo)
   ferramentas/l10n/         extrair.py (gera o .pot) e compilar.py (gera os .mo e confere a tradução)
   ferramentas/palavras_comuns/ gerar.py: monta palavras_comuns.lua a partir de uma pasta de EPUBs
-  ferramentas/memoria/      posicao.py: o lado do PC da posição (fragmento, palavra)
-  ferramentas/testes/       testar.py: sintaxe de todo .lua e testes do semia.lua, do traducao.lua, do posicao.lua, do blocos.lua, do memoria.lua e da integração com o Zen OS
+  ferramentas/memoria/      posicao.py: o lado do PC da posição; prompt.py: gera o prompt.lua
+  ferramentas/testes/       testar.py: sintaxe de todo .lua e testes do semia.lua, do traducao.lua, do posicao.lua, do blocos.lua, do memoria.lua, da conversa com a IA (simulada) e da integração com o Zen OS
 ```
 
 Os textos da interface são escritos em inglês no código, como no resto do KOReader, e traduzidos em `l10n/`. O português do Brasil é a tradução principal e tem de estar sempre completa (`compilar.py` falha se faltar algo).

@@ -92,7 +92,8 @@ function Semia.limpar(texto)
                 mudou = true
             end
         end
-        if s:match("%p$") then
+        -- Só pontuação ASCII: em alguns sistemas o %p também pega o último byte de "é".
+        if s:match("[%z-W]$") and s:match("%p$") then
             s = s:sub(1, -2)
             mudou = true
         end
