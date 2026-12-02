@@ -1,5 +1,6 @@
 """Confere a sintaxe de todos os .lua e roda os testes da lógica sem IA (fuxico/semia.lua),
-do catálogo de tradução próprio (fuxico/traducao.lua) e da posição (fuxico/posicao.lua).
+do catálogo de tradução próprio (fuxico/traducao.lua) da posição (fuxico/posicao.lua)
+e da divisão em blocos (fuxico/blocos.lua).
 
 Precisa do pacote lupa (Lua dentro do Python):
   python3 -m venv .venv && .venv/bin/pip install lupa
@@ -18,6 +19,7 @@ TESTES = pathlib.Path(__file__).with_name("semia_spec.lua")
 TESTES_TRADUCAO = pathlib.Path(__file__).with_name("traducao_spec.lua")
 TESTES_ZEN = pathlib.Path(__file__).with_name("integracao_zen_spec.lua")
 TESTES_POSICAO = pathlib.Path(__file__).with_name("posicao_spec.lua")
+TESTES_BLOCOS = pathlib.Path(__file__).with_name("blocos_spec.lua")
 
 
 def conferir_sintaxe(lua):
@@ -71,7 +73,12 @@ def main():
     print(f"posição: {len(falhas_posicao)} falha(s)")
     for f in falhas_posicao:
         print("  " + f)
-    return 1 if erros or falhas or falhas_traducao or falhas_zen or falhas_posicao else 0
+    falhas_blocos = lua.execute(TESTES_BLOCOS.read_text(encoding="utf-8"))
+    falhas_blocos = list(falhas_blocos.values()) if falhas_blocos else []
+    print(f"blocos: {len(falhas_blocos)} falha(s)")
+    for f in falhas_blocos:
+        print("  " + f)
+    return 1 if erros or falhas or falhas_traducao or falhas_zen or falhas_posicao or falhas_blocos else 0
 
 
 if __name__ == "__main__":
