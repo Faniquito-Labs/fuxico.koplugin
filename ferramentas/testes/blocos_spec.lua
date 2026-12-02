@@ -72,6 +72,37 @@ confere("sumário não pesa", com_sumario[1].palavras, 300)
 confere("sumário conta na posição", desenho(com_sumario), "1:0-2:300")
 confere("texto do bloco", Blocos.texto(paragrafos, com_sumario[1]), centenas(3))
 
+-- Extras das pontas.
+local function comExtras(lista)
+    local ts, cs = {}, {}
+    for i, par in ipairs(lista) do
+        ts[i] = par[2]
+        cs[i] = { titulo = par[1], fragmento = i, palavra = 0 }
+    end
+    local ps = Blocos.paragrafos(ts, cs)
+    return Blocos.dividir(ps, cs), ps
+end
+local extras, ps = comExtras{
+    { "Créditos", "a editora agradece" },
+    { "Capítulo 1", centenas(20) },
+    { "Agradecimentos", centenas(1) .. "\nmeio" },
+    { "Capítulo 2", centenas(20) },
+    { "C R É D I T O S", "fim créditos" },
+    { "Prólogo", "amostra do próximo livro" },
+}
+confere("extras: blocos", #extras, 2)
+confere("extras: do começo fora do texto", Blocos.texto(ps, extras[1]):find("editora"), nil)
+confere("extras: no meio do livro fica", Blocos.texto(ps, extras[2]):find("meio") ~= nil, true)
+confere("extras: depois do primeiro do fim, tudo fora", Blocos.texto(ps, extras[2]):find("amostra"), nil)
+confere("extras: último bloco acaba com a história", desenho{ extras[2] }, "3:0-4:2000")
+confere("extras: não dão nome ao bloco", extras[1].capitulos[1], "Capítulo 1")
+local sem_titulo, ps2 = comExtras{
+    { "Capítulo 1", centenas(20) },
+    { "", "CONHEÇA UM DOS MAIORES FENÔMENOS\nda editora" },
+}
+confere("extras: pela primeira linha", Blocos.texto(ps2, sem_titulo[1]):find("editora"), nil)
+confere("extras: livro só de extras não tem blocos", #comExtras{ { "Créditos", "a b c" } }, 0)
+
 -- Documento de mentira: três fragmentos, o último com 5 filhos no corpo.
 local pedidos = {}
 local documento = {
