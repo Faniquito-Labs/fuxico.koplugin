@@ -126,7 +126,7 @@ function Fuxico:quemE(texto, corte, forcar)
     end
     Trapper:wrap(function()
         local documento = self.ui.document
-        local chave = Semia.limpar(texto)
+        local chave = Semia.chave(texto)
         local resultados = self:_buscaGuardada(chave)
         if not resultados then
             -- Cartão no meio da tela, como os avisos do KOReader. Tocar nele cancela a busca.

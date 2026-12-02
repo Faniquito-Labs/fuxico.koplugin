@@ -31,6 +31,7 @@ for texto, esperado in pairs({
 end
 
 confere("limpar com aspas", Semia.limpar("\226\128\156Capitu,\226\128\157"), "Capitu")
+confere("chave ignora maiúsculas", Semia.chave("“Com,”"), Semia.chave("com"))
 confere("limpar com ponto", Semia.limpar("  Capitu. "), "Capitu")
 confere("limpar com travessão", Semia.limpar("\226\128\148 José Dias"), "José Dias")
 

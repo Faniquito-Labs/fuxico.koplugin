@@ -100,6 +100,11 @@ function Semia.limpar(texto)
     return s
 end
 
+-- Chave para guardar uma busca. A busca ignora maiúsculas, então "com" e "Com" são a mesma.
+function Semia.chave(texto)
+    return minusculo(Semia.limpar(texto))
+end
+
 function Semia.pareceNome(texto)
     local limpo = Semia.limpar(texto)
     if limpo == "" then
