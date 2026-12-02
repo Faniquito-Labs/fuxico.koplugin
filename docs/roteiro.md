@@ -27,13 +27,13 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [x] Testar no Kindle 10ª geração, seguindo o [checklist do teste no Kindle](teste-no-kindle.md) (29/11 a 02/12/2026)
 - [x] Corrigir o que saiu do teste (PR #7): busca só da palavra inteira, busca guardada, botão de voltar às menções, miniatura por densidade, opções do menu, respiro e fantasma na tela completa
 - [x] Lista de palavras comuns para quando o livro não dá pistas (PR #8)
-- [ ] Conferir no Kindle o que falta: a lista de palavras comuns ("Agradeço"), "com" depois de "Com" abrindo na hora, livro de 1.000 páginas, PDF, livro sem sumário e girar a tela
+- [ ] Conferir no Kindle o que falta: livro de 1.000 páginas, PDF, livro sem sumário e girar a tela
 
 ## 2. Memória direto no Kindle
 
 - [x] Conversão de posição do KOReader para (fragmento, palavra), em `fuxico/posicao.lua`, com o mesmo cálculo no PC em `ferramentas/memoria/posicao.py`
 - [x] Conferir no motor do KOReader se a contagem bate com a do PC ([resultado](formato-memoria.md#posição-no-texto), 02/12/2026)
-- [x] Divisão em blocos, em `fuxico/blocos.lua` (conferida no motor do KOReader; falta medir o tempo no Kindle)
+- [x] Divisão em blocos, em `fuxico/blocos.lua` (0,87 s no Kindle para *Jogos Vorazes*)
 - [x] Gravar, ler e consultar o `memoria.json` na pasta `.sdr`, em `fuxico/memoria.lua`
 - [x] Conferir se a memória é do arquivo aberto, com as `impressoes` (`fuxico/impressao.lua`)
 - [ ] Levar o `memoria.json` junto quando o livro muda de pasta ou de nome no KOReader
@@ -57,7 +57,7 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 
 ## 3. Telas que usam a memória
 
-- [x] "Quem é esse?" com ficha, no computador (falta testar no Kindle): tipo, apelidos, rodapé (atualizada em, primeira vez, aparece mais com) e histórico da ficha
+- [x] "Quem é esse?" com ficha, testado no Kindle: tipo, apelidos, rodapé (atualizada em, primeira vez, aparece mais com) e histórico da ficha
 - [ ] O que rolou? (com e sem memória), na medida do tempo parado, com o aviso ao abrir um livro parado
 - [ ] "Da última vez você leu…" e "Na sua última sessão", a partir das estatísticas do KOReader
 - [ ] Fios soltos no O que rolou?

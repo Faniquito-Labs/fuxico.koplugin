@@ -138,7 +138,7 @@ A regra está em `fuxico/posicao.lua` e em `ferramentas/memoria/posicao.py`. Nos
 
 **Conferido em 02/12/2026** no motor de leitura do KOReader v2026.07.1 para Linux, nos mesmos 28 livros: o número de fragmentos é igual em todos. Nas 13.193 páginas, 2.049 começam antes de qualquer palavra do fragmento; nas outras 11.144, a contagem bate em 11.141. As 3 diferenças (de 1 a 6 palavras) estão em páginas de sumário com listas, de 2 livros, e o Kindle conta para menos, o que não adianta nenhum bloco. A conversão mais lenta levou 0,025 s no computador.
 
-Texto escondido (um sumário com `hidden`, em dois livros) não conta no KOReader, mas conta no PC. Um EPUB de teste com um fragmento só, de 97 mil palavras, bate. Ainda não conferido: o tempo no Kindle.
+Texto escondido (um sumário com `hidden`, em dois livros) não conta no KOReader, mas conta no PC. Um EPUB de teste com um fragmento só, de 97 mil palavras, bate. No Kindle, calcular a posição levou 0,01 s.
 
 ## Chave do livro
 

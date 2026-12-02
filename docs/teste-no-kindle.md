@@ -79,8 +79,8 @@ Anote em cada item: ✅ funcionou, ⚠️ funcionou com ressalva, ❌ não funci
 - [ ] Livro sem sumário: a gaveta mostra "pág. N" no lugar do capítulo, sem erro.
 - [x] Nome que só aparece uma vez (a seleção é a primeira menção): "Esta é a primeira menção.", sem botão de ver todas.
 - [ ] Livro em PDF: o botão não aparece.
-- [ ] "com" depois de "Com" abre na hora, sem buscar de novo.
-- [ ] Palavra comum que só aparece em começo de frase no livro inteiro ("Agradeço"): "Não parece ser um nome".
+- [x] "com" depois de "Com" abre na hora, sem buscar de novo.
+- [x] Palavra comum que só aparece em começo de frase no livro inteiro ("Agradeço"): "Não parece ser um nome".
 - [ ] Girar a tela com a gaveta aberta não trava (ela pode fechar).
 
 ## Depois do teste
@@ -195,7 +195,18 @@ Tradução e casos difíceis:
 - ✅ A miniatura com milhares de menções virou barras de densidade e ficou legível.
 - ✅ Depois de pular para uma menção, o botão "‹ Menções de X" reabre a lista, e o ✕ esconde o botão.
 - ✅ Buscar de novo o mesmo nome abre na hora.
-- ❌ → corrigido: buscar "com" depois de "Com" não aproveitava a busca guardada. A chave agora ignora maiúsculas; falta conferir no aparelho.
-- ⚠️ → corrigido no PR #8, falta conferir no aparelho: "Agradeço" ainda passa como nome. São 2 menções no livro inteiro, as duas em começo de frase, e a regra não tinha com o que comparar. Agora decide a lista de palavras comuns.
+- ❌ → corrigido: buscar "com" depois de "Com" não aproveitava a busca guardada. A chave agora ignora maiúsculas. ✅ Conferido no aparelho.
+- ⚠️ → corrigido no PR #8 e conferido no aparelho: "Agradeço" ainda passa como nome. São 2 menções no livro inteiro, as duas em começo de frase, e a regra não tinha com o que comparar. Agora decide a lista de palavras comuns.
 - ✅ Menu novo, respiro na paginação e troca de página sem fantasma.
 
+### 02/12/2026 · Ficha da memória (PRs #8 a #18) · KOReader v2026.07.2
+
+Com a memória dos 10 primeiros blocos de *Jogos Vorazes*, feita no PC e copiada ao lado do livro:
+
+- ✅ A memória foi para a pasta `.sdr` ao abrir o livro.
+- ✅ A ficha aparece na hora, o cartão preto é legível e não sobra fantasma.
+- ✅ "Como a ficha mudou" e "Procurar as menções no livro".
+- ✅ No começo do capítulo 1, "Prim" abre a versão sem ficha.
+- ✅ "padeiro" com **Só em nomes próprios** ligado: o botão aparece depois do capítulo 4. Antes disso não aparece, de propósito: a memória ainda não o conhece.
+- ✅ "Agradeço" mostra "Não parece ser um nome", e "com" depois de "Com" abre na hora.
+- Tempos, medidos por SSH com o motor de leitura: ler a memória 0,09 s, conferir o livro 0,13 s, posição 0,01 s, dividir o livro em 54 blocos 0,87 s.
