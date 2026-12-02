@@ -130,7 +130,10 @@ function GavetaQuemE:_montarNaoPareceNome(conteudo, interno)
         width = interno,
     })
     table.insert(conteudo, espaco(Estilo.espaco_pequeno))
-    table.insert(conteudo, linhaPequena(_("In the middle of sentences, this word usually appears in lowercase, so it's probably not a name."), interno))
+    local motivo = self.resultado.pela_lista
+        and _("This word only appears at the start of sentences in this book, and it's a common word, so it's probably not a name.")
+        or _("In the middle of sentences, this word usually appears in lowercase, so it's probably not a name.")
+    table.insert(conteudo, linhaPequena(motivo, interno))
     table.insert(conteudo, espaco())
     table.insert(conteudo, ButtonTable:new{
         width = interno,

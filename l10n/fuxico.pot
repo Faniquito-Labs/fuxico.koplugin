@@ -62,7 +62,7 @@ msgstr[1] ""
 msgid "on this page"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:72 fuxico/telas/gaveta_quem_e.lua:207
+#: fuxico/telas/gaveta_quem_e.lua:72 fuxico/telas/gaveta_quem_e.lua:210
 msgid "page %1"
 msgstr ""
 
@@ -70,43 +70,47 @@ msgstr ""
 msgid "Doesn't look like a name"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:133
+#: fuxico/telas/gaveta_quem_e.lua:134
+msgid "This word only appears at the start of sentences in this book, and it's a common word, so it's probably not a name."
+msgstr ""
+
+#: fuxico/telas/gaveta_quem_e.lua:135
 msgid "In the middle of sentences, this word usually appears in lowercase, so it's probably not a name."
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:140
+#: fuxico/telas/gaveta_quem_e.lua:143
 msgid "Dictionary"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:141
+#: fuxico/telas/gaveta_quem_e.lua:144
 msgid "Search"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:144
+#: fuxico/telas/gaveta_quem_e.lua:147
 msgid "Show anyway"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:154
+#: fuxico/telas/gaveta_quem_e.lua:157
 msgid "since %1"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:157 fuxico/telas/tela_mencoes.lua:83
+#: fuxico/telas/gaveta_quem_e.lua:160 fuxico/telas/tela_mencoes.lua:83
 msgid "up to page %1"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:171
+#: fuxico/telas/gaveta_quem_e.lua:174
 msgid "Missing for %1 pages. Last time: %2."
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:195
+#: fuxico/telas/gaveta_quem_e.lua:198
 msgid "Before this one, the last time"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:200 fuxico/telas/tela_mencoes.lua:200
+#: fuxico/telas/gaveta_quem_e.lua:203 fuxico/telas/tela_mencoes.lua:200
 msgid "This is the first mention."
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:205
+#: fuxico/telas/gaveta_quem_e.lua:208
 msgid "First appearance"
 msgstr ""
 
@@ -116,13 +120,13 @@ msgid_plural "%1 pages ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/gaveta_quem_e.lua:152 fuxico/telas/tela_mencoes.lua:81
+#: fuxico/telas/gaveta_quem_e.lua:155 fuxico/telas/tela_mencoes.lua:81
 msgid "1 mention"
 msgid_plural "%1 mentions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/telas/gaveta_quem_e.lua:213
+#: fuxico/telas/gaveta_quem_e.lua:216
 msgid "See the mention"
 msgid_plural "See all %1 mentions"
 msgstr[0] ""
