@@ -122,6 +122,38 @@ confere("parada: quase longa", Parada.oQueFazer(19, 3), "avisar")
 confere("parada: longa", Parada.oQueFazer(20, 3), "abrir")
 confere("parada: desligada", Parada.oQueFazer(90, 0), nil)
 
+local gente = Memoria.nova()
+local function pessoa(id, nome, desde, apelidos, tipo)
+    local lista_apelidos = {}
+    for _, a in ipairs(apelidos or {}) do
+        table.insert(lista_apelidos, { apelido = a, desde_bloco = desde })
+    end
+    table.insert(gente.personagens, { id = id, nome = nome, tipo = tipo or "pessoa", desde_bloco = desde,
+        apelidos = lista_apelidos, fichas = {} })
+end
+pessoa("peeta", "Peeta Mellark", 2)
+pessoa("katniss", "Katniss", 1, { "Katniss Everdeen" })
+pessoa("prim", "Prim", 1, { "Primrose Everdeen" })
+pessoa("mae", "mãe de Katniss", 1)
+pessoa("d12", "Distrito 12", 1, {}, "lugar")
+pessoa("grupo", "Tributos Carreiristas", 1)
+local function achados(nome, n)
+    local ids = {}
+    for _, v in ipairs(Memoria.procurar(gente, nome, n)) do
+        table.insert(ids, v.id)
+    end
+    return table.concat(ids, " ")
+end
+confere("parte do nome", achados("Peeta", 2), "peeta")
+confere("parte do nome, sem spoiler", achados("Peeta", 1), "")
+confere("sobrenome de dois", achados("Everdeen", 2), "katniss prim")
+confere("parte de apelido", achados("Primrose", 2), "prim")
+confere("exato ganha da parte", achados("Katniss", 2), "katniss")
+confere("pedaço de palavra não é parte", achados("Peet", 2), "")
+confere("lugar não por parte", achados("Distrito", 2), "")
+confere("minúscula não acha parte", achados("peeta", 2), "")
+confere("grupo pela parte", achados("Carreiristas", 2), "grupo")
+
 -- Até onde leu.
 local meio = { fragmento = 2, palavra = 50 }
 confere("no meio do último bloco", Memoria.blocoLido(m, meio, false), 1)

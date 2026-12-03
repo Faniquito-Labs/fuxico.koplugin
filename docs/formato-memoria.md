@@ -90,7 +90,8 @@ Uma lista única e cumulativa para o livro todo, com **pessoas, animais e lugare
 **Como "Quem é esse?" consulta, estando no bloco N:**
 1. Procura o nome tocado entre os `nome` e `apelidos` com `desde_bloco` ≤ N.
 2. Mostra a última ficha com `bloco` ≤ N e só os apelidos já conhecidos.
-3. Se não achar, cai no modo sem IA.
+3. Se ninguém tiver o nome inteiro, procura quem o tem como parte ("Peeta" em "Peeta Mellark"), só entre pessoas e animais com nome próprio.
+4. Se não achar, cai no modo sem IA.
 
 **Por que mudou:** no teste com *Dom Casmurro*, as fichas eram 10 por bloco. Quando um personagem saía da lista, os apelidos sumiam junto ("Tartaruga" e "Joãosinho" de Padua, "Nanata" de D. Fortunata). Ver [teste-dom-casmurro.md](teste-dom-casmurro.md).
 
