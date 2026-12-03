@@ -39,7 +39,7 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [ ] Levar o `memoria.json` junto quando o livro muda de pasta ou de nome no KOReader
 - [x] Serviço de IA: Claude primeiro, com interface comum para os outros (`fuxico/servicos/claude.lua`)
 - [x] Pedido, checagem e geração de um bloco (`fuxico/pedido.lua`, `checagem.lua` e `gerador.lua`), com respostas simuladas
-- [x] Gerar a memória no PC, sem chave de API, com `ferramentas/memoria/gerar.lua` (primeiro teste: 10 blocos de *Jogos Vorazes*)
+- [x] Gerar a memória no PC, sem chave de API, com `ferramentas/memoria/gerar.lua` (primeiro teste: 30 blocos de *Jogos Vorazes*, escritos numa conversa só; não vale como teste do prompt)
 - [ ] Gerar um livro com a API do Claude, com uma chave (adiado)
 - [ ] Geração aos poucos, à frente da leitura, só com Wi-Fi e bateria suficiente
 - [x] Prompt v3 para o modo aos poucos, já no formato da lista única de personagens ([prompt](../prompts/memoria-aos-poucos.md))
@@ -53,7 +53,8 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [x] Prompt v3.3: lugares na lista, com `tipo` pessoa ou lugar, e o gerador do teste preparado para isso
 - [x] Prompt v3.4: `tipo` animal
 - [x] Prompt v3.5: descrição no lugar do nome ("mãe de Katniss")
-- [ ] Testar o prompt v3.4 (o v3.1 com fichas condensadas, quem entra na lista e personagens antigos sem ficha, mais os fios soltos do v3.2 e os lugares do v3.3) e a Gemini no modo aos poucos
+- [x] Prompt v3.6: frases curtas, que viram tópicos, e regra de grupos
+- [ ] Testar o prompt v3.6 (o v3.1 com fichas condensadas, quem entra na lista e personagens antigos sem ficha, mais os fios soltos do v3.2 e os lugares do v3.3) e a Gemini no modo aos poucos
 
 ## 3. Telas que usam a memória
 
