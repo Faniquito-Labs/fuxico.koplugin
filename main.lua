@@ -13,6 +13,7 @@ local _ = require("fuxico/traducao")
 
 local AvisoTopo = require("fuxico/componentes/aviso_topo")
 local BotaoVoltar = require("fuxico/componentes/botao_voltar")
+local Citados = require("fuxico/citados")
 local Configuracoes = require("fuxico/configuracoes")
 local Impressao = require("fuxico/impressao")
 local GavetaQuemE = require("fuxico/telas/gaveta_quem_e")
@@ -27,6 +28,8 @@ local TelaOQueRolou = require("fuxico/telas/tela_o_que_rolou")
 
 -- Quantos nomes guardar já buscados neste livro. Buscar de novo o mesmo nome é na hora.
 local NOMES_GUARDADOS = 5
+-- Sem memória, só avisa de livro parado a partir desta página.
+local PAGINAS_PARA_AVISAR = 15
 
 local Fuxico = WidgetContainer:extend{
     name = "fuxico",
@@ -118,7 +121,12 @@ end
 
 -- Livro parado há dias: avisa ou, se faz muito tempo, abre o "O que rolou?". Uma vez por parada.
 function Fuxico:_avisarParada()
-    if not self.aviso_topo or self:_blocoLido() == 0 or self.parada_avisada == self.ultima_leitura then
+    if not self.aviso_topo or self.parada_avisada == self.ultima_leitura then
+        return
+    end
+    local com_memoria = self:_blocoLido() > 0
+    -- Sem memória, nas primeiras páginas não há o que lembrar.
+    if not com_memoria and self.ui:getCurrentPage() < PAGINAS_PARA_AVISAR then
         return
     end
     local dias = Parada.dias(self.ultima_leitura, os.time())
@@ -127,7 +135,8 @@ function Fuxico:_avisarParada()
         return
     end
     self.parada_avisada = self.ultima_leitura
-    if fazer == "abrir" then
+    -- Sem memória a tela é simples demais para abrir sozinha.
+    if fazer == "abrir" and com_memoria then
         self:oQueRolou()
         return
     end
@@ -352,6 +361,34 @@ function Fuxico:_irPara(mencao, resultado, reabrir)
     end
 end
 
+-- Sem memória (ou antes do primeiro bloco): o trecho logo antes da página e os nomes mais citados
+-- do capítulo anterior até aqui. Tudo sai do próprio livro.
+function Fuxico:_rolouSemMemoria()
+    local documento = self.ui.document
+    local pagina = self.ui:getCurrentPage()
+    if pagina <= 1 then
+        return nil
+    end
+    local aqui = documento:getXPointer()
+    local function textoDesde(p)
+        local inicio = documento:getPageXPointer(math.max(1, p))
+        local ordem = inicio and documento:compareXPointers(inicio, aqui)
+        return ordem == 1 and documento:getTextFromXPointers(inicio, aqui) or ""
+    end
+    local trecho = Citados.trecho(textoDesde(pagina - 2))
+    if trecho == "" then
+        return nil
+    end
+    local toc = self.ui.toc
+    local capitulo = toc and (toc:isChapterStart(pagina) and pagina or toc:getPreviousChapter(pagina))
+    local anterior = capitulo and toc:getPreviousChapter(capitulo) or capitulo
+    return {
+        sem_memoria = true,
+        trecho = trecho,
+        citados = Citados.nomes(textoDesde(anterior or pagina - 30)),
+    }
+end
+
 function Fuxico:_fecharRolou()
     if self.tela_rolou then
         UIManager:close(self.tela_rolou)
@@ -371,20 +408,22 @@ function Fuxico:oQueRolou()
     end
     local n = self:_blocoLido()
     local rolou = self.memoria and Memoria.oQueRolou(self.memoria, n)
+    if not rolou and self:_disponivel() then
+        rolou = self:_rolouSemMemoria()
+    end
     if not rolou then
         UIManager:show(InfoMessage:new{
-            text = self.memoria and _("You're still in the first pages. Come back after reading a bit more.")
-                or _("There's no memory for this book yet, so Fuxico has nothing to tell."),
+            text = _("You're still in the first pages. Come back after reading a bit more."),
         })
         return
     end
     local toc = self.ui.toc
     local pagina = self.ui:getCurrentPage()
-    rolou.titulo_livro = self.ui.doc_props and self.ui.doc_props.display_title or self.memoria.livro.titulo
+    rolou.titulo_livro = self.ui.doc_props and self.ui.doc_props.display_title or (self.memoria and self.memoria.livro.titulo)
     rolou.capitulo = toc and toc:getTocTitleByPage(pagina) or ""
     rolou.percentual = math.floor(pagina * 100 / math.max(1, self.ui.document:getPageCount()))
     -- Memória feita pela metade: avisa que a história contada para antes de onde a pessoa está.
-    if n == #self.memoria.blocos and pagina < self.ui.document:getPageCount() then
+    if not rolou.sem_memoria and n == #self.memoria.blocos and pagina < self.ui.document:getPageCount() then
         rolou.memoria_ate = self.memoria.blocos[n].capitulos[2]
     end
     local comeco = toc and not toc:isChapterStart(pagina) and toc:getPreviousChapter(pagina)

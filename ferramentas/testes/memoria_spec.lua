@@ -154,6 +154,31 @@ confere("lugar não por parte", achados("Distrito", 2), "")
 confere("minúscula não acha parte", achados("peeta", 2), "")
 confere("grupo pela parte", achados("Carreiristas", 2), "grupo")
 
+local Citados = require("fuxico/citados")
+local function citados(t)
+    local partes = {}
+    for _, c in ipairs(Citados.nomes(t)) do
+        table.insert(partes, c.nome .. " " .. c.vezes)
+    end
+    return table.concat(partes, ", ")
+end
+confere("citados: conta e junta o nome completo",
+    citados("Então Peeta riu. Vi Peeta de novo.\nEra Peeta Mellark, o Peeta da padaria."), "Peeta 4")
+confere("citados: começo de frase não prova", citados("Agradeço muito. Agradeço a todos.\n– Obrigada – disse. – Obrigada!"), "")
+confere("citados: depois de travessão não prova", citados("– Claro que sim.\n– Claro!"), "")
+confere("citados: número faz parte", citados("ela veio do Distrito 12 e voltou ao Distrito 12."), "Distrito 12 2")
+confere("citados: uma vez só não entra", citados("viu Rue e foi embora."), "")
+confere("citados: título em maiúsculas não conta", citados("o CAPÍTULO e o CAPÍTULO"), "")
+confere("citados: nome com ligação", citados("no Rio de Janeiro, e o Rio de Janeiro."), "Rio de Janeiro 2")
+confere("citados: vazio", citados(""), "")
+confere("trecho curto fica inteiro", Citados.trecho("Um dia.\n\nOutro dia. "), "Um dia.\nOutro dia.")
+local longo = string.rep("palavra ", 100) .. "fim. Começa aqui " .. string.rep("palavra ", 60) .. "fim."
+confere("trecho longo começa na frase", Citados.trecho(longo):sub(1, 12), "Começa aqui")
+confere("trecho cortado ganha reticências", Citados.trecho("Ele foi até a"), "Ele foi até a…")
+confere("trecho cortado em letra com acento", Citados.trecho("Ele foi até"), "Ele foi até…")
+confere("trecho inteiro não ganha", Citados.trecho("Ele foi.”"), "Ele foi.”")
+confere("trecho sem frase não some", #Citados.trecho(string.rep("palavra ", 500)) > 100, true)
+
 -- Até onde leu.
 local meio = { fragmento = 2, palavra = 50 }
 confere("no meio do último bloco", Memoria.blocoLido(m, meio, false), 1)

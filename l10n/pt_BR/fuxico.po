@@ -273,10 +273,6 @@ msgstr "Fuxico: o que rolou?"
 msgid "You're still in the first pages. Come back after reading a bit more."
 msgstr "Você ainda está nas primeiras páginas. Volte depois de ler mais um pouco."
 
-#: main.lua fuxico/telas/tela_o_que_rolou.lua
-msgid "There's no memory for this book yet, so Fuxico has nothing to tell."
-msgstr "Este livro ainda não tem memória, então o Fuxico não tem o que contar."
-
 #: fuxico/telas/tela_o_que_rolou.lua
 msgid "The memory goes up to: %1"
 msgstr "A memória vai até: %1"
@@ -312,3 +308,11 @@ msgstr[1] "Faz %1 dias. Quer ver o que rolou?"
 #: main.lua
 msgid "See"
 msgstr "Ver"
+
+#: fuxico/telas/tela_o_que_rolou.lua
+msgid "Right before this page"
+msgstr "Logo antes desta página"
+
+#: fuxico/telas/tela_o_que_rolou.lua
+msgid "Most mentioned recently"
+msgstr "Mais citados há pouco"
