@@ -133,6 +133,16 @@ confere("descrição com nome do futuro", tipos(comNome("mãe de Escobar")), "sp
 confere("nome inventado continua barrado", tipos(comNome("Fulana")), "spoiler_nome")
 confere("limpar mantém a descrição", #ck:limpar(1, comNome("mãe de Bentinho"), vazia).personagens_novos_ou_atualizados, 1)
 confere("limpar tira a descrição com spoiler", #ck:limpar(1, comNome("mãe de Escobar"), vazia).personagens_novos_ou_atualizados, 0)
+local distritos = Checagem.nova{ "Ela veio do Distrito 12 e viu o Distrito 11." }
+local function duplicatas(nome)
+    local m = Memoria.nova()
+    m.personagens[1] = { id = "d12", nome = "Distrito 12", tipo = "lugar", desde_bloco = 1, apelidos = {}, fichas = {} }
+    local r = boa(1, { presentes = {}, resumo_ate_aqui = "x", resumo_do_bloco = "x", personagens_novos_ou_atualizados = {
+        { id = "novo", nome = nome, tipo = "lugar", apelidos_novos = {}, quem_e_ate_aqui = "x" } } })
+    return #distritos:problemas(1, r, m)
+end
+confere("números diferentes não são duplicata", duplicatas("Distrito 11"), 0)
+confere("mesmo número é duplicata", duplicatas("Distrito 12"), 1)
 confere("novo sem tipo", tipos(boa(1, { personagens_novos_ou_atualizados = {
     { id = "bentinho", nome = "Bentinho", apelidos_novos = {}, quem_e_ate_aqui = "x" },
 } })), "estrutura")
