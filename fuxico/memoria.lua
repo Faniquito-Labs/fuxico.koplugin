@@ -297,11 +297,25 @@ function Memoria.personagemAte(p, n)
     return visto
 end
 
+local function comMaiuscula(nome)
+    return Semia.ehMaiuscula(Semia.primeiroCaractere(nome))
+end
+
+-- O nome procurado é uma parte de `nome`? ("Peeta" em "Peeta Mellark".) Só para nomes próprios:
+-- "Katniss" não acha "mãe de Katniss".
+local function ehParte(chave, nome)
+    return comMaiuscula(nome) and (" " .. Semia.chave(nome) .. " "):find(" " .. chave .. " ", 1, true) ~= nil
+end
+
 -- Quem tem esse nome ou apelido até o bloco n. Pode ser mais de um; quem tem o nome vem antes de
--- quem só tem o apelido.
+-- quem só tem o apelido. Se ninguém tem, vale uma parte do nome de uma pessoa ou animal, porque a
+-- IA nem sempre lista o primeiro nome como apelido.
 function Memoria.procurar(m, nome, n)
     local chave = Semia.chave(nome)
-    local pelo_nome, pelo_apelido = {}, {}
+    local pelo_nome, pelo_apelido, pela_parte = {}, {}, {}
+    -- Palavra comum ou de ligação não serve de parte ("Tributos", "de").
+    local aceita_parte = comMaiuscula(Semia.limpar(nome)) and Semia.contarCaracteres(chave) > 2
+        and not Semia.ehComum(nome)
     if chave == "" then
         return pelo_nome
     end
@@ -311,11 +325,15 @@ function Memoria.procurar(m, nome, n)
             if Semia.chave(visto.nome) == chave then
                 table.insert(pelo_nome, visto)
             else
+                local exato, parte = false, ehParte(chave, visto.nome)
                 for _, apelido in ipairs(visto.apelidos) do
-                    if Semia.chave(apelido) == chave then
-                        table.insert(pelo_apelido, visto)
-                        break
-                    end
+                    exato = exato or Semia.chave(apelido) == chave
+                    parte = parte or ehParte(chave, apelido)
+                end
+                if exato then
+                    table.insert(pelo_apelido, visto)
+                elseif parte and aceita_parte and visto.tipo ~= "lugar" then
+                    table.insert(pela_parte, visto)
                 end
             end
         end
@@ -323,7 +341,7 @@ function Memoria.procurar(m, nome, n)
     for _, visto in ipairs(pelo_apelido) do
         table.insert(pelo_nome, visto)
     end
-    return pelo_nome
+    return #pelo_nome > 0 and pelo_nome or pela_parte
 end
 
 local function feitoDe(apelido, nome)
@@ -337,10 +355,6 @@ local function feitoDe(apelido, nome)
         end
     end
     return apelido ~= ""
-end
-
-local function comMaiuscula(nome)
-    return Semia.ehMaiuscula(Semia.primeiroCaractere(nome))
 end
 
 -- Nome para mostrar até o bloco n. Quem entrou na história sem nome ("garota de doze anos") passa
