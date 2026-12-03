@@ -156,6 +156,10 @@ Depois, já lendo o volume novo, o "Quem é esse?" pode procurar também na mem�
 
 Quem e o que aparece no trecho em que você está, o antigo "X-Ray do capítulo". A ideia central é separar **quem está na página que você está vendo** de **quem está no trecho**.
 
+### O que já existe
+
+Feita em 03/12/2026, pelo menu e como ação para gestos (os cantos da tela se configuram no gerenciador de gestos do KOReader). Diferenças do desenho: cada pessoa da página mostra só a **primeira frase** da ficha, e "Também neste trecho" são pílulas, para ter pouco texto. Os lugares da página entram em "Onde". Nomes da página que a memória ainda não conhece aparecem em **"Ainda sem ficha"**. Quem aparece na página é achado pelo nome, pelos apelidos e pelo primeiro nome; quem narra em primeira pessoa quase nunca é achado.
+
 ### Como abre
 
 Por um gesto, por um toque no canto da tela (configurável) ou pelo menu. Abre na gaveta.

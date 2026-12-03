@@ -16,6 +16,7 @@ local BotaoVoltar = require("fuxico/componentes/botao_voltar")
 local Citados = require("fuxico/citados")
 local Configuracoes = require("fuxico/configuracoes")
 local Impressao = require("fuxico/impressao")
+local GavetaCena = require("fuxico/telas/gaveta_cena")
 local GavetaQuemE = require("fuxico/telas/gaveta_quem_e")
 local IntegracaoZen = require("fuxico/integracao_zen")
 local Memoria = require("fuxico/memoria")
@@ -23,6 +24,7 @@ local Menu = require("fuxico/menu")
 local Parada = require("fuxico/parada")
 local Posicao = require("fuxico/posicao")
 local Semia = require("fuxico/semia")
+local Textos = require("fuxico/componentes/textos")
 local TelaMencoes = require("fuxico/telas/tela_mencoes")
 local TelaOQueRolou = require("fuxico/telas/tela_o_que_rolou")
 
@@ -59,6 +61,8 @@ end
 function Fuxico:onDispatcherRegisterActions()
     Dispatcher:registerAction("fuxico_o_que_rolou",
         { category = "none", event = "FuxicoOQueRolou", title = _("Fuxico: what happened?"), reader = true })
+    Dispatcher:registerAction("fuxico_quem_ta_na_cena",
+        { category = "none", event = "FuxicoQuemTaNaCena", title = _("Fuxico: who's in the scene?"), reader = true })
 end
 
 function Fuxico:onReaderReady()
@@ -361,6 +365,68 @@ function Fuxico:_irPara(mencao, resultado, reabrir)
     end
 end
 
+-- Texto do começo de uma página até uma posição, ou "" se não houver.
+function Fuxico:_textoEntre(pagina, ate)
+    local documento = self.ui.document
+    local inicio = documento:getPageXPointer(math.max(1, pagina))
+    local ordem = inicio and ate and documento:compareXPointers(inicio, ate)
+    return ordem == 1 and documento:getTextFromXPointers(inicio, ate) or ""
+end
+
+-- Páginas em que começam o capítulo atual e o anterior. Sem sumário, 15 e 30 páginas atrás.
+function Fuxico:_paginasDeCapitulo(pagina)
+    local toc = self.ui.toc
+    local capitulo = toc and (toc:isChapterStart(pagina) and pagina or toc:getPreviousChapter(pagina))
+    if not capitulo then
+        return math.max(1, pagina - 15), math.max(1, pagina - 30)
+    end
+    return capitulo, toc:getPreviousChapter(capitulo) or capitulo
+end
+
+function Fuxico:onFuxicoQuemTaNaCena()
+    self:quemTaNaCena()
+    return true
+end
+
+-- Abre o "Quem tá na cena?" da página aberta.
+function Fuxico:quemTaNaCena()
+    if not self:_disponivel() then
+        return
+    end
+    local documento = self.ui.document
+    local pagina = self.ui:getCurrentPage()
+    -- Vai até o fim da página aberta, que já está à vista. Na última página, até o topo dela.
+    local fim = pagina < documento:getPageCount() and documento:getPageXPointer(pagina + 1) or documento:getXPointer()
+    local texto = documento:compareXPointers(documento:getXPointer(), fim) == 1
+        and documento:getTextFromXPointers(documento:getXPointer(), fim) or ""
+    local capitulo, anterior = self:_paginasDeCapitulo(pagina)
+    local nomes = Citados.presentes(texto, Citados.nomes(self:_textoEntre(anterior, fim), 60))
+    local n = self:_blocoLido()
+    local cena
+    if n > 0 then
+        cena = Memoria.cena(self.memoria, n, texto, nomes)
+    else
+        cena = { sem_memoria = true, nomes = nomes, citados = Citados.nomes(self:_textoEntre(capitulo, fim), 6) }
+    end
+    local toc = self.ui.toc
+    local partes = { T(_("up to page %1"), pagina) }
+    local titulo = Textos.capituloCurto(toc and toc:getTocTitleByPage(pagina) or "")
+    if titulo ~= "" then
+        table.insert(partes, 1, titulo)
+    end
+    cena.subtitulo = table.concat(partes, " · ")
+    if #nomes == 0 and n == 0 and #cena.citados == 0 then
+        UIManager:show(InfoMessage:new{ text = _("No names found on this page or in this chapter so far.") })
+        return
+    end
+    UIManager:show(GavetaCena:new{
+        cena = cena,
+        ao_personagem = function(nome)
+            self:quemE(nome, fim, true)
+        end,
+    })
+end
+
 -- Sem memória (ou antes do primeiro bloco): o trecho logo antes da página e os nomes mais citados
 -- do capítulo anterior até aqui. Tudo sai do próprio livro.
 function Fuxico:_rolouSemMemoria()
@@ -370,22 +436,15 @@ function Fuxico:_rolouSemMemoria()
         return nil
     end
     local aqui = documento:getXPointer()
-    local function textoDesde(p)
-        local inicio = documento:getPageXPointer(math.max(1, p))
-        local ordem = inicio and documento:compareXPointers(inicio, aqui)
-        return ordem == 1 and documento:getTextFromXPointers(inicio, aqui) or ""
-    end
-    local trecho = Citados.trecho(textoDesde(pagina - 2))
+    local trecho = Citados.trecho(self:_textoEntre(pagina - 2, aqui))
     if trecho == "" then
         return nil
     end
-    local toc = self.ui.toc
-    local capitulo = toc and (toc:isChapterStart(pagina) and pagina or toc:getPreviousChapter(pagina))
-    local anterior = capitulo and toc:getPreviousChapter(capitulo) or capitulo
+    local _capitulo, anterior = self:_paginasDeCapitulo(pagina)
     return {
         sem_memoria = true,
         trecho = trecho,
-        citados = Citados.nomes(textoDesde(anterior or pagina - 30)),
+        citados = Citados.nomes(self:_textoEntre(anterior, aqui)),
     }
 end
 

@@ -122,7 +122,7 @@ fuxico.koplugin/
     configuracoes.lua       configurações gerais, em fuxico.lua na pasta do KOReader (etapa 1)
     integracao_zen.lua      faz o Zen OS mostrar o botão embaixo dos ícones          (etapa 1)
     menu.lua                o menu em Ferramentas › Fuxico                           (etapa 1)
-    telas/                  gaveta_quem_e, tela_mencoes (etapa 1) e tela_o_que_rolou (etapa 3)
+    telas/                  gaveta_quem_e, tela_mencoes (etapa 1) , tela_o_que_rolou e gaveta_cena (etapa 3)
     componentes/            estilo, textos, cartão, cartão da IA, linha do tempo e botão de voltar         (etapa 1)
     memoria.lua             lê, grava e consulta o memoria.json                      (etapa 2)
     posicao.lua             converte a posição do KOReader para (fragmento, palavra) (etapa 2)

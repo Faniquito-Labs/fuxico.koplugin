@@ -179,6 +179,26 @@ confere("trecho cortado em letra com acento", Citados.trecho("Ele foi até"), "E
 confere("trecho inteiro não ganha", Citados.trecho("Ele foi.”"), "Ele foi.”")
 confere("trecho sem frase não some", #Citados.trecho(string.rep("palavra ", 500)) > 100, true)
 
+local function cena(texto_da_pagina, n, nomes)
+    local c = Memoria.cena(gente, n, texto_da_pagina, nomes)
+    local partes = {}
+    for _, visto in ipairs(c.na_pagina) do
+        table.insert(partes, visto.id)
+    end
+    return table.concat(partes, " "), c
+end
+confere("cena: na ordem da página", (cena("Prim riu. — Peeta! — disse Katniss.", 2)), "prim peeta katniss")
+confere("cena: sem spoiler", (cena("Peeta entrou.", 1)), "")
+confere("cena: descrição em começo de frase", (cena("Mãe de Katniss? Não.", 1)), "mae katniss")
+confere("cena: pedaço de palavra não conta", (cena("Primavera e primos.", 1)), "")
+confere("cena: minúscula não é nome próprio", (cena("a prim do verbo", 1)), "")
+local _, c_lugar = cena("Voltou ao Distrito 12.", 1)
+confere("cena: lugar vai para onde", c_lugar.onde[1].id, "d12")
+local _, c_novo = cena("Cinna e Prim.", 1, { { nome = "Cinna" }, { nome = "Prim" } })
+confere("cena: nome sem ficha", #c_novo.sem_ficha == 1 and c_novo.sem_ficha[1].nome, "Cinna")
+confere("presentes na ordem", Citados.presentes("Vi Ana, e João.", { { nome = "João" }, { nome = "Ana" }, { nome = "Rui" } })[1].nome, "Ana")
+confere("em palavras", Citados.emPalavras("“Olá”, disse D. Ana…"), " Olá disse D Ana ")
+
 -- Até onde leu.
 local meio = { fragmento = 2, palavra = 50 }
 confere("no meio do último bloco", Memoria.blocoLido(m, meio, false), 1)

@@ -46,6 +46,10 @@ function Menu.itens(plugin)
                 callback = function() plugin:oQueRolou() end,
             },
             {
+                text = _("Who's in the scene?"),
+                callback = function() plugin:quemTaNaCena() end,
+            },
+            {
                 text_func = function()
                     return T(_("Remind me after a break: %1"), dias(Configuracoes:ler("aviso_parada_dias")))
                 end,

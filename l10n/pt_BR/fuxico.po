@@ -316,3 +316,27 @@ msgstr "Logo antes desta página"
 #: fuxico/telas/tela_o_que_rolou.lua
 msgid "Most mentioned recently"
 msgstr "Mais citados há pouco"
+
+#: fuxico/telas/gaveta_cena.lua main.lua
+msgid "On this page"
+msgstr "Nesta página"
+
+#: fuxico/telas/gaveta_cena.lua main.lua
+msgid "Also around here"
+msgstr "Também neste trecho"
+
+#: fuxico/telas/gaveta_cena.lua main.lua
+msgid "Not known yet"
+msgstr "Ainda sem ficha"
+
+#: fuxico/telas/gaveta_cena.lua main.lua
+msgid "Most mentioned in this chapter"
+msgstr "Mais citados neste capítulo"
+
+#: fuxico/telas/gaveta_cena.lua main.lua
+msgid "Fuxico: who's in the scene?"
+msgstr "Fuxico: quem tá na cena?"
+
+#: fuxico/telas/gaveta_cena.lua main.lua
+msgid "No names found on this page or in this chapter so far."
+msgstr "Nenhum nome nesta página nem no capítulo até aqui."

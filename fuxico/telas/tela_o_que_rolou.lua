@@ -20,6 +20,7 @@ local _ = require("fuxico/traducao")
 
 local Estilo = require("fuxico/componentes/estilo")
 local Fio = require("fuxico/componentes/fio")
+local Pilulas = require("fuxico/componentes/pilulas")
 local Secao = require("fuxico/componentes/secao")
 local Textos = require("fuxico/componentes/textos")
 
@@ -107,43 +108,12 @@ function TelaOQueRolou:_cabecalho()
     }
 end
 
-function TelaOQueRolou:_pilula(pessoa)
-    return Button:new{
-        text = pessoa.curto,
-        radius = Estilo.raio_pilula,
-        bordersize = Estilo.borda_fina,
-        text_font_face = Estilo.fonteDeBotao(),
-        text_font_bold = false,
-        text_font_size = 20,
-        padding_h = Estilo.espaco * 2,
-        padding_v = Estilo.espaco_pequeno,
-        max_width = self.interno,
-        show_parent = self,
-        callback = function() self.ao_personagem(pessoa.nome) end,
-    }
-end
-
--- Pílulas em linhas, quebrando quando não cabem na largura.
 function TelaOQueRolou:_pilulas(pessoas)
-    local linhas = VerticalGroup:new{ align = "left" }
-    local linha, ocupado = HorizontalGroup:new{}, 0
+    local itens = {}
     for _i, pessoa in ipairs(pessoas) do
-        local pilula = self:_pilula(pessoa)
-        local largura = pilula:getSize().w
-        if ocupado > 0 and ocupado + Estilo.espaco + largura > self.interno then
-            table.insert(linhas, linha)
-            table.insert(linhas, VerticalSpan:new{ width = Estilo.espaco })
-            linha, ocupado = HorizontalGroup:new{}, 0
-        end
-        if ocupado > 0 then
-            table.insert(linha, HorizontalSpan:new{ width = Estilo.espaco })
-            ocupado = ocupado + Estilo.espaco
-        end
-        table.insert(linha, pilula)
-        ocupado = ocupado + largura
+        table.insert(itens, { texto = pessoa.curto, ao_tocar = function() self.ao_personagem(pessoa.nome) end })
     end
-    table.insert(linhas, linha)
-    return linhas
+    return Pilulas(itens, self.interno, self)
 end
 
 -- Uma seção: título com filete, conteúdo e um respiro.
