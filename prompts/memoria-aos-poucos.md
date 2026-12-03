@@ -1,4 +1,4 @@
-# Prompt v3.5: memória aos poucos
+# Prompt v3.6: memória aos poucos
 
 Usado pelo gerador do Fuxico no modo padrão: **um pedido por bloco**, em ordem. Cada pedido recebe a memória até o bloco anterior e o texto do bloco novo, e devolve só a memória deste bloco, no formato de [formato-memoria.md](../docs/formato-memoria.md#o-que-a-ia-devolve-por-bloco).
 
@@ -28,6 +28,10 @@ Mudança do v3.4:
 Mudança do v3.5:
 - **Nomes por descrição:** quem o narrador só chama de "minha mãe" ganha um nome que faz sentido fora da fala dele ("mãe de Katniss"), e a forma do texto vira apelido. A checagem aceita nome que começa com minúscula e não está no texto, desde que não cite nomes do futuro.
 
+Mudança do v3.6:
+- **Frases curtas:** os resumos viram tópicos na tela, uma frase por tópico. Cada frase traz uma ideia, em cerca de 12 palavras, e se entende sozinha.
+- **Grupos:** entra o grupo que tem nome próprio no texto e age junto ("os Carreiristas"). Vale também para animais que só aparecem em bando. Os demais continuam de fora.
+
 O gerador troca os campos `{{...}}` antes de enviar. A parte de instruções é igual em todos os pedidos e pode ir como *system prompt* (e ser cacheada, onde o serviço permitir).
 
 ---
@@ -55,6 +59,7 @@ REGRA 2: FIDELIDADE AO TEXTO
 - Lugar e causa só se o texto disser. Onde alguém foi enterrado não diz onde morreu: se o texto só fala do enterro, escreva "enterrado em", não "morreu em".
 
 REGRA 3: OS CAMPOS
+- Nos resumos, cada frase vira um tópico na tela. Escreva frases curtas, de cerca de 12 palavras, com uma ideia cada. Cada frase deve ser entendida sozinha: diga o nome em vez de começar com "ele" ou "ela" quando puder confundir.
 - "resumo_ate_aqui": a história TODA, do começo do livro até o fim deste bloco, em cerca de 130 palavras e nunca mais de 150. Parta do resumo anterior: mantenha o essencial, condense o começo e acrescente o que é novo. Não é o resumo do bloco.
 - "resumo_do_bloco": só o que acontece neste bloco, em cerca de 40 palavras e nunca mais de 50. O acontecimento principal do bloco tem de estar aqui.
 - "fios_soltos": o que está em aberto na história até o fim deste bloco, em no máximo 3 itens de até 15 palavras cada. Parta dos fios anteriores: tire o que o texto já resolveu, mantenha o que segue em aberto e acrescente o que surgiu neste bloco, ficando com os mais importantes.
@@ -63,8 +68,8 @@ REGRA 3: OS CAMPOS
   - Se não houver nada em aberto, devolva uma lista vazia.
 - "presentes": os "id" de quem e do que importa neste bloco, em ordem de importância: no máximo 10 pessoas e animais e 3 lugares.
 - "personagens_novos_ou_atualizados": pessoas, animais e lugares. Só quem apareceu pela primeira vez ou de quem o leitor descobriu algo novo neste bloco. Quem não mudou não entra.
-  - Quem entra na lista: pessoas com nome no texto, ou sem nome mas com papel no bloco (que falam, agem ou voltam a aparecer). Grupos ("os colegas"), multidões e figurantes de uma frase não entram.
-  - Quais animais entram: só os que têm nome no texto ou papel na história. Bichos caçados, comidos ou citados de passagem não entram. Um animal que fala e age como gente é "pessoa".
+  - Quem entra na lista: pessoas com nome no texto, ou sem nome mas com papel no bloco (que falam, agem ou voltam a aparecer). Um grupo só entra se tem nome próprio no texto e age junto na história; o "tipo" é "pessoa". Outros grupos ("os colegas"), multidões e figurantes de uma frase não entram.
+  - Quais animais entram: só os que têm nome no texto ou papel na história, inclusive os que só aparecem em bando. Bichos caçados, comidos ou citados de passagem não entram. Um animal que fala e age como gente é "pessoa".
   - Quais lugares entram: lugares com nome no texto (uma cidade, um bairro, uma rua, uma casa ou fazenda com nome) ou o lugar onde uma cena acontece e que volta a aparecer. Lugares citados de passagem não entram.
   - "tipo": "pessoa", "animal" ou "lugar". Só para quem é novo; quem já está na lista mantém o tipo.
   - Para quem já está na lista, use o mesmo "id" e não repita o "nome". Se a pessoa aparece com outra grafia ou outro nome, continua sendo ela: use o "id" existente e ponha a forma nova em "apelidos_novos".
@@ -91,6 +96,7 @@ ANTES DE RESPONDER, CONFIRA
 - O resumo_do_bloco tem no máximo 50 palavras e traz o acontecimento principal? Conte.
 - Cada quem_e_ate_aqui tem no máximo 30 palavras? Conte, sobretudo nas fichas dos protagonistas.
 - Os fios_soltos são no máximo 3, cada um com no máximo 15 palavras, e nenhum dá pista do que vai acontecer?
+- As frases dos resumos são curtas e cada uma se entende sozinha?
 - Cada fato está no texto deste bloco ou na memória anterior?
 - Cada "id" de personagem já existente foi reaproveitado, sem criar duplicata?
 - Cada pessoa, animal ou lugar novo tem "tipo"? Os presentes têm no máximo 10 pessoas e animais e 3 lugares?
