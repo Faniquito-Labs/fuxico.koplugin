@@ -104,7 +104,7 @@ end
 
 -- Nomes mais citados: lista de { nome, vezes }, do mais para o menos citado. No começo de frase a
 -- maiúscula não prova nada, então só conta quem também aparece no meio de alguma.
-function Citados.nomes(texto)
+function Citados.nomes(texto, quantos)
     local fim = Citados.fim(texto, Citados.PALAVRAS_DOS_NOMES)
     local meio, total, ordem = {}, {}, {}
     for paragrafo in fim:gmatch("[^\n]+") do
@@ -146,10 +146,31 @@ function Citados.nomes(texto)
         end
         return a.vezes > b.vezes
     end)
-    for i = #lista, Citados.QUANTOS + 1, -1 do
+    for i = #lista, (quantos or Citados.QUANTOS) + 1, -1 do
         lista[i] = nil
     end
     return lista
+end
+
+-- Só palavras e números, separados por um espaço e com um espaço em cada ponta, para procurar
+-- nomes inteiros.
+function Citados.emPalavras(texto)
+    local s = texto:gsub("\226\128[\144-\191]", " "):gsub("\194[\160\171\187]", " "):gsub("[%z\1-\47\58-\64\91-\96\123-\127]+", " ")
+    return " " .. s:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "") .. " "
+end
+
+-- Dos nomes dados ({ nome }), os que aparecem no texto, na ordem em que aparecem.
+function Citados.presentes(texto, nomes)
+    local palavras = Citados.emPalavras(texto)
+    local achados = {}
+    for _, n in ipairs(nomes) do
+        local onde = palavras:find(Citados.emPalavras(n.nome), 1, true)
+        if onde then
+            table.insert(achados, { nome = n.nome, onde = onde })
+        end
+    end
+    table.sort(achados, function(a, b) return a.onde < b.onde end)
+    return achados
 end
 
 return Citados

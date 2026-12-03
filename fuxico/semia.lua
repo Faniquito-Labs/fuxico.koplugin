@@ -1,7 +1,7 @@
 local ok_utf8proc, Utf8Proc = pcall(require, "ffi/utf8proc")
 local minusculo = ok_utf8proc and function(s) return Utf8Proc.lowercase(s) end or string.lower
 
-local Semia = {}
+local Semia = { minusculo = minusculo }
 
 local CARACTERE = "[%z\1-\127\194-\244][\128-\191]*"
 local RETICENCIAS = "\226\128\166"

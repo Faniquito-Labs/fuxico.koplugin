@@ -66,7 +66,7 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [ ] "Da última vez você leu…" e "Na sua última sessão", a partir das estatísticas do KOReader
 - [x] Fios soltos no O que rolou?
 - [x] Botão "Começo do capítulo"
-- [ ] Quem tá na cena? (com e sem memória): "Nesta página", "Também neste trecho" e "Onde"
+- [x] Quem tá na cena? (com e sem memória): "Nesta página", "Também neste trecho" e "Onde"
 - [ ] Onde eu parei? (com e sem memória): progresso no capítulo, tempo para terminar e últimas paradas a partir das estatísticas do KOReader
 - [ ] Ações para o Gerenciador de gestos do KOReader
 

@@ -1,5 +1,6 @@
 -- Lê, grava e consulta o memoria.json (veja docs/formato-memoria.md). Toda consulta recebe o
 -- bloco N até onde a pessoa leu e nunca devolve nada de depois dele.
+local Citados = require("fuxico/citados")
 local Posicao = require("fuxico/posicao")
 local Semia = require("fuxico/semia")
 
@@ -472,6 +473,76 @@ function Memoria.presentes(m, n)
         end
     end
     return vistos
+end
+
+-- Formas de chamar alguém que servem para achá-lo numa página.
+local function formas(visto)
+    local lista_formas = { visto.nome, visto.curto }
+    for _, apelido in ipairs(visto.apelidos) do
+        table.insert(lista_formas, apelido)
+    end
+    -- A IA nem sempre lista o primeiro nome como apelido.
+    local primeira = visto.nome:match("^(%S+)%s")
+    if primeira and visto.tipo ~= "lugar" and comMaiuscula(primeira) and Semia.contarCaracteres(primeira) > 2
+            and not Semia.ehComum(primeira) then
+        table.insert(lista_formas, primeira)
+    end
+    return lista_formas
+end
+
+-- Quem aparece num texto (a página aberta), até o bloco n, na ordem em que aparece. Nome próprio
+-- tem de vir com maiúscula; descrição ("minha mãe") vale também no começo da frase.
+function Memoria.naPagina(m, n, texto_da_pagina)
+    local exato = Citados.emPalavras(texto_da_pagina)
+    local minusculo = Citados.emPalavras(Semia.minusculo(texto_da_pagina))
+    local achados = {}
+    for _, p in ipairs(m.personagens) do
+        local visto = Memoria.personagemAte(p, n)
+        local onde
+        for _, forma in ipairs(visto and formas(visto) or {}) do
+            local i
+            if comMaiuscula(forma) then
+                i = exato:find(Citados.emPalavras(forma), 1, true)
+            else
+                i = minusculo:find(Citados.emPalavras(Semia.minusculo(forma)), 1, true)
+            end
+            if i and (not onde or i < onde) then
+                onde = i
+            end
+        end
+        if onde then
+            table.insert(achados, { onde = onde, visto = visto })
+        end
+    end
+    table.sort(achados, function(a, b) return a.onde < b.onde end)
+    local vistos = {}
+    for i, a in ipairs(achados) do
+        vistos[i] = a.visto
+    end
+    return vistos
+end
+
+-- O "Quem tá na cena?" com memória: na página, também no trecho, lugares e nomes sem ficha.
+-- `nomes` são os nomes próprios da página, achados sem memória.
+function Memoria.cena(m, n, texto_da_pagina, nomes)
+    local cena = { na_pagina = {}, no_trecho = {}, onde = {}, sem_ficha = {} }
+    local ja = {}
+    for _, visto in ipairs(Memoria.naPagina(m, n, texto_da_pagina)) do
+        ja[visto.id] = true
+        table.insert(visto.tipo == "lugar" and cena.onde or cena.na_pagina, visto)
+    end
+    for _, visto in ipairs(Memoria.presentes(m, n)) do
+        if not ja[visto.id] then
+            ja[visto.id] = true
+            table.insert(visto.tipo == "lugar" and cena.onde or cena.no_trecho, visto)
+        end
+    end
+    for _, nome in ipairs(nomes or {}) do
+        if #Memoria.procurar(m, nome.nome, n) == 0 then
+            table.insert(cena.sem_ficha, nome)
+        end
+    end
+    return cena
 end
 
 -- O que o "O que rolou?" mostra para quem leu até o bloco n, ou nil se não leu nenhum.
