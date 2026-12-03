@@ -61,7 +61,8 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [x] "Quem é esse?" com ficha, testado no Kindle: tipo, apelidos, rodapé (atualizada em, primeira vez, aparece mais com) e histórico da ficha
 - [x] O que rolou? com memória: tela completa, pelo menu e por gesto
 - [x] Aviso ao abrir um livro parado, e tela aberta direto depois de 20 dias
-- [ ] O que rolou? sem memória, e a gaveta curta
+- [x] O que rolou? sem memória
+- [ ] O que rolou?: a gaveta curta
 - [ ] "Da última vez você leu…" e "Na sua última sessão", a partir das estatísticas do KOReader
 - [x] Fios soltos no O que rolou?
 - [x] Botão "Começo do capítulo"

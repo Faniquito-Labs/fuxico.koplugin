@@ -7,6 +7,7 @@ local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local OverlapGroup = require("ui/widget/overlapgroup")
+local TextBoxWidget = require("ui/widget/textboxwidget")
 local TextWidget = require("ui/widget/textwidget")
 local TitleBar = require("ui/widget/titlebar")
 local UIManager = require("ui/uimanager")
@@ -162,13 +163,18 @@ function TelaOQueRolou:_barra()
     if self.historia then
         table.insert(botoes, { _("Back"), function() self:_mudarPara(false) end })
     else
-        table.insert(botoes, { _("Read the story so far"), function() self:_mudarPara(true) end })
+        if not self.rolou.sem_memoria then
+            table.insert(botoes, { _("Read the story so far"), function() self:_mudarPara(true) end })
+        end
         if self.ao_comeco_do_capitulo then
             table.insert(botoes, { _("Start of the chapter"), function()
                 self:fechar()
                 self.ao_comeco_do_capitulo()
             end })
         end
+    end
+    if #botoes == 0 then
+        return VerticalSpan:new{ width = 0 }
     end
     local largura = math.floor((self.interno - (#botoes - 1) * Estilo.espaco) / #botoes)
     local grupo = HorizontalGroup:new{}
@@ -204,6 +210,9 @@ function TelaOQueRolou:_secoes()
         return self:_secoesDaHistoria()
     end
     local r = self.rolou
+    if r.sem_memoria then
+        return self:_secoesSemMemoria()
+    end
     local secoes = {}
     -- Só o último trecho: o resto está na história inteira.
     local trecho = r.trechos[#r.trechos]
@@ -224,6 +233,33 @@ function TelaOQueRolou:_secoes()
     end
     if #r.lugares > 0 then
         table.insert(secoes, function() return self:_secao(_("Where"), false, self:_pilulas(r.lugares)) end)
+    end
+    return secoes
+end
+
+-- Sem memória: um trecho do próprio livro, num cartão de borda, e os nomes mais citados.
+function TelaOQueRolou:_secoesSemMemoria()
+    local r = self.rolou
+    local secoes = {
+        function()
+            local interno = self.interno - 2 * (Estilo.borda_fina + Estilo.espaco * 2)
+            return self:_secao(_("Right before this page"), false, FrameContainer:new{
+                bordersize = Estilo.borda_fina,
+                radius = Estilo.raio_cartao,
+                padding = Estilo.espaco * 2,
+                background = Estilo.branco,
+                TextBoxWidget:new{ text = r.trecho, face = Estilo.leitura(), width = interno },
+            })
+        end,
+    }
+    if #r.citados > 0 then
+        table.insert(secoes, function()
+            local pilulas = {}
+            for _i, c in ipairs(r.citados) do
+                table.insert(pilulas, { curto = c.nome .. " · " .. c.vezes, nome = c.nome })
+            end
+            return self:_secao(_("Most mentioned recently"), false, self:_pilulas(pilulas))
+        end)
     end
     return secoes
 end
