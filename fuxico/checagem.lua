@@ -181,6 +181,11 @@ local function lista(valor)
     return type(valor) == "table" and valor or {}
 end
 
+-- A normalização deixa os números de fora, e sem eles "Distrito 11" seria igual a "Distrito 12".
+local function chaveDeNome(nome)
+    return Checagem.normalizar(nome) .. " " .. nome:gsub("%D+", " ")
+end
+
 -- "mãe de Katniss": descrição no lugar do nome, para quem o narrador chama de "minha mãe". Não
 -- precisa estar no texto, mas não pode citar nome do futuro.
 local function ehDescricao(nome)
@@ -228,9 +233,9 @@ function Checagem:problemas(n, r, memoria)
     local conhecidos, donos = {}, {}
     for _, p in ipairs(memoria.personagens) do
         conhecidos[p.id] = Memoria.tipo(p)
-        donos[Checagem.normalizar(p.nome)] = donos[Checagem.normalizar(p.nome)] or p.id
+        donos[chaveDeNome(p.nome)] = donos[chaveDeNome(p.nome)] or p.id
         for _, a in ipairs(p.apelidos) do
-            local chave = Checagem.normalizar(a.apelido)
+            local chave = chaveDeNome(a.apelido)
             donos[chave] = donos[chave] or p.id
         end
     end
@@ -264,7 +269,7 @@ function Checagem:problemas(n, r, memoria)
             for _, forma in ipairs(formas) do
                 local nome = forma[2]
                 if not nome:match("^%s*$") then
-                    local dono = not conhecidos[id] and donos[Checagem.normalizar(nome)]
+                    local dono = not conhecidos[id] and donos[chaveDeNome(nome)]
                     if dono and Semia.ehMaiuscula(Semia.primeiroCaractere(nome)) then
                         aponta(campo, "duplicata", string.format('cria o id novo "%s" para "%s", que já está na lista como "%s"', id, nome, dono))
                     end
