@@ -69,6 +69,9 @@ A primeira função, sem depender de nada externo. Funciona no KOReader do compu
 - [x] Quem tá na cena? (com e sem memória): "Nesta página", "Também neste trecho" e "Onde"
 - [ ] Onde eu parei? (com e sem memória): progresso no capítulo, tempo para terminar e últimas paradas a partir das estatísticas do KOReader
 - [ ] Ações para o Gerenciador de gestos do KOReader
+- [x] "Parei de ler aqui": palavra destacada ao voltar, até avançar para a próxima tela
+- [x] Página mais lida, com botão para voltar depois de pular pelo livro
+- [ ] Conferir "Parei de ler aqui" e a página mais lida no Kindle (palavra no meio de uma linha, fim de capítulo, mudar a fonte)
 
 ## 4. Modo privado no PC
 

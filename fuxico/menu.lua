@@ -50,6 +50,15 @@ function Menu.itens(plugin)
                 callback = function() plugin:quemTaNaCena() end,
             },
             {
+                text = _("Go to where I stopped"),
+                callback = function() plugin:irParada() end,
+            },
+            {
+                text = _("Go to the furthest page read"),
+                callback = function() plugin:irMaisLida() end,
+            },
+            caixa(_("Button to return to the furthest page read"), "mostrar_botao_mais_lida"),
+            {
                 text_func = function()
                     return T(_("Remind me after a break: %1"), dias(Configuracoes:ler("aviso_parada_dias")))
                 end,

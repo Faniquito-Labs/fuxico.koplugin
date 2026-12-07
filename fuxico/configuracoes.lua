@@ -7,6 +7,7 @@ local PADROES = {
     aviso_parada_dias = 3,
     mostrar_miniatura = true,
     abrir_tela_completa = false,
+    mostrar_botao_mais_lida = true,
 }
 
 local Configuracoes = {}
