@@ -236,6 +236,76 @@ passo(5, function()
     if gaveta and gaveta.fechar then gaveta:fechar() end
 end)
 
+local function fux() return ReaderUI.instance.fuxico end
+
+local function fecharJanelas()
+    local ui = ReaderUI.instance
+    for _ = 1, 5 do
+        local janela = topo()
+        if not janela or janela == ui then break end
+        if janela.fechar then janela:fechar() elseif janela.onClose then janela:onClose() else break end
+    end
+end
+
+passo(2, function()
+    fecharJanelas()
+    local ui = ReaderUI.instance
+    local r = primeiraAntesDaPagina("Capitu", estado.pagina + 1)
+    estado.alvo = r
+    ui:handleEvent(Event:new("GotoPage", ui.document:getPageFromXPointer(r.start)))
+end)
+
+passo(2, function()
+    local ui = ReaderUI.instance
+    local r = estado.alvo
+    ui.highlight.selected_text = { text = "Capitu", pos0 = r.start, pos1 = r["end"] }
+    local botao = ui.highlight._highlight_buttons["14_fuxico_parei_aqui"](ui.highlight)
+    log("botão parei aqui", botao.text, botao.show_in_highlight_dialog_func())
+    botao.callback()
+    estado.marca_pagina = ui.document:getPageFromXPointer(r.start)
+end)
+
+passo(3, function()
+    local f = fux()
+    log("marca ativa", f.marcador:ativo(), "salva", ReaderUI.instance.doc_settings:readSetting("fuxico_parei_aqui") ~= nil)
+    foto("15-parei-aqui-destacada")
+    ReaderUI.instance:handleEvent(Event:new("GotoPage", estado.marca_pagina - 1))
+end)
+
+passo(2, function()
+    log("voltar uma página mantém a marca", fux().marcador:ativo())
+    ReaderUI.instance:handleEvent(Event:new("GotoPage", estado.marca_pagina))
+end)
+
+passo(2, function()
+    log("de volta na página da marca, ativa", fux().marcador:ativo())
+    ReaderUI.instance:handleEvent(Event:new("GotoPage", estado.marca_pagina + 1))
+end)
+
+passo(2, function()
+    log("avançar uma página apaga a marca", not fux().marcador:ativo(),
+        "salva", ReaderUI.instance.doc_settings:readSetting("fuxico_parei_aqui") ~= nil)
+end)
+
+passo(2, function()
+    local ui = ReaderUI.instance
+    local f = fux()
+    log("referência da página mais lida", f:_paginaDaReferencia(), "página atual", ui:getCurrentPage())
+    ui:handleEvent(Event:new("GotoPage", 150))
+end)
+
+passo(3, function()
+    local f = fux()
+    log("botão mais lida depois do pulo", f.botao_mais_lida:visivel(), "referência", f:_paginaDaReferencia())
+    foto("16-botao-mais-lida")
+    f:irMaisLida()
+end)
+
+passo(3, function()
+    local ui = ReaderUI.instance
+    log("depois de voltar à mais lida, página", ui:getCurrentPage(), "botão", fux().botao_mais_lida:visivel())
+end)
+
 if os.getenv("FUXICO_TESTE_SAIDA") then
     rodar(1)
 end
