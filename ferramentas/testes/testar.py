@@ -28,6 +28,7 @@ TESTES_POSICAO = pathlib.Path(__file__).with_name("posicao_spec.lua")
 TESTES_BLOCOS = pathlib.Path(__file__).with_name("blocos_spec.lua")
 TESTES_MEMORIA = pathlib.Path(__file__).with_name("memoria_spec.lua")
 TESTES_IA = pathlib.Path(__file__).with_name("ia_spec.lua")
+TESTES_LIDAS = pathlib.Path(__file__).with_name("lidas_spec.lua")
 GERAR_PROMPT = RAIZ / "ferramentas" / "memoria" / "prompt.py"
 
 
@@ -127,8 +128,13 @@ def main():
     print(f"IA: {len(falhas_ia)} falha(s)")
     for f in falhas_ia:
         print("  " + f)
+    falhas_lidas = lua.execute(TESTES_LIDAS.read_text(encoding="utf-8"))
+    falhas_lidas = list(falhas_lidas.values()) if falhas_lidas else []
+    print(f"parei aqui e página mais lida: {len(falhas_lidas)} falha(s)")
+    for f in falhas_lidas:
+        print("  " + f)
     return 1 if (erros or falhas or falhas_traducao or falhas_zen or falhas_posicao or falhas_blocos
-                 or falhas_memoria or falhas_ia) else 0
+                 or falhas_memoria or falhas_ia or falhas_lidas) else 0
 
 
 if __name__ == "__main__":

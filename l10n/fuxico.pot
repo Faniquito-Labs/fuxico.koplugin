@@ -13,7 +13,7 @@ msgstr ""
 msgid "Remembers the story for you: who is who, what happened and where you stopped, without spoilers."
 msgstr ""
 
-#: fuxico/componentes/botao_voltar.lua:53
+#: fuxico/componentes/botao_voltar.lua:57
 msgid "Mentions of “%1”"
 msgstr ""
 
@@ -33,31 +33,43 @@ msgstr ""
 msgid "Who's in the scene?"
 msgstr ""
 
-#: fuxico/menu.lua:54
+#: fuxico/menu.lua:53
+msgid "Go to where I stopped"
+msgstr ""
+
+#: fuxico/menu.lua:57
+msgid "Go to the furthest page read"
+msgstr ""
+
+#: fuxico/menu.lua:60
+msgid "Button to return to the furthest page read"
+msgstr ""
+
+#: fuxico/menu.lua:63
 msgid "Remind me after a break: %1"
 msgstr ""
 
-#: fuxico/menu.lua:70
+#: fuxico/menu.lua:79
 msgid "“Who is this?” settings"
 msgstr ""
 
-#: fuxico/menu.lua:72
+#: fuxico/menu.lua:81
 msgid "Only on proper names"
 msgstr ""
 
-#: fuxico/menu.lua:95
+#: fuxico/menu.lua:104
 msgid "Show the timeline thumbnail"
 msgstr ""
 
-#: fuxico/menu.lua:96
+#: fuxico/menu.lua:105
 msgid "Skip the drawer and open the list of mentions"
 msgstr ""
 
-#: fuxico/menu.lua:100
+#: fuxico/menu.lua:109
 msgid "About and privacy"
 msgstr ""
 
-#: fuxico/menu.lua:104
+#: fuxico/menu.lua:113
 msgid ""
 "Fuxico %1\n"
 "\n"
@@ -72,13 +84,13 @@ msgid_plural "%1 days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/menu.lua:76
+#: fuxico/menu.lua:85
 msgid "Warn when missing for: 1 page"
 msgid_plural "Warn when missing for: %1 pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: fuxico/menu.lua:82
+#: fuxico/menu.lua:91
 msgid "1 page"
 msgid_plural "%1 pages"
 msgstr[0] ""
@@ -184,7 +196,7 @@ msgstr ""
 msgid "since %1"
 msgstr ""
 
-#: fuxico/telas/gaveta_quem_e.lua:284 fuxico/telas/tela_mencoes.lua:83 main.lua:412
+#: fuxico/telas/gaveta_quem_e.lua:284 fuxico/telas/tela_mencoes.lua:83 main.lua:604
 msgid "up to page %1"
 msgstr ""
 
@@ -286,46 +298,78 @@ msgstr ""
 msgid "The memory goes up to: %1"
 msgstr ""
 
-#: main.lua:63
+#: main.lua:69
+msgid "Back to the furthest page read"
+msgstr ""
+
+#: main.lua:80
 msgid "Fuxico: what happened?"
 msgstr ""
 
-#: main.lua:65
+#: main.lua:82
 msgid "Fuxico: who's in the scene?"
 msgstr ""
 
-#: main.lua:79
+#: main.lua:84
+msgid "Fuxico: go to where I stopped"
+msgstr ""
+
+#: main.lua:86
+msgid "Fuxico: go to the furthest page read"
+msgstr ""
+
+#: main.lua:100
 msgid "The memory saved for this book belongs to another edition, so Fuxico won't use it."
 msgstr ""
 
-#: main.lua:148
+#: main.lua:175
 msgid "See"
 msgstr ""
 
-#: main.lua:205 main.lua:232
+#: main.lua:202 main.lua:217
+msgid "I stopped reading here"
+msgstr ""
+
+#: main.lua:240
+msgid "Marked. This word will be highlighted when you come back."
+msgstr ""
+
+#: main.lua:273
+msgid "You stopped on page %1."
+msgstr ""
+
+#: main.lua:273
+msgid "Go"
+msgstr ""
+
+#: main.lua:280
+msgid "You haven't marked where you stopped in this book."
+msgstr ""
+
+#: main.lua:397 main.lua:424
 msgid "Who is this?"
 msgstr ""
 
-#: main.lua:282
+#: main.lua:474
 msgid ""
 "Looking for mentions of “%1”…\n"
 "\n"
 "Tap to cancel."
 msgstr ""
 
-#: main.lua:305
+#: main.lua:497
 msgid "No mentions found up to this point."
 msgstr ""
 
-#: main.lua:419
+#: main.lua:611
 msgid "No names found on this page or in this chapter so far."
 msgstr ""
 
-#: main.lua:475
+#: main.lua:667
 msgid "You're still in the first pages. Come back after reading a bit more."
 msgstr ""
 
-#: main.lua:147
+#: main.lua:174
 msgid "It's been 1 day. What happened?"
 msgid_plural "It's been %1 days. What happened?"
 msgstr[0] ""

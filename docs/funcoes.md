@@ -203,6 +203,38 @@ Se o "abrir ao retomar" estiver ligado e o livro estiver parado há tempo sufici
 
 Igual, trocando "Neste trecho" por **"Como o capítulo começou"**: o primeiro parágrafo do capítulo atual, como trecho do livro, para situar a cena.
 
+## Parei de ler aqui
+
+*Decidido em 07/12/2026, a partir de uma conversa sobre retomar a leitura no ponto exato da página.*
+
+O KOReader reabre o livro na página certa, mas não mostra **onde na página** a pessoa parou, e ela relê a página inteira. Esta função resolve isso sem marcar trechos à mão.
+
+### Como funciona
+
+1. Ao parar de ler, segurar o dedo na palavra e tocar em **Parei de ler aqui**. O botão fica no menu de seleção e no dicionário (e embaixo dos ícones no Zen OS).
+2. Ao voltar ao livro, a palavra aparece **invertida** (fundo preto, letra branca), o destaque mais legível em e-ink.
+3. A marca some quando a pessoa **avança para a próxima tela**. Voltar uma página **não** apaga a marca.
+
+Só existe uma marca por livro: marcar outra palavra substitui a anterior.
+
+### Detalhes
+
+- Não é um destaque do KOReader: não entra na lista de destaques nem nas anotações do livro.
+- A posição é guardada como posição no texto (xpointer), então sobrevive a mudar a fonte ou a margem.
+- Se a palavra não está na página aberta, aparece o aviso "Você parou na página N." com o botão **Ir**. Também há **Ferramentas › Fuxico › Ir para onde parei** e uma ação para o Gerenciador de gestos.
+- Só vale para EPUB e outros livros de texto corrido.
+
+## Página mais lida
+
+Guarda a página mais avançada que a pessoa **realmente leu**, para voltar a ela depois de pular pelo livro (sumário, barra de progresso, uma menção do "Quem é esse?"). Inspirada no patch "Track Reading Location" da comunidade, reescrita para o plugin.
+
+- Virar para frente até 2 páginas, ou voltar 1, é leitura: a referência avança sozinha, sem nada na tela.
+- Pular mais que isso, para trás ou para frente, mostra um botão na parte de baixo, à esquerda: **‹ Voltar à página mais lida**. Tocar nele volta, guardando a posição para o "voltar" nativo do KOReader.
+- Tocar no ✕ aceita a página de agora como nova referência. Ler normalmente até a referência, ou além dela, também esconde o botão.
+- Mudar a fonte ou a margem não conta como pulo.
+- **Ferramentas › Fuxico › Ir para a página mais lida** e a ação do Gerenciador de gestos funcionam sempre. O botão pode ser desligado em **Botão para voltar à página mais lida**.
+- A referência fica na pasta `.sdr` do livro.
+
 ## Configurações
 
 Ficam no menu nativo do KOReader, em **Ferramentas › Fuxico** (com um livro aberto), organizadas **por função**. O menu nativo não tem uma segunda linha por item, então o estado atual aparece no próprio texto do item (por exemplo, "Avisar quando sumiu por: 30 páginas").

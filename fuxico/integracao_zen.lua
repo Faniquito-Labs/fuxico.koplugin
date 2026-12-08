@@ -8,7 +8,7 @@ aparecem logo embaixo dos ícones.
 
 O Zen OS decide quem é conhecido em modules/reader/lookup_plugin_items.lua, pelas funções
 settingForHighlightKey e settingForDictButton. Aqui o Fuxico embrulha essas duas funções
-para responder "show_fuxico" quando o item é o "Quem é esse?". Com isso:
+para responder "show_fuxico" quando o item é um dos botões do Fuxico ("Quem é esse?" e "Parei de ler aqui"). Com isso:
 - o botão aparece embaixo dos ícones nos dois lugares, sem precisar de "Mostrar outros itens";
 - se o Zen OS um dia tiver a opção show_fuxico em highlight_lookup, ela passa a valer.
 
@@ -20,10 +20,10 @@ local M = {}
 
 M.MODULO = "modules/reader/lookup_plugin_items"
 M.AJUSTE = "show_fuxico"
-M.ID = "fuxico_quem_e"
+M.IDS = { fuxico_quem_e = true, fuxico_parei_aqui = true }
 
 local function eDoFuxico(nome)
-    return type(nome) == "string" and (nome:match("^%d+_(.*)$") or nome) == M.ID
+    return type(nome) == "string" and M.IDS[nome:match("^%d+_(.*)$") or nome] == true
 end
 
 -- Devolve true se aplicou agora ou já estava aplicada.

@@ -340,3 +340,36 @@ msgstr "Fuxico: quem tá na cena?"
 #: fuxico/telas/gaveta_cena.lua main.lua
 msgid "No names found on this page or in this chapter so far."
 msgstr "Nenhum nome nesta página nem no capítulo até aqui."
+
+msgid "I stopped reading here"
+msgstr "Parei de ler aqui"
+
+msgid "Marked. This word will be highlighted when you come back."
+msgstr "Marcado. Esta palavra fica destacada quando você voltar."
+
+msgid "You stopped on page %1."
+msgstr "Você parou na página %1."
+
+msgid "Go"
+msgstr "Ir"
+
+msgid "Go to where I stopped"
+msgstr "Ir para onde parei"
+
+msgid "You haven't marked where you stopped in this book."
+msgstr "Você não marcou onde parou neste livro."
+
+msgid "Go to the furthest page read"
+msgstr "Ir para a página mais lida"
+
+msgid "Back to the furthest page read"
+msgstr "Voltar à página mais lida"
+
+msgid "Button to return to the furthest page read"
+msgstr "Botão para voltar à página mais lida"
+
+msgid "Fuxico: go to where I stopped"
+msgstr "Fuxico: ir para onde parei"
+
+msgid "Fuxico: go to the furthest page read"
+msgstr "Fuxico: ir para a página mais lida"

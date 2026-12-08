@@ -16,11 +16,14 @@ local BotaoVoltar = require("fuxico/componentes/botao_voltar")
 local Citados = require("fuxico/citados")
 local Configuracoes = require("fuxico/configuracoes")
 local Impressao = require("fuxico/impressao")
+local MaisLida = require("fuxico/mais_lida")
+local Marcador = require("fuxico/componentes/marcador")
 local GavetaCena = require("fuxico/telas/gaveta_cena")
 local GavetaQuemE = require("fuxico/telas/gaveta_quem_e")
 local IntegracaoZen = require("fuxico/integracao_zen")
 local Memoria = require("fuxico/memoria")
 local Menu = require("fuxico/menu")
+local PareiAqui = require("fuxico/parei_aqui")
 local Parada = require("fuxico/parada")
 local Posicao = require("fuxico/posicao")
 local Semia = require("fuxico/semia")
@@ -49,10 +52,24 @@ function Fuxico:init()
     end
     if self.ui.dictionary and self.ui.dictionary.addToDictButtons then
         self.ui.dictionary:addToDictButtons(self:_botaoDicionario())
+        self.ui.dictionary:addToDictButtons(self:_botaoPareiAquiDicionario())
+    end
+    if self.ui.highlight then
+        self.ui.highlight:addToHighlightDialog("14_fuxico_parei_aqui", function(destaque)
+            return self:_botaoPareiAqui(destaque)
+        end)
     end
     if self.ui.view and self.ui.registerTouchZones then
         self.botao_voltar = BotaoVoltar:new{ ui = self.ui }
         self.aviso_topo = AvisoTopo:new{ ui = self.ui }
+        self.marcador = Marcador:new{ ui = self.ui }
+        self.botao_mais_lida = BotaoVoltar:new{
+            ui = self.ui,
+            id = "fuxico_botao_mais_lida",
+            rotulo = _("Back to the furthest page read"),
+            lado = "esquerda",
+            ao_fechar = function() self:_aceitarPaginaAtual() end,
+        }
     end
     -- O Zen OS pode carregar depois do Fuxico; onReaderReady tenta de novo.
     IntegracaoZen.aplicar()
@@ -63,6 +80,10 @@ function Fuxico:onDispatcherRegisterActions()
         { category = "none", event = "FuxicoOQueRolou", title = _("Fuxico: what happened?"), reader = true })
     Dispatcher:registerAction("fuxico_quem_ta_na_cena",
         { category = "none", event = "FuxicoQuemTaNaCena", title = _("Fuxico: who's in the scene?"), reader = true })
+    Dispatcher:registerAction("fuxico_ir_parada",
+        { category = "none", event = "FuxicoIrParada", title = _("Fuxico: go to where I stopped"), reader = true })
+    Dispatcher:registerAction("fuxico_mais_lida",
+        { category = "none", event = "FuxicoMaisLida", title = _("Fuxico: go to the furthest page read"), reader = true })
 end
 
 function Fuxico:onReaderReady()
@@ -86,6 +107,8 @@ function Fuxico:onReaderReady()
         self.ultima_leitura = self:_ultimaLeituraGuardada()
         self.pagina_vista = self.ui:getCurrentPage()
         self:_avisarParada()
+        self:_carregarMaisLida()
+        self:_carregarPareiAqui()
     end
 end
 
@@ -103,12 +126,16 @@ end
 -- Só conta como leitura virar de página: abrir o livro e fechar não apaga a parada.
 function Fuxico:onPageUpdate(pagina)
     if self.pagina_vista and pagina ~= self.pagina_vista then
+        self:_acompanharLeitura(self.pagina_vista, pagina)
         self.pagina_vista = pagina
         self.ultima_leitura = os.time()
     end
 end
 
 function Fuxico:onSaveSettings()
+    if self.referencia_xp then
+        self.ui.doc_settings:saveSetting("fuxico_mais_lida", self.referencia_xp)
+    end
     if self.ultima_leitura then
         self.ui.doc_settings:saveSetting("fuxico_ultima_leitura", self.ultima_leitura)
     end
@@ -157,10 +184,175 @@ function Fuxico:onCloseDocument()
     if self.aviso_topo then
         self.aviso_topo:esconder()
     end
+    if self.botao_mais_lida then
+        self.botao_mais_lida:esconder()
+    end
+    if self.marcador then
+        self.marcador:limpar()
+    end
 end
 
 function Fuxico:addToMainMenu(menu_items)
     menu_items.fuxico = Menu.itens(self)
+end
+
+-- "Parei de ler aqui": guarda a palavra e a destaca até a pessoa ir para a próxima tela.
+function Fuxico:_botaoPareiAqui(destaque)
+    return {
+        text = _("I stopped reading here"),
+        show_in_highlight_dialog_func = function()
+            return destaque.selected_text ~= nil and self.marcador ~= nil and self:_disponivel()
+        end,
+        callback = function()
+            local selecao = destaque.selected_text
+            destaque:onClose()
+            self:pareiAqui(selecao.pos0, selecao.pos1)
+        end,
+    }
+end
+
+function Fuxico:_botaoPareiAquiDicionario()
+    return {
+        id = "fuxico_parei_aqui",
+        text = _("I stopped reading here"),
+        conditional = true,
+        show_func = function(janela)
+            local selecao = janela.highlight and janela.highlight.selected_text
+            return not janela.is_wiki and selecao ~= nil and selecao.pos0 ~= nil
+                and self.marcador ~= nil and self:_disponivel()
+        end,
+        callback = function(janela)
+            local selecao = janela.highlight.selected_text
+            janela:onClose()
+            self:pareiAqui(selecao.pos0, selecao.pos1)
+        end,
+    }
+end
+
+function Fuxico:pareiAqui(pos0, pos1)
+    if not self.marcador or not pos0 then
+        return
+    end
+    pos1 = pos1 or pos0
+    self.marcador:definir(pos0, pos1)
+    self.ui.doc_settings:saveSetting("fuxico_parei_aqui", { pos0 = pos0, pos1 = pos1 })
+    UIManager:show(InfoMessage:new{
+        text = _("Marked. This word will be highlighted when you come back."),
+        timeout = 3,
+    })
+end
+
+-- Página da palavra marcada, ou nil se não houver marca ou ela não servir mais neste livro.
+function Fuxico:_paginaDaMarca()
+    local pos0 = self.marcador and self.marcador.pos0
+    if not pos0 then
+        return nil
+    end
+    local documento = self.ui.document
+    local ok, pagina = pcall(documento.getPageFromXPointer, documento, pos0)
+    return ok and pagina or nil
+end
+
+function Fuxico:_esquecerMarca()
+    self.marcador:limpar()
+    self.ui.doc_settings:delSetting("fuxico_parei_aqui")
+end
+
+function Fuxico:_carregarPareiAqui()
+    local salva = self.marcador and self.ui.doc_settings:readSetting("fuxico_parei_aqui")
+    if not salva or not salva.pos0 then
+        return
+    end
+    self.marcador:definir(salva.pos0, salva.pos1)
+    local pagina = self:_paginaDaMarca()
+    if not pagina then
+        self:_esquecerMarca()
+        return
+    end
+    if PareiAqui.situacao(pagina, self.ui:getCurrentPage()) == "fora" and self.aviso_topo then
+        self.aviso_topo:mostrar(T(_("You stopped on page %1."), pagina), _("Go"), function() self:irParada() end)
+    end
+end
+
+function Fuxico:irParada()
+    local pos0 = self.marcador and self.marcador.pos0
+    if not pos0 then
+        UIManager:show(InfoMessage:new{ text = _("You haven't marked where you stopped in this book.") })
+        return
+    end
+    if self.aviso_topo then
+        self.aviso_topo:esconder()
+    end
+    self.ui.link:addCurrentLocationToStack()
+    self.ui.rolling:onGotoXPointer(pos0, pos0)
+end
+
+function Fuxico:onFuxicoIrParada()
+    self:irParada()
+    return true
+end
+
+-- Página mais lida: a mais avançada que a pessoa de fato leu, guardada como posição no texto
+-- (para sobreviver a mudar a fonte). Pular para longe dela oferece um botão para voltar.
+function Fuxico:_carregarMaisLida()
+    self.total_paginas = self.ui.document:getPageCount()
+    self.referencia_xp = self.ui.doc_settings:readSetting("fuxico_mais_lida") or self.ui.document:getXPointer()
+end
+
+function Fuxico:_paginaDaReferencia()
+    local xp = self.referencia_xp
+    if not xp then
+        return nil
+    end
+    local documento = self.ui.document
+    local ok, pagina = pcall(documento.getPageFromXPointer, documento, xp)
+    return ok and pagina or nil
+end
+
+function Fuxico:_acompanharLeitura(anterior, pagina)
+    local documento = self.ui.document
+    local total = documento:getPageCount()
+    -- Mudou a fonte ou a margem: os números das páginas não são mais os mesmos, então não é pulo.
+    if total ~= self.total_paginas then
+        self.total_paginas = total
+        return
+    end
+    local referencia = self:_paginaDaReferencia()
+    local nova, acao = MaisLida.avaliar(referencia, anterior, pagina)
+    if nova ~= referencia then
+        self.referencia_xp = documento:getXPointer()
+    end
+    if self.botao_mais_lida then
+        if acao == "voltar" and Configuracoes:ler("mostrar_botao_mais_lida") then
+            self.botao_mais_lida:mostrar(nil, function() self:irMaisLida() end)
+        elseif self.botao_mais_lida:visivel() and MaisLida.chegou(self:_paginaDaReferencia(), pagina) then
+            self.botao_mais_lida:esconder()
+        end
+    end
+    if PareiAqui.deveLimpar(self:_paginaDaMarca(), pagina) then
+        self:_esquecerMarca()
+    end
+end
+
+-- O ✕ do botão: a página de agora passa a ser a de referência.
+function Fuxico:_aceitarPaginaAtual()
+    self.referencia_xp = self.ui.document:getXPointer()
+end
+
+function Fuxico:irMaisLida()
+    if not self.referencia_xp then
+        return
+    end
+    if self.botao_mais_lida then
+        self.botao_mais_lida:esconder()
+    end
+    self.ui.link:addCurrentLocationToStack()
+    self.ui.rolling:onGotoXPointer(self.referencia_xp, self.referencia_xp)
+end
+
+function Fuxico:onFuxicoMaisLida()
+    self:irMaisLida()
+    return true
 end
 
 function Fuxico:_disponivel()

@@ -121,6 +121,9 @@ fuxico.koplugin/
     palavras_comuns.lua     palavras que quase nunca são nome (gerado, não editar)   (etapa 1)
     configuracoes.lua       configurações gerais, em fuxico.lua na pasta do KOReader (etapa 1)
     integracao_zen.lua      faz o Zen OS mostrar o botão embaixo dos ícones          (etapa 1)
+    parei_aqui.lua          quando a palavra marcada some e quando é preciso ir até ela
+    mais_lida.lua           a página mais lida e quando oferecer a volta a ela
+    componentes/marcador.lua  pinta a palavra marcada, invertida, por cima da página
     menu.lua                o menu em Ferramentas › Fuxico                           (etapa 1)
     telas/                  gaveta_quem_e, tela_mencoes (etapa 1) , tela_o_que_rolou e gaveta_cena (etapa 3)
     componentes/            estilo, textos, cartão, cartão da IA, linha do tempo e botão de voltar         (etapa 1)
